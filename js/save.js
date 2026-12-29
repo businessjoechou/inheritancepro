@@ -1,4 +1,4 @@
-// ChouLegal central account data storage for InheritancePro.
+// 台灣數位法治與AI教育推廣協會專案團隊（籌備中） central account data storage for InheritancePro.
 import { ensureChouLegalAccount, supabase } from './auth.js';
 
 const PRODUCT_KEY = 'people';

@@ -44,7 +44,7 @@
 
   /* 母品牌頁首 */
   body::before {
-    content: "InheritancePro｜中華民國民法財產權益計算平台 — 周全法律科技 ChouLegal";
+    content: "InheritancePro｜中華民國民法財產權益計算平台 — 台灣數位法治與AI教育推廣協會專案團隊（籌備中）";
     display: block;
     font-size: 10px;
     color: #888 !important;
@@ -119,6 +119,730 @@
   a { text-decoration: none !important; }
 }
 
+/* WCAG AA contrast correction for the shared light legal-tool surface. */
+:root {
+  --ip-gold: #715600;
+  --gold: #715600;
+}
+
+.home-link,
+.ip-home-link,
+header a[href="index.html"] {
+  color: #cbd5e1 !important;
+}
+
+.calculator-page .logo,
+.calculator-page .logo strong {
+  color: #081220 !important;
+}
+
+.calculator-page .logo span,
+.law-tag,
+.basis-label,
+.sh-eyebrow,
+.sh-xlink a {
+  color: #715600 !important;
+}
+
+.calculator-page .home-link {
+  color: #334155 !important;
+}
+
+.disclaimer,
+.ip-disclaimer,
+[style*="color:#aaa"],
+[style*="color: #aaa"],
+[style*="color:#888"],
+[style*="color: #888"] {
+  color: #4b5563 !important;
+}
+
+footer,
+footer .disclaimer,
+footer [style*="color:#aaa"],
+footer [style*="color: #aaa"],
+footer [style*="color:#888"],
+footer [style*="color: #888"] {
+  color: #cbd5e1 !important;
+}
+
+.type-law {
+  color: #52627a !important;
+}
+
+.type-note {
+  color: #8b3f4c !important;
+}
+
+.type-btn.uncommon {
+  opacity: 1 !important;
+}
+
+.toggle-btn.active {
+  color: #ffffff !important;
+}
+
+.logo span,
+.footer-logo span {
+  color: #d4af37 !important;
+}
+
+.calculator-page header .logo span {
+  color: #715600 !important;
+}
+
+.toggle-btn.active {
+  background: #715600 !important;
+  border-color: #715600 !important;
+  color: #ffffff !important;
+}
+
+.ip-logo span,
+.top-bar-logo span,
+.ip-case-title,
+.ip-case-text strong {
+  color: #d4af37 !important;
+}
+
+.top-bar a[href="index.html"] {
+  color: #cbd5e1 !important;
+}
+
+footer,
+footer .footer-logo,
+footer .disclaimer {
+  color: #4b5563 !important;
+}
+
+footer .footer-logo span {
+  color: #715600 !important;
+}
+
+.calculator-page footer,
+.calculator-page footer .footer-logo,
+.calculator-page footer .disclaimer {
+  color: #cbd5e1 !important;
+}
+
+.calculator-page footer .footer-logo span {
+  color: #d4af37 !important;
+}
+
+/* Final property-check masthead contrast override. */
+[data-theme="light"] body.property-check-page header,
+body.property-check-page header {
+  background: #081220 !important;
+  color: #f7f5f0 !important;
+  border-bottom-color: #263951 !important;
+}
+
+body.property-check-page header .logo {
+  color: #f8fafc !important;
+}
+
+body.property-check-page header .logo span {
+  color: #f2cf62 !important;
+}
+
+body.property-check-page header .back-link {
+  color: #dbe4f0 !important;
+}
+
+/* property-check's runtime may normalize the body class; anchor the exception
+ * to its unique return target as a stable page-level selector. */
+header:has(.back-link[href="property-split.html"]) .parent-brand,
+header:has(.back-link[href="property-split.html"]) .parent-brand span,
+header:has(.back-link[href="property-split.html"]) .logo {
+  color: #f8fafc !important;
+}
+
+header:has(.back-link[href="property-split.html"]) .logo span {
+  color: #f2cf62 !important;
+}
+
+header:has(.back-link[href="property-split.html"]) .back-link {
+  color: #dbe4f0 !important;
+}
+
+/* ===== Rights tool experience · shared production layer =====
+ * Keeps every inheritance tool legible and predictable without requiring
+ * page-by-page markup forks.
+ */
+html {
+  overflow-x: clip;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+.ip-main,
+main.ip-main {
+  width: min(100%, 720px);
+  padding: 40px 24px calc(132px + env(safe-area-inset-bottom, 0px));
+}
+
+main h1,
+.ip-main h1,
+.ip-h1 {
+  max-width: 22ch;
+  margin-bottom: 10px;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.subtitle,
+.ip-subtitle,
+.step-sub,
+.tool-intro p {
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.card,
+.ip-card,
+.result-card,
+.action-card,
+.notice-card,
+.score-meter,
+.asset-subrow,
+.heir-card {
+  border-width: 1px;
+  border-color: #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(8, 18, 32, 0.055);
+}
+
+.card,
+.ip-card,
+.result-card,
+.action-card,
+.notice-card,
+.score-meter {
+  padding: clamp(20px, 4vw, 28px);
+  margin-bottom: 18px;
+}
+
+.section-title,
+.ip-section-title,
+.result-title,
+.ip-result-title,
+.result-card-title,
+.action-card-title {
+  font-family: var(--ip-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.input-group,
+.ip-input-group,
+.field-group {
+  margin-bottom: 22px;
+}
+
+.input-group label,
+.ip-input-group label,
+.field-group label {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+:where(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea
+) {
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 16px !important;
+}
+
+:where(
+  button,
+  .btn,
+  .ip-btn,
+  .calc-btn,
+  .ip-btn-calc,
+  .save-btn,
+  .ip-save-btn,
+  a.back-link,
+  a.home-link
+) {
+  min-height: 44px;
+}
+
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [tabindex]
+):focus-visible {
+  outline: 3px solid #9b6b00 !important;
+  outline-offset: 3px !important;
+}
+
+.calc-btn,
+.ip-btn-calc,
+.btn-primary,
+.save-btn,
+.ip-save-btn {
+  min-height: 50px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.result-hero,
+.ip-result-hero,
+.summary-card,
+.ip-summary-card {
+  padding: clamp(26px, 5vw, 38px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 14px;
+}
+
+.result-hero-amount,
+.ip-result-hero-amount,
+.sum-val,
+.ip-sum-val {
+  font-size: clamp(32px, 7vw, 46px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.result-row,
+.ip-result-row {
+  min-height: 48px;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.result-label,
+.ip-result-label,
+.result-value,
+.ip-result-value,
+.result-row-label,
+.result-row-val {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.result-value,
+.ip-result-value,
+.result-row-val {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hint-box,
+.ip-hint-box,
+.info-box,
+.warn-box,
+.danger-box,
+.law-note {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+table {
+  max-width: 100%;
+}
+
+.data-table,
+.breakdown-table,
+.milestone-table,
+.rate-table,
+.comparison-table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  main,
+  .ip-main,
+  main.ip-main {
+    width: 100%;
+    padding: 28px 16px calc(124px + env(safe-area-inset-bottom, 0px));
+  }
+
+  header,
+  .ip-header,
+  header.ip-header {
+    position: static;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .parent-brand,
+  .ip-parent-brand,
+  .page-sub,
+  .ip-page-sub {
+    display: none;
+  }
+
+  .card,
+  .ip-card,
+  .result-card,
+  .action-card,
+  .notice-card,
+  .score-meter {
+    padding: 20px 18px;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .result-row,
+  .ip-result-row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .result-value,
+  .ip-result-value,
+  .result-row-val {
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-bar {
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nav-bar :where(.btn, button) {
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Legacy property classifier keeps a dark masthead in light mode. */
+[data-theme="light"] .property-check-page header,
+.property-check-page header {
+  background: #081220 !important;
+  color: #f7f5f0 !important;
+  border-bottom-color: #263951 !important;
+}
+
+.property-check-page header .logo,
+.property-check-page header .logo span,
+.property-check-page header .back-link {
+  color: #f8fafc !important;
+}
+
+.property-check-page header .logo span {
+  color: #f2cf62 !important;
+}
+
+/* ===== Inheritance calculator polish · 2026-07-26 =====
+ * Scoped here so the shared tool skeleton stays stable for the other tools.
+ */
+.calculator-page {
+  --calculator-action-height: 76px;
+}
+
+.calculator-page .tool-intro h1 {
+  max-width: 22ch;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.calculator-page .tool-intro p,
+.calculator-page .subtitle {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+.calculator-page .input-group label {
+  line-height: 1.55;
+}
+
+.calculator-page :where(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .input-prefix,
+  .toggle-btn,
+  .add-row-btn,
+  .remove-row-btn,
+  .btn-back,
+  .btn-next
+) {
+  min-height: 44px;
+}
+
+.calculator-page :where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"]
+):focus-visible {
+  outline: 3px solid #9b6b00 !important;
+  outline-offset: 3px !important;
+}
+
+.calculator-page .input-prefix:has(input:focus-visible) {
+  outline: 3px solid #9b6b00;
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.calculator-page .calculator-actions-shell {
+  padding-inline: max(12px, env(safe-area-inset-left, 0px))
+    max(12px, env(safe-area-inset-right, 0px));
+}
+
+.calculator-page .calculator-actions {
+  max-width: 872px;
+}
+
+.calculator-page main {
+  padding-bottom: calc(
+    var(--calculator-action-height) + 40px + env(safe-area-inset-bottom, 0px)
+  ) !important;
+}
+
+@media (max-width: 560px) {
+  .calculator-page {
+    --calculator-action-height: 70px;
+  }
+
+  .calculator-page > header {
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+    padding: 10px 16px !important;
+  }
+
+  .calculator-page > header > a {
+    min-width: 0;
+  }
+
+  .calculator-page > header .parent-brand,
+  .calculator-page > header .badge {
+    display: none !important;
+  }
+
+  .calculator-page > header .logo {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
+  .calculator-page > header > div {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .calculator-page > header .home-link {
+    min-height: 44px;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+
+  .calculator-page > header #themeToggle {
+    margin-left: 0;
+  }
+
+  .calculator-page main {
+    padding: 16px 16px
+      calc(var(--calculator-action-height) + 40px + env(safe-area-inset-bottom, 0px))
+      !important;
+  }
+
+  .calculator-page .tool-intro {
+    margin-bottom: 22px;
+    padding: 18px 16px !important;
+  }
+
+  .calculator-page .tool-intro-kicker {
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+
+  .calculator-page .tool-intro h1 {
+    max-width: 100%;
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.025em;
+  }
+
+  .calculator-page .tool-intro p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .calculator-page .step-overview {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .calculator-page .step-overview-head {
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .calculator-page .step-overview-time {
+    flex: 0 0 auto;
+  }
+
+  .calculator-page .step-overview-list {
+    min-width: 0;
+  }
+
+  .calculator-page .step-overview-item {
+    min-width: 0;
+  }
+
+  .calculator-page .step-label {
+    margin-bottom: 5px;
+  }
+
+  .calculator-page .step h2 {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+
+  .calculator-page .subtitle {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .calculator-page .card,
+  .calculator-page .asset-subrow,
+  .calculator-page .heir-card {
+    margin-bottom: 12px;
+    padding: 18px 16px;
+  }
+
+  .calculator-page .section-title {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  .calculator-page .input-group {
+    margin-bottom: 16px;
+  }
+
+  .calculator-page .input-group label {
+    margin-bottom: 7px;
+    font-size: 15px;
+  }
+
+  .calculator-page .input-group input,
+  .calculator-page .input-group select,
+  .calculator-page .input-group textarea,
+  .calculator-page .input-prefix input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .calculator-page .two-col {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .calculator-page .toggle-group {
+    gap: 8px;
+  }
+
+  .calculator-page .toggle-btn {
+    padding: 11px 12px;
+    line-height: 1.45;
+  }
+
+  .calculator-page .counter-row {
+    gap: 12px;
+  }
+
+  .calculator-page .counter-label,
+  .calculator-page .counter-sub {
+    overflow-wrap: anywhere;
+  }
+
+  .calculator-page .calculator-actions-shell {
+    box-shadow: 0 -2px 8px rgba(8, 18, 32, 0.08);
+  }
+
+  .calculator-page .calculator-actions {
+    width: 100% !important;
+    gap: 8px;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .calculator-page .calculator-actions .btn-back {
+    flex-basis: 76px;
+  }
+
+  .calculator-page .calculator-actions :where(.btn-back, .btn-next) {
+    min-height: 50px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator-page .step-overview-time {
+    display: none;
+  }
+
+  .calculator-page .tool-intro h1 {
+    font-size: 24px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator-page *,
+  .calculator-page *::before,
+  .calculator-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .calculator-page .step.active {
+    animation: none !important;
+  }
+}
+
 /* ===== ChouLegal Rights UI baseline, 2026-07 ===== */
 :root {
   --ip-ink: #081220;
@@ -157,6 +881,43 @@ body {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+.choulegal-tool-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 8px max(16px, calc((100% - var(--ip-content-max-w)) / 2));
+  border-bottom: 1px solid var(--ip-border);
+  background: #f8fafc;
+}
+
+.choulegal-tool-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid #aab9cc;
+  border-radius: 8px;
+  color: #243b5a;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.choulegal-tool-nav a:hover {
+  border-color: #715600;
+  background: #fff8e6;
+}
+
+.choulegal-tool-nav a:focus-visible {
+  outline: 3px solid #9b6b00;
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -288,6 +1049,17 @@ button,
 }
 
 @media (max-width: 560px) {
+  .choulegal-tool-nav {
+    justify-content: stretch;
+    padding: 8px 16px;
+  }
+
+  .choulegal-tool-nav a {
+    flex: 1 1 0;
+    padding-inline: 10px;
+    text-align: center;
+  }
+
   header,
   .ip-header,
   header.ip-header {
@@ -311,4 +1083,177 @@ button,
   .card, .ip-card, .result-card, .action-card, .score-meter, .notice-card {
     padding: 18px;
   }
+}
+
+@media (max-width: 360px) {
+  .choulegal-tool-nav {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .choulegal-tool-nav {
+    display: none !important;
+  }
+}
+
+/* Final cascade: accessible colors must win over legacy page baselines. */
+:root {
+  --ip-gold: #715600;
+  --gold: #715600;
+}
+
+.home-link,
+.ip-home-link,
+header a[href="index.html"] {
+  color: #cbd5e1 !important;
+}
+
+.calculator-page .logo {
+  color: #081220 !important;
+}
+
+.calculator-page .logo span,
+.law-tag,
+.basis-label,
+.sh-eyebrow,
+.sh-xlink a {
+  color: #715600 !important;
+}
+
+.calculator-page .home-link {
+  color: #334155 !important;
+}
+
+.disclaimer,
+.ip-disclaimer,
+[style*="color:#aaa"],
+[style*="color: #aaa"],
+[style*="color:#888"],
+[style*="color: #888"] {
+  color: #4b5563 !important;
+}
+
+footer,
+footer .disclaimer {
+  color: #4b5563 !important;
+}
+
+.type-law {
+  color: #52627a !important;
+}
+
+.type-note {
+  color: #8b3f4c !important;
+}
+
+.toggle-btn.active {
+  background: #715600 !important;
+  border-color: #715600 !important;
+  color: #ffffff !important;
+}
+
+.ip-logo span,
+.top-bar-logo span,
+.ip-case-title,
+.ip-case-text strong {
+  color: #d4af37 !important;
+}
+
+.top-bar a[href="index.html"] {
+  color: #cbd5e1 !important;
+}
+
+footer .footer-logo span {
+  color: #715600 !important;
+}
+
+.calculator-page footer,
+.calculator-page footer .footer-logo,
+.calculator-page footer .disclaimer {
+  color: #cbd5e1 !important;
+}
+
+.calculator-page footer .footer-logo span {
+  color: #d4af37 !important;
+}
+.complete-catalog-nav {
+  margin: 32px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #d8d2c6);
+}
+
+.complete-catalog-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink, #172033);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* WCAG AA light-theme contrast for shared inner-page navigation and branding. */
+:root:not([data-theme="dark"]) .complete-catalog-nav a {
+  color: #17325c !important;
+}
+:root:not([data-theme="dark"]) .parent-brand,
+:root:not([data-theme="dark"]) .parent-brand span,
+:root:not([data-theme="dark"]) .ip-parent-brand,
+:root:not([data-theme="dark"]) .ip-parent-brand span {
+  color: #4b5563 !important;
+}
+:root:not([data-theme="dark"]) .logo span,
+:root:not([data-theme="dark"]) .ip-logo span {
+  color: #765400 !important;
+}
+:root:not([data-theme="dark"]) .page-sub,
+:root:not([data-theme="dark"]) .ip-page-sub,
+:root:not([data-theme="dark"]) .home-link,
+:root:not([data-theme="dark"]) .ip-home-link,
+:root:not([data-theme="dark"]) .back-link {
+  color: #3f4d63 !important;
+}
+
+.deadline-page .top-bar > a[href="index.html"],
+.pricing-page .parent-brand,
+.pricing-page .parent-brand span,
+.pricing-page .logo,
+.pricing-page .back-link,
+.pricing-page .choulegal-tool-nav a,
+.property-check-page header .parent-brand,
+.property-check-page header .parent-brand span,
+.property-check-page header .logo,
+.property-check-page header .back-link {
+  color: #dbe4f0 !important;
+}
+
+.property-check-page .q-num,
+.property-check-page .q-hint {
+  color: #655e52 !important;
+}
+
+.agreement-page header .badge {
+  color: #4b5563 !important;
+}
+
+/* Keep this last: generic light-mode logo rules above must not wash out the
+ * intentionally dark property classifier masthead. */
+[data-theme="light"] body.property-check-page header,
+body.property-check-page header {
+  background: #081220 !important;
+  color: #f7f5f0 !important;
+  border-bottom-color: #263951 !important;
+}
+
+body.property-check-page header .logo {
+  color: #f8fafc !important;
+}
+
+body.property-check-page header .logo span {
+  color: #f2cf62 !important;
+}
+
+body.property-check-page header .back-link {
+  color: #dbe4f0 !important;
 }

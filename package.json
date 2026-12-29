@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit --project jsconfig.json",
     "build:core": "node scripts/build-core-bundle.mjs",
     "verify:cases": "node verify-cases.js",
+    "verify:deploy": "node scripts/preflight-deploy.mjs",
     "verify:cases:live": "node verify-cases.js --refresh"
   },
   "dependencies": {
@@ -20,7 +21,7 @@
     "@capacitor/ios": "^8.3.0",
     "@capacitor/status-bar": "^8.0.2",
     "@supabase/supabase-js": "^2.110.0",
-    "avs": "file:third_party/avs-1.1.0-choulegal.1.tgz",
+    "avs": "file:third_party/avs-1.1.0-choulegal.2.tgz",
     "jsonwebtoken": "^9.0.3",
     "pdfkit": "^0.18.0"
   },

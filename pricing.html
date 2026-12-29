@@ -24,6 +24,8 @@
   }
   *:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
   *{box-sizing:border-box;margin:0;padding:0;}
+  .skip-link{position:fixed;left:16px;top:12px;z-index:9999;padding:8px 12px;background:#f5f0e8;color:#1a1410;transform:translateY(-160%);}
+  .skip-link:focus{transform:translateY(0);}
   body{
     background:var(--ink);color:var(--paper);
     font-family:'Noto Sans TC',sans-serif;min-height:100vh;font-size:15px;
@@ -113,7 +115,7 @@
   .back-link{
     display:block;text-align:center;margin-top:30px;
     font-family:'Noto Serif TC',monospace;font-size:11px;
-    color:rgba(245,240,232,0.4);text-decoration:none;letter-spacing:0.08em;
+    color:#dbe4f0;text-decoration:underline;text-underline-offset:3px;letter-spacing:0.08em;
   }
   .back-link:hover{color:rgba(245,240,232,0.7);}
 </style>
@@ -128,28 +130,41 @@
     "inLanguage": "zh-TW",
     "isPartOf": {
       "@type": "WebSite",
-      "name": "周全法律科技",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://inheritance.choulegal.com"
     },
     "publisher": {
-      "@type": "Organization",
-      "name": "周全法律科技",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com/"
     }
   }
   </script>
 </head>
-<body>
+<body class="pricing-page">
+<a class="skip-link" href="#main">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
   </a>
   <div class="eyebrow">★ Surprise</div>
 </header>
 
-<main>
+<main id="main">
   <!-- ═════════ 驚喜 Banner ═════════ -->
   <div class="free-hero">
     <div class="free-hero-icon">🎉</div>

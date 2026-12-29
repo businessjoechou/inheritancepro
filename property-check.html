@@ -10,13 +10,13 @@
 <title>婚後財產判斷器｜InheritancePro</title>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="婚後財產判斷器｜InheritancePro">
-<meta name="twitter:description" content="判斷特定財產屬於婚前財產或婚後財產，協助釐清離婚時剩餘財產分配範圍。依民法第1030-1條規定試算。InheritancePro。">
-<meta name="description" content="判斷特定財產屬於婚前財產或婚後財產，協助釐清離婚時剩餘財產分配範圍。依民法第1030-1條規定試算。InheritancePro。">
+<meta name="twitter:description" content="依輸入資料整理財產取得時間、來源、現況與夫妻財產制，提示仍需查證的分類問題；不自動認定是否列入剩餘財產。">
+<meta name="description" content="依輸入資料整理財產取得時間、來源、現況與夫妻財產制，提示仍需查證的分類問題；不自動認定是否列入剩餘財產。">
 <meta name="keywords" content="婚後財產,婚前財產,剩餘財產分配,民法1030-1,離婚財產,夫妻財產制">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="婚後財產判斷器｜InheritancePro">
-<meta property="og:description" content="判斷特定財產屬於婚前財產或婚後財產，協助釐清離婚時剩餘財產分配範圍。依民法第1030-1條規定試算。">
+<meta property="og:description" content="整理財產分類所需事實與文件，不自動認定是否列入剩餘財產。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/property-check.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -26,14 +26,18 @@
 <meta property="og:image:height" content="400">
 <link rel="canonical" href="https://inheritance.choulegal.com/property-check.html">
 <style>
-  :root{--ink:#1a1410;--paper:#f5f0e8;--gold:#c4932a;--muted:#7a6f62;--border:#c8bfb0;--soft:#e8e0d0;--success:#2a6b4a;--accent:#1a3a5c;--danger:#8b2020;}
+  :root{--ink:#1a1410;--paper:#f5f0e8;--gold:#966b12;--muted:#665d53;--border:#c8bfb0;--soft:#e8e0d0;--success:#2a6b4a;--accent:#1a3a5c;--danger:#8b2020;}
   *:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',sans-serif;min-height:100vh;font-size:15px;}
+  .skip-link{position:fixed;left:12px;top:-64px;z-index:1000;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;}
+  .skip-link:focus{top:12px;}
   header{background:var(--ink);color:var(--paper);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
   .logo{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;}
-  .logo span{color:var(--gold);}
-  .back-link{font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.06em;}
+  header .parent-brand,header .parent-brand span{color:#dbe4f0!important;}
+  header .logo{color:#f8fafc!important;}
+  header .logo span{color:#f2cf62!important;}
+  .back-link{font-family:'Noto Serif TC',monospace;font-size:11px;color:#dbe4f0!important;text-decoration:none;letter-spacing:0.06em;}
   main{max-width:480px;margin:0 auto;padding:28px 20px 60px;}
   h2{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;margin-bottom:6px;}
   .subtitle{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:24px;}
@@ -83,20 +87,36 @@
   .breadcrumb-sep{font-size:11px;color:#3a3530;}
   .disclaimer-bar{max-width:560px;margin:0 auto;padding:16px 24px 72px;font-size:11.5px;color:rgba(0,0,0,0.62);line-height:1.7;border-top:1px solid rgba(0,0,0,0.12);}
   .disclaimer-bar strong{color:rgba(0,0,0,0.80);}
+  .complete-catalog-nav{margin:32px auto 0;padding-top:16px;border-top:1px solid var(--border);}
+  .complete-catalog-nav a{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:var(--ink);font-weight:700;text-underline-offset:4px;}
 </style>
+<link rel="stylesheet" href="css/tool-page.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"婚後財產判斷器","description":"回答幾個問題，系統幫你判斷這筆財產是否應列入剩餘財產差額計算。","url":"https://inheritance.choulegal.com/property-check.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"婚後財產分類檢核","description":"依使用者輸入整理財產取得時間、來源、現況與夫妻財產制，提示待查證事項；不作成個案法律認定。","url":"https://inheritance.choulegal.com/property-check.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro"}}
 </script>
 <script src="js/supabase-config.js"></script>
 </head>
 <body class="property-check-page">
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 <header>
-  <a href="index.html" style="text-decoration:none;color:inherit"><div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div><div class="logo">Inheritance<span>Pro</span></div></a>
+  <a href="index.html" style="text-decoration:none;color:inherit"><div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div><div class="logo">Inheritance<span>Pro</span></div></a>
   <a href="property-split.html" class="back-link">← 返回計算器</a>
 </header>
-<main>
-  <h1>這筆財產算婚後財產嗎？</h1>
-  <p class="subtitle">回答幾個問題，系統幫你判斷這筆財產是否應列入剩餘財產差額計算。</p>
+<main id="main-content">
+  <h1>這筆財產怎麼分類？</h1>
+  <p class="subtitle">回答四個問題，整理可能適用的規則與待補文件。本頁不自動認定財產歸屬或是否列入剩餘財產。</p>
 
   <div class="progress-wrap">
     <div class="progress-label" id="progressLabel">步驟 1 / 4</div>
@@ -106,6 +126,10 @@
   <div id="breadcrumb" class="breadcrumb"></div>
   <div id="questionArea"></div>
   <div id="resultArea"></div>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
@@ -146,7 +170,7 @@
     {
       id: 'q4',
       text: '夫妻間有沒有另外約定財產制？',
-      hint: '法定財產制是預設，除非另外向法院登記約定，否則適用法定財產制。',
+      hint: '請依夫妻財產制契約及登記資料確認；未登記不當然等於夫妻間沒有約定。',
       options: [
         { label: '沒有，用法定財產制（預設）', value: 'legal', icon: '⚖️' },
         { label: '有約定分別財產制', value: 'separate', icon: '📋' },
@@ -198,123 +222,117 @@
   }
 
   function checkEarlyResult(){
-    // 婚前財產 → 不算（除非增值部分有爭議）
-    if(answers.q1 === 'before') return 'premarital';
-    if(answers.q1 === 'unsure') return 'unsure_time';
-
-    // 婚後取得
-    if(answers.q2 === 'inherit') return 'inherited';
-    if(answers.q2 === 'gift') return 'gifted';
-    if(answers.q2 === 'insurance') return 'insurance';
-
-    // 分別財產制
-    if(answers.q4 === 'separate') return 'separate_regime';
-    if(answers.q4 === 'unknown') return 'unknown_regime';
-
+    // 四項資訊互相影響，不因單一答案提前作成分類。
     return null;
   }
 
   function getFinalResult(){
-    // 婚後取得、非繼承非贈與、仍存在、法定財產制
+    if(answers.q4 === 'separate') return 'separate_regime';
+    if(answers.q4 === 'unknown') return 'unknown_regime';
+    if(answers.q1 === 'unsure') return 'unsure_time';
+    if(answers.q3 === 'spent') return 'spent';
+    if(answers.q3 === 'converted') return 'converted';
+    if(answers.q1 === 'before') return 'premarital';
+    if(answers.q2 === 'inherit') return 'inherited';
+    if(answers.q2 === 'gift') return 'gifted';
+    if(answers.q2 === 'insurance') return 'insurance';
     if(answers.q2 === 'earn') return 'counts_earn';
     if(answers.q2 === 'invest') return 'counts_invest';
     if(answers.q2 === 'appreciate') return 'counts_appreciate';
-    if(answers.q3 === 'spent') return 'spent';
-    if(answers.q3 === 'converted') return 'converted';
     return 'counts_general';
   }
 
   const results = {
     premarital: {
-      type: 'no',
-      icon: '❌',
-      verdict: '不算婚後財產',
-      explain: '婚前就已擁有的財產屬於「婚前財產」，不列入剩餘財產差額計算。即使婚後仍持有，也不因此變成婚後財產。',
-      law: '<strong>民法第1017條：</strong>夫或妻之財產分為婚前財產與婚後財產。婚前財產為結婚時所有之財產。不能證明為婚前或婚後財產者，推定為婚後財產。'
+      type: 'partial',
+      icon: '📁',
+      verdict: '先核對婚前取得與婚後孳息',
+      explain: '若文件能證明結婚時已取得，原財產可能屬婚前財產；但婚前財產於婚姻關係中所生孳息，民法另視為婚後財產。請保留取得、價值與後續收益的資料。',
+      law: '<strong>民法第1017條：</strong>區分婚前與婚後財產；婚前財產於婚姻關係存續中所生孳息，視為婚後財產。'
     },
     unsure_time: {
       type: 'partial',
       icon: '⚠️',
       verdict: '需要進一步確認',
-      explain: '無法確定取得時間時，依民法規定推定為婚後財產。如果你主張是婚前財產，需要提出證明（如購買憑證、贈與書等）。建議蒐集相關文件後諮詢律師。',
-      law: '<strong>民法第1017條第2項：</strong>不能證明為婚前或婚後財產者，推定為婚後財產。'
+      explain: '無法確定取得時間時，民法設有婚後財產推定，但仍要核對所有權人、資金流向及是否有其他排除規則。請先補購買、匯款、登記或贈與文件。',
+      law: '<strong>民法第1017條第1項：</strong>不能證明為婚前或婚後財產者，推定為婚後財產；不能證明為夫或妻所有者，另有共有推定。'
     },
     inherited: {
-      type: 'no',
-      icon: '❌',
-      verdict: '不算剩餘財產（繼承所得）',
-      explain: '婚後因繼承取得的財產，依民法明文規定不列入剩餘財產差額計算。這是立法者為了保護家族財產傳承所設計的例外。',
+      type: 'partial',
+      icon: '📁',
+      verdict: '繼承取得屬法定排除類型',
+      explain: '婚後因繼承取得的財產屬民法明文排除類型；仍應以繼承文件確認取得標的，並分開整理後續孳息、混同或處分所得。',
       law: '<strong>民法第1030-1條第1項但書：</strong>因繼承或其他無償取得之財產及慰撫金，不在分配之列。'
     },
     gifted: {
-      type: 'no',
-      icon: '❌',
-      verdict: '不算剩餘財產（贈與所得）',
-      explain: '婚後受贈的財產（包含父母的贈與）屬於「無償取得」，不列入剩餘財產差額計算。但若是夫妻互相贈與，則另當別論。',
+      type: 'partial',
+      icon: '📁',
+      verdict: '無償取得可能屬法定排除類型',
+      explain: '婚後無償取得的財產屬民法排除類型之一；請以贈與契約、金流與稅務資料確認究竟是贈與、借貸、借名或有對價移轉。',
       law: '<strong>民法第1030-1條第1項但書：</strong>因繼承或其他無償取得之財產及慰撫金，不在分配之列。'
     },
     insurance: {
-      type: 'no',
-      icon: '❌',
-      verdict: '通常不算剩餘財產',
-      explain: '慰撫金（如車禍精神賠償）明文排除在外。保險理賠金視情況而定：若為人身保險金（壽險、意外險）通常不列入；若為財產保險理賠（補償財產損失），則可能列入。建議諮詢律師確認。',
-      law: '<strong>民法第1030-1條第1項但書：</strong>慰撫金不在分配之列。保險給付性質需個案判斷。'
+      type: 'partial',
+      icon: '⚠️',
+      verdict: '不能只憑「保險金」分類',
+      explain: '民法明文排除的是慰撫金，不是所有保險給付。請核對險種、要保人、受益人、保費來源、給付原因與款項流向，再判斷是否屬現存婚後財產或其他排除項目。',
+      law: '<strong>民法第1030-1條第1項：</strong>明文排除繼承或其他無償取得之財產及慰撫金；保險給付仍須依其性質與個案資料判斷。'
     },
     separate_regime: {
-      type: 'no',
-      icon: '❌',
-      verdict: '分別財產制不適用本條',
-      explain: '剩餘財產差額分配請求權（民法第1030-1條）只適用於「法定財產制」。若夫妻已約定分別財產制，則無此請求權，各自管理、使用自己的財產。',
+      type: 'partial',
+      icon: '📋',
+      verdict: '先確認約定財產制的內容與效力',
+      explain: '民法第1030-1條以法定財產制關係消滅為前提。若確有分別財產制或其他約定，須查契約成立、適用期間及相關登記，不能只靠本次勾選排除權利。',
       law: '<strong>民法第1030-1條：</strong>本條僅適用於法定財產制。分別財產制之夫妻，各保有其財產之所有權。'
     },
     unknown_regime: {
       type: 'partial',
       icon: '⚠️',
       verdict: '需確認財產制種類',
-      explain: '若不確定是否有約定財產制，可至戶政事務所或法院查詢是否有登記。沒有登記的話，預設適用法定財產制，剩餘財產差額分配請求權適用。',
-      law: '<strong>民法第1005條：</strong>夫妻未以契約訂立夫妻財產制者，除本法另有規定外，以法定財產制為其夫妻財產制。'
+      explain: '請調閱夫妻財產制契約及登記資料。民法以未訂立契約時適用法定財產制，但是否曾有書面約定、何時生效及能否對抗第三人，不能只由「有無登記」一項推定。',
+      law: '<strong>民法第1005條：</strong>夫妻未以契約訂立夫妻財產制者，除法律另有規定外，以法定財產制為其夫妻財產制。'
     },
     counts_earn: {
-      type: 'yes',
-      icon: '✅',
-      verdict: '算！應列入婚後財產',
-      explain: '婚後靠工作或事業取得的薪資、獎金、報酬等，是最典型的婚後財產，應列入剩餘財產差額計算。',
-      law: '<strong>民法第1017條：</strong>婚後財產為婚姻關係存續中取得之財產。<br><strong>民法第1030-1條：</strong>婚後財產扣除債務後，差額應平均分配。'
+      type: 'partial',
+      icon: '🧾',
+      verdict: '婚後所得通常需列入資料盤點',
+      explain: '婚姻關係中取得的工作或事業所得通常是婚後財產盤點重點；仍須確認目前是否現存、債務、追加計算及法定排除項目。',
+      law: '<strong>民法第1017條、第1030-1條：</strong>先區分婚前與婚後財產，再依法定財產制關係消滅時的現存財產、債務與排除項目計算。'
     },
     counts_invest: {
-      type: 'yes',
-      icon: '✅',
-      verdict: '算！應列入婚後財產',
-      explain: '婚後以婚後財產進行投資所獲得的利益（股票獲利、基金收益等），屬於婚後財產。但若是以婚前財產投資所得，實務上有爭議，建議諮詢律師。',
-      law: '<strong>民法第1017條：</strong>婚後財產為婚姻關係存續中取得之財產，包含投資所得。'
+      type: 'partial',
+      icon: '🧾',
+      verdict: '需追查投資本金與交易紀錄',
+      explain: '請分開整理投資本金來源、婚後交易、配息、出售所得與目前持有標的；不能只看到「投資獲利」就自動認定全部列入或排除。',
+      law: '<strong>民法第1017條：</strong>婚前財產在婚姻中所生孳息視為婚後財產；其他價值變動與替代財產須依取得及流向證據分類。'
     },
     counts_appreciate: {
       type: 'partial',
       icon: '⚠️',
-      verdict: '部分算，需視情況判斷',
-      explain: '若不動產是婚前購買，婚後增值的部分在實務上有爭議。通常法院認為婚前財產本身不算，但若增值是因婚後共同努力（如裝修、經營）所致，另當別論。建議諮詢律師釐清。',
-      law: '<strong>民法第1017條：</strong>婚前財產不列入，但婚後增值部分各法院見解不一，需個案判斷。'
+      verdict: '增值不能單靠勾選分類',
+      explain: '請先確認原財產取得時間、增值是否已實現、婚後出資或勞務、貸款清償與權利變動。這些事實會影響計算方式，本頁不套用固定增值規則。',
+      law: '<strong>民法第1017條：</strong>先區分婚前、婚後財產；若另有婚前與婚後財產相互清償情形，須再查閱官方民法法定財產制規定並依金流個別檢視。'
     },
     spent: {
       type: 'partial',
       icon: '⚠️',
-      verdict: '已花掉，計算上較複雜',
-      explain: '婚後財產若已花掉，原則上不計入現存財產。但若是故意在離婚前大量消耗財產以減少對方請求，法院可能追究。建議保留相關支出憑證說明用途。',
-      law: '<strong>民法第1030-3條：</strong>夫或妻為減少他方對剩餘財產之分配，而於法律關係消滅前五年內處分其婚後財產者，他方得請求將該財產追加計算。'
+      verdict: '已處分財產仍須查原因與時間',
+      explain: '現已不存在不代表一律忽略。若有為減少他方分配而處分婚後財產的情形，法律設有追加計算規則；日常支出、相當贈與及其他處分則須分別核對。',
+      law: '<strong>民法第1030-3條：</strong>以減少他方分配為目的，於法定財產制關係消滅前五年內處分婚後財產者，符合要件時應追加計算；法律另有例外。'
     },
     converted: {
-      type: 'yes',
-      icon: '✅',
-      verdict: '算！轉換形式後仍列入',
-      explain: '婚後財產轉換形式（例如：薪水買了股票、賣房後存入銀行）後，仍屬婚後財產。應以目前持有的形式計算其價值列入。',
-      law: '<strong>民法第1030-1條：</strong>現存之婚後財產為計算基準，形式轉換不影響其婚後財產性質。'
+      type: 'partial',
+      icon: '🔄',
+      verdict: '需追查替代財產的來源與流向',
+      explain: '請保留出售、匯款、再投資與登記文件。替代財產是否仍可追溯至婚前、婚後或法定排除財產，不能只依目前形式判斷。',
+      law: '<strong>民法第1017條、第1030-1條：</strong>須先依證據分類現存財產，再處理債務與法定排除項目。'
     },
     counts_general: {
-      type: 'yes',
-      icon: '✅',
-      verdict: '算！應列入婚後財產',
-      explain: '此筆財產符合婚後財產的認定條件，應列入剩餘財產差額計算。',
-      law: '<strong>民法第1030-1條：</strong>法定財產制關係消滅時，婚後財產扣除債務後，差額應平均分配。'
+      type: 'partial',
+      icon: '🧾',
+      verdict: '目前資料傾向列入婚後財產盤點',
+      explain: '這是資料整理提示，不是法律認定。仍須確認所有權、取得日期、資金來源、現存狀態、債務與排除項目。',
+      law: '<strong>民法第1017條、第1030-1條：</strong>財產分類與剩餘財產差額計算須依完整證據及法定要件判斷。'
     }
   };
 
@@ -330,7 +348,7 @@
         <div class="result-explain">${r.explain}</div>
         <div class="result-law">${r.law}</div>
       </div>
-      <button class="btn-again" onclick="restart()">🔄 再判斷一筆財產</button>
+      <button class="btn-again" onclick="restart()">🔄 再整理一筆財產</button>
       <button class="btn-back-calc" onclick="window.location.href='property-split.html'">← 返回計算器</button>`;
   }
 
@@ -339,7 +357,7 @@
     const current = Math.min(currentQ + 1, total);
     const pct = done ? 100 : (currentQ / total * 100);
     document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressLabel').textContent = done ? '判斷完成' : `步驟 ${current} / ${total}`;
+    document.getElementById('progressLabel').textContent = done ? '資料整理完成' : `步驟 ${current} / ${total}`;
   }
 
   function updateBreadcrumb(){
@@ -359,7 +377,7 @@
 
   render();
 </script>
-<div class="disclaimer-bar"><strong>免責聲明</strong>：本平台之計算結果僅供初步參考，不構成法律意見或法律諮詢服務。</div>
+<div class="disclaimer-bar"><strong>判斷界線</strong>：本頁只依勾選內容整理待查事項，不認定財產歸屬、夫妻財產制、排除項目或可請求金額。<br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" target="_blank" rel="noopener noreferrer">官方法源：全國法規資料庫「民法」</a>（本頁核對日：2026-07-26）</div>
 <script defer src="js/coffee-button.js"></script>
 <script type="module" src="js/auth-bar.js"></script>
 </body>

@@ -8,11 +8,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>剩餘財產差額分配請求權｜InheritancePro</title>
-<meta name="description" content="依民法§1030-1計算離婚剩餘財產差額分配請求權，自動比對婚前婚後財產變動，精準算出可請求金額。免費使用，立即試算。">
+<meta name="description" content="依使用者輸入整理雙方財產、債務與排除項目，透明列出剩餘財產差額及二分之一算術；是否適用、項目歸屬與實際權利須依個案確認。">
 <meta name="keywords" content="剩餘財產分配,民法1030-1條,離婚財產計算,法定財產制,婚後財產,配偶財產請求權">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="剩餘財產差額分配請求權計算｜InheritancePro">
-<meta property="og:description" content="依民法第1030-1條計算離婚後配偶可請求之剩餘財產差額，含慰撫金排除與2年時效計算。免費使用。">
+<meta property="og:description" content="透明整理雙方輸入值、剩餘財產差額與二分之一算術，不直接認定個案可請求金額。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/property-split.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="400">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="剩餘財產差額分配請求權｜InheritancePro">
-<meta name="twitter:description" content="依民法1030-1條計算離婚財產分配，免費使用。">
+<meta name="twitter:description" content="整理剩餘財產輸入值與差額算術；法律適用與實際權利須另行確認。">
 <link rel="canonical" href="https://inheritance.choulegal.com/property-split.html">
 <link rel="stylesheet" href="css/tool-page.css">
 <script src="js/pdf-export.js"></script>
@@ -32,9 +32,9 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "剩餘財產差額分配請求權計算",
-    "alternateName": "剩餘財產分配試算工具｜InheritancePro",
-    "description": "依民法§1030-1計算離婚後配偶可請求之剩餘財產差額，自動比對婚前婚後財產變動，含慰撫金排除與時效計算。免費使用。",
+    "name": "剩餘財產差額資料試算",
+    "alternateName": "剩餘財產差額算術工具｜InheritancePro",
+    "description": "依使用者輸入整理雙方財產、債務與排除項目，列出差額及二分之一算術；不直接認定個案權利。",
     "url": "https://inheritance.choulegal.com/property-split.html",
     "applicationCategory": "FinanceApplication",
     "applicationSubCategory": "民法財產權計算工具",
@@ -48,14 +48,14 @@
       "priceCurrency": "TWD"
     },
     "featureList": [
-      "民法§1030-1 剩餘財產差額分配試算",
-      "婚前婚後財產自動比對",
-      "慰撫金排除計算",
-      "請求權時效自動判定"
+      "雙方財產與債務輸入整理",
+      "排除項目與淨值算術",
+      "差額及二分之一透明計算",
+      "日期區間推算"
     ],
     "publisher": {
-      "@type": "Organization",
-      "name": "周全法律科技 ChouLegal",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com"
     }
   },
@@ -194,17 +194,30 @@
 <script src="js/case-law-render.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">剩餘財產差額分配</div>
   </a>
   <a class="home-link" href="index.html" style="font-family:'Noto Serif TC',monospace;font-size:11px;color:#7a6f62;text-decoration:none;letter-spacing:0.08em;">← 首頁</a>
 </header>
-<main>
+<main id="main-content">
   <h1>剩餘財產差額<br>分配請求權</h1>
-  <p class="subtitle">依民法第1030-1條，法定財產制婚姻關係消滅時，財產較少的一方得向另一方請求差額的二分之一。</p>
+  <p class="subtitle">依輸入值列出雙方淨值、差額與二分之一算術。這個數字不等於法院會認定的金額，也不判斷哪一方實際享有權利。</p>
 
   <div class="info-box"><strong>⚖️ 適用條件：</strong>夫妻採<strong>法定財產制</strong>，且婚姻關係因<strong>死亡、離婚、改用其他財產制</strong>而消滅。分別財產制不適用本條。</div>
 
@@ -226,24 +239,24 @@
     <div class="person-header"><div class="person-dot a"></div><div class="person-label">甲方（請求人）</div></div>
     <div class="section-title">現存財產</div>
     <div class="input-group">
-      <label>現存財產總額<span class="hint">含婚前婚後所有來源合計</span></label>
+      <label for="a_asset">目前可辨識的財產合計<span class="hint">先列入，再逐項填寫同一範圍內的排除項目</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_asset" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="section-title" style="margin-top:16px">扣除項目</div>
     <div class="input-group">
-      <label>婚後負擔之債務總額</label>
+      <label for="a_debt">婚後負擔之債務總額</label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_debt" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group">
-      <label>婚前帶入之財產</label>
+      <label for="a_premarital">其中：可辨識的婚前財產本金<span class="hint">婚後孳息須另行分類</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_premarital" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group">
-      <label>婚後繼承或受贈之財產<span class="hint">不列入剩餘財產</span></label>
+      <label for="a_inherited">婚後繼承或受贈之財產<span class="hint">不列入剩餘財產</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_inherited" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group solatium-group">
-      <label>慰撫金（精神損害賠償）<span class="solatium-tag">依法排除</span></label>
+      <label for="a_solatium">慰撫金（精神損害賠償）<span class="solatium-tag">依法排除</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_solatium" placeholder="0" min="0" inputmode="numeric"></div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7;">依民法§1030-1 但書，慰撫金<strong>不列入</strong>剩餘財產分配；若已含於上方現存財產金額中，請填入慰撫金額度以便計算時扣除（法律效果等同未列入）。</div>
     </div>
@@ -255,30 +268,30 @@
     <div class="person-header"><div class="person-dot b"></div><div class="person-label">乙方（他方配偶）</div></div>
     <div class="section-title">現存財產</div>
     <div class="input-group">
-      <label>現存財產總額<span class="hint">含婚前婚後所有來源合計</span></label>
+      <label for="b_asset">目前可辨識的財產合計<span class="hint">先列入，再逐項填寫同一範圍內的排除項目</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_asset" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="section-title" style="margin-top:16px">扣除項目</div>
     <div class="input-group">
-      <label>婚後負擔之債務總額</label>
+      <label for="b_debt">婚後負擔之債務總額</label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_debt" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group">
-      <label>婚前帶入之財產</label>
+      <label for="b_premarital">其中：可辨識的婚前財產本金<span class="hint">婚後孳息須另行分類</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_premarital" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group">
-      <label>婚後繼承或受贈之財產<span class="hint">不列入剩餘財產</span></label>
+      <label for="b_inherited">婚後繼承或受贈之財產<span class="hint">不列入剩餘財產</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_inherited" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group solatium-group">
-      <label>慰撫金（精神損害賠償）<span class="solatium-tag">依法排除</span></label>
+      <label for="b_solatium">慰撫金（精神損害賠償）<span class="solatium-tag">依法排除</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_solatium" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <a href="property-check.html" style="display:block;margin-top:12px;font-size:12px;color:var(--accent);text-decoration:none;font-family:'Noto Sans TC',sans-serif;">🔍 不確定某筆財產算不算婚後財產？點這裡判斷 →</a>
   </div>
 
-  <button class="btn-calc" onclick="calculate()">計算請求金額 →</button>
+  <button class="btn-calc" onclick="calculate()">整理差額算術 →</button>
 
   <!-- 結果區域 -->
   <div id="resultSection">
@@ -312,13 +325,13 @@
     <div class="limitation-card">
       <div class="section-title">請求時效計算器</div>
       <div class="input-group">
-        <label style="font-size:13px;color:#2a4a6a">知悉日期（知悉婚姻關係消滅之日）</label>
+        <label for="knowledgeDate" style="font-size:13px;color:#2a4a6a">主張知悉有剩餘財產差額的日期<span style="font-weight:400;color:var(--muted);font-size:12px">起算點仍須依證據確認</span></label>
         <div class="input-prefix" style="border-color:#b8d0e8;background:#fff;">
           <input type="date" id="knowledgeDate" style="font-family:'Noto Serif TC',monospace;font-size:13px;border:none;background:transparent;padding:10px 0;flex:1;color:var(--ink);" oninput="calcLimitation()">
         </div>
       </div>
       <div class="input-group" style="margin-bottom:0">
-        <label style="font-size:13px;color:#2a4a6a">婚姻終止日期（離婚登記日或死亡日）<span style="font-weight:400;color:var(--muted);font-size:12px">用於計算5年絕對時效</span></label>
+        <label for="terminationDate" style="font-size:13px;color:#2a4a6a">主張法定財產制關係消滅的日期<span style="font-weight:400;color:var(--muted);font-size:12px">用於日曆推算；法律日期須另行確認</span></label>
         <div class="input-prefix" style="border-color:#b8d0e8;background:#fff;">
           <input type="date" id="terminationDate" style="font-family:'Noto Serif TC',monospace;font-size:13px;border:none;background:transparent;padding:10px 0;flex:1;color:var(--ink);" oninput="calcLimitation()">
         </div>
@@ -331,10 +344,11 @@
       <strong>民法第1030-1條第1項：</strong>法定財產制關係消滅時，夫或妻現存之婚後財產，扣除婚姻關係存續中所負債務後，如有剩餘，其雙方剩餘財產之差額，應平均分配。但因繼承或其他無償取得之財產及<strong>慰撫金</strong>不在此限。
     </div>
     <div class="law-note">
-      <strong>民法第1030-1條第2項：</strong>依前項規定，平均分配顯失公平者，法院得調整或免除其分配額。（例如：一方對婚姻破裂有重大過失，或一方對家庭貢獻顯著不對等時，法院得依職權調整。）
+      <strong>民法第1030-1條第2項及第3項：</strong>一方對婚姻生活無貢獻或協力，或有其他情事，致平均分配有失公平者，法院得調整或免除；法院須依法綜合衡酌家事勞動、子女照顧、家庭協力、共同生活與分居期間、財產取得時間及雙方經濟能力等因素。
     </div>
     <div class="law-note" style="border-left-color:var(--accent)">
-      <strong>民法第1030-4條（請求時效）：</strong>第1030-1條之請求權，自請求權人知有剩餘財產之差額時起，<strong>二年間</strong>不行使而消滅。自法律關係消滅時起，逾<strong>五年</strong>者，亦同。
+      <strong>民法第1030-1條第5項（請求時效）：</strong>本條請求權，自請求權人知有剩餘財產之差額時起，<strong>二年間</strong>不行使而消滅；自法定財產制關係消滅時起，逾<strong>五年</strong>者，亦同。本頁只做輸入日期的日曆推算，不認定起算點、中斷、不完成或時效效果。
+      <br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" target="_blank" rel="noopener noreferrer">官方法源：全國法規資料庫「民法」</a>（本頁核對日：2026-07-26）
     </div>
 
     <button class="btn-pdf" id="btnPdf" onclick="downloadPDF()">⬇ 下載 PDF 報告</button>
@@ -344,11 +358,11 @@
     <div style="background:#eef3fa;border:1.5px solid #3a5a80;border-radius:12px;padding:16px 20px;margin-top:16px">
       <div style="font-size:12px;font-weight:700;color:#1a3a5c;letter-spacing:0.04em;margin-bottom:10px">⚖ 若擔心對方脫產怎麼辦</div>
       <div style="font-size:12px;color:#1a2a3a;line-height:1.9">
-        <strong>請求時效要注意</strong>：知道有差額起 <strong>2 年</strong>內、離婚或配偶死亡起 <strong>5 年</strong>內，以先到的為準。建議一發現就儘快處理，避免超過時效。<br>
-        <strong>對方在脫產怎麼辦（民法§1020-1）</strong>：如果發現對方正在變賣或移轉婚後財產，可以向法院聲請宣告該處分行為無效，搭配假扣押一起使用更有保障。<br>
-        <strong>什麼是假扣押</strong>：在正式起訴前，可以先向法院聲請假扣押，凍結對方的不動產或銀行帳戶，防止財產被轉走。需提供擔保金（通常為請求金額的三分之一）。<br>
-        <strong>慰撫金不列入分配</strong>：民法§1030-1 第一項但書排除「慰撫金」，但僅限人身傷害的慰撫金，其他財產性損害賠償仍要列入計算。<br>
-        <strong>對方說是婚前財產時</strong>：依民法§1017第2項，主張是婚前財產的一方要自己舉證。如果舉證不出來，法律上推定為婚後財產，對您有利。
+        <strong>請求時效要注意</strong>：民法第1030-1條第5項分別以「知有剩餘財產差額」及「法定財產制關係消滅」設定期間；實際起算點及有無中斷、不完成事由須看證據。<br>
+        <strong>懷疑對方移轉財產時（民法第1020-1條）</strong>：婚姻關係存續中，特定無償行為或雙方均明知有害請求權的有償行為，可能涉及向法院聲請撤銷；不是所有處分都當然無效。<br>
+        <strong>保全程序不是自動核准</strong>：是否可聲請假扣押、需釋明哪些事實及法院命供擔保的金額，均由個案與法院裁定決定，本頁不估算固定擔保比例。<br>
+        <strong>慰撫金不列入分配</strong>：民法第1030-1條第1項明文排除慰撫金；其他給付是否屬慰撫金及金額可否排除，仍須依給付原因與證明判斷。<br>
+        <strong>取得時間無法證明時</strong>：民法第1017條第1項規定，不能證明為婚前或婚後財產者，推定為婚後財產；婚前財產於婚姻中所生孳息則依同條第2項視為婚後財產。
       </div>
     </div>
 
@@ -358,6 +372,10 @@
       <a class="cross-link-btn" href="prescription.html">⏱ 消滅時效計算機　請求權2年時效 <span>→</span></a>
     </div>
   </div>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
@@ -410,12 +428,9 @@
     // Hero
     const heroEl = document.getElementById('resultHero');
     if (claim === 0) {
-      heroEl.innerHTML = '<div class="no-claim">雙方剩餘財產相等，無請求權發生。</div>';
+      heroEl.innerHTML = '<div class="no-claim">依目前輸入，雙方剩餘財產淨值差額為 0。這不代表已完成法律認定。</div>';
     } else {
-      const requester = aNet < bNet ? '甲方' : '乙方';
-      const respondent = aNet < bNet ? '乙方' : '甲方';
-      heroEl.innerHTML = `<div class="result-hero"><div class="label">可請求金額</div><div class="result-amount">${fmt(claim)}</div><div class="result-sub">${requester} 得向 ${respondent} 請求此金額</div></div>`;
-      IP_renderCaseLaw('propertySplit', claim, 'resultHero');
+      heroEl.innerHTML = `<div class="result-hero"><div class="label">輸入差額的二分之一</div><div class="result-amount">${fmt(claim)}</div><div class="result-sub">純算術結果；不代表可請求、應給付或法院會認定的金額</div></div>`;
     }
 
     // 明細雙欄
@@ -423,13 +438,11 @@
     document.getElementById('detail_b').innerHTML = buildDetailCol(bAsset, bDebt, bPre, bInh, bSol, bNet, '#1a3a5c');
 
     // 差額 + 請求金額
-    const requester2 = aNet < bNet ? '甲方' : '乙方';
-    const respondent2 = aNet < bNet ? '乙方' : '甲方';
     document.getElementById('summaryRows').innerHTML = `
       <div class="summary-row"><span class="sr-label">甲方剩餘財產</span><span class="sr-val" style="color:var(--gold)">${fmt(aNet)}</span></div>
       <div class="summary-row"><span class="sr-label">乙方剩餘財產</span><span class="sr-val" style="color:var(--accent)">${fmt(bNet)}</span></div>
       <div class="summary-row"><span class="sr-label">差額（兩方相減）</span><span class="sr-val">${fmt(diff)}</span></div>
-      <div class="claim-row"><span class="sr-label">請求金額（差額 ÷ 2）${claim > 0 ? '，由 ' + requester2 + ' 向 ' + respondent2 + ' 請求' : ''}</span><span class="sr-val">${fmt(claim)}</span></div>`;
+      <div class="claim-row"><span class="sr-label">差額 ÷ 2（純算術）</span><span class="sr-val">${fmt(claim)}</span></div>`;
 
     document.getElementById('resultSection').style.display = 'block';
     document.getElementById('btnPdf').style.display = 'block';
@@ -462,13 +475,13 @@
       let cls, msg;
       if (days < 0) {
         cls = 'expired';
-        msg = `<span class="lim-date">${label}：${fmtDate(expire)}</span><span class="lim-days">⚠ 時效已於 ${Math.abs(days)} 天前屆至，請立即諮詢律師確認是否有中斷或不完成事由。</span>`;
+        msg = `<span class="lim-date">${label}：${fmtDate(expire)}</span><span class="lim-days">依所填日期推算，該日期早於今天 ${Math.abs(days)} 天；是否發生時效效果、起算點或中斷等事由，須另行確認。</span>`;
       } else if (days <= 90) {
         cls = 'warn';
-        msg = `<span class="lim-date">${label}：${fmtDate(expire)}</span><span class="lim-days">注意！距時效屆至僅剩 <strong>${days} 天</strong>，建議儘速向法院提起訴訟或進行調解。</span>`;
+        msg = `<span class="lim-date">${label}：${fmtDate(expire)}</span><span class="lim-days">依所填日期推算，距該日期 <strong>${days} 天</strong>；請儘速攜帶文件確認起算點與可採程序。</span>`;
       } else {
         cls = 'ok';
-        msg = `<span class="lim-date">${label}：${fmtDate(expire)}</span><span class="lim-days">距時效屆至尚有 <strong>${days} 天</strong>，時效充裕，仍建議及早準備。</span>`;
+        msg = `<span class="lim-date">${label}：${fmtDate(expire)}</span><span class="lim-days">依所填日期推算，距該日期 <strong>${days} 天</strong>；本頁不認定時效仍存在或已消滅。</span>`;
       }
       return `<div class="lim-result ${cls}" style="margin-top:12px">${msg}</div>`;
     }
@@ -497,12 +510,12 @@
     }
 
     if (expire2 && expire5) {
-      const binding = expire2 < expire5 ? '2年時效（知悉日起算）' : '5年絕對時效（婚姻終止日起算）';
+      const binding = expire2 < expire5 ? '知悉日起 2 年的試算日' : '法定財產制關係消滅日起 5 年的試算日';
       const bindingDays = expire2 < expire5 ? days2 : days5;
       const warnCls = bindingDays < 0 ? 'expired' : bindingDays <= 90 ? 'warn' : 'ok';
       html += `<div class="lim-result ${warnCls}" style="margin-top:10px;border-style:dashed">
-        <span class="lim-date">⚖ 實際拘束期限：以較早者為準 → ${binding}</span>
-        <span class="lim-days">民法第1030-4條：兩期限以先屆至者為準，請務必在較早期限前行使請求權。</span>
+        <span class="lim-date">兩個輸入日期的較早日曆推算 → ${binding}</span>
+        <span class="lim-days">民法第1030-1條第5項同時設有兩段期間；本頁不認定輸入日就是法律上的起算日，也不認定時效已完成。</span>
       </div>`;
     } else if (!knowledgeDateStr && !terminationDateStr) {
       html = '';
@@ -530,8 +543,6 @@
     const { aAsset, aDebt, aPre, aInh, aSol, bAsset, bDebt, bPre, bInh, bSol, aNet, bNet, diff, claim } = lastResult;
     const termination = getTermination();
     const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
-    const requester = aNet < bNet ? '甲方' : '乙方';
-    const respondent = aNet < bNet ? '乙方' : '甲方';
 
     function fmtP(n) { return 'NT$ ' + Math.round(n).toLocaleString('zh-TW'); }
     function deductRow(label, val) {
@@ -540,7 +551,7 @@
 
     return `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>剩餘財產差額分配報告</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&family=DM+Mono:wght@400;500&display=swap');
+@import url('__PROT_18__');
 body{font-family:'Noto Sans TC',sans-serif;padding:40px;max-width:700px;margin:0 auto;font-size:13px;color:#1a1410;}
 .header{border-bottom:3px solid #1a1410;padding-bottom:18px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}
 .logo{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;}
@@ -569,9 +580,7 @@ td{padding:9px 12px;border-bottom:1px solid #e8e0d0;}
   <div class="meta">產出日期：${today}<br>依民法第1030-1條</div>
 </div>
 <div><span class="termination-badge">婚姻關係消滅原因：${termination}</span></div>
-${claim > 0
-  ? `<div class="result-box"><div class="lbl">可請求金額</div><div class="amount">${fmtP(claim)}</div><div class="sub">${requester} 得向 ${respondent} 請求</div></div>`
-  : `<div style="background:#edf7f1;border:1.5px solid #a8d4b8;border-radius:10px;padding:16px;text-align:center;color:#2a6b4a;font-weight:500;margin-bottom:24px">雙方剩餘財產相等，無請求權發生。</div>`}
+<div class="result-box"><div class="lbl">輸入差額的二分之一</div><div class="amount">${fmtP(claim)}</div><div class="sub">純算術結果；不認定可請求或應給付金額</div></div>
 <table>
   <thead><tr><th>計算項目</th><th>甲方</th><th>乙方</th></tr></thead>
   <tbody>
@@ -582,13 +591,13 @@ ${claim > 0
     <tr><td>－ 慰撫金（依法排除）</td><td class="val" style="color:#9b5c88">${aSol > 0 ? '－ ' + fmtP(aSol) : '－'}</td><td class="val" style="color:#9b5c88">${bSol > 0 ? '－ ' + fmtP(bSol) : '－'}</td></tr>
     <tr class="net-row"><td>= 剩餘財產</td><td class="val" style="color:#c4932a">${fmtP(aNet)}</td><td class="val" style="color:#1a3a5c">${fmtP(bNet)}</td></tr>
     <tr><td>差額</td><td class="val" colspan="2">${fmtP(diff)}</td></tr>
-    <tr class="claim-row"><td>請求金額（差額 ÷ 2）</td><td class="val" colspan="2">${fmtP(claim)}</td></tr>
+    <tr class="claim-row"><td>差額 ÷ 2（純算術）</td><td class="val" colspan="2">${fmtP(claim)}</td></tr>
   </tbody>
 </table>
 <div class="law-box"><strong>民法第1030-1條第1項：</strong>法定財產制關係消滅時，夫或妻現存之婚後財產，扣除婚姻關係存續中所負債務後，如有剩餘，其雙方剩餘財產之差額，應平均分配。但因繼承或其他無償取得之財產及慰撫金不在此限。</div>
-<div class="law-box"><strong>民法第1030-1條第2項：</strong>依前項規定，平均分配顯失公平者，法院得調整或免除其分配額。</div>
-<div class="law-box accent"><strong>民法第1030-4條（請求時效）：</strong>第1030-1條之請求權，自請求權人知有剩餘財產之差額時起，二年間不行使而消滅。自法律關係消滅時起，逾五年者，亦同。</div>
-<div class="footer">© ${new Date().getFullYear()} InheritancePro &nbsp;·&nbsp; inheritance.choulegal.com<br>本報告僅供參考，不構成法律意見。實際案件請諮詢專業律師。</div>
+<div class="law-box"><strong>民法第1030-1條第2項及第3項：</strong>平均分配有失公平時，法院得依法律列舉因素調整或免除；本報告不判斷法院是否會調整。</div>
+<div class="law-box accent"><strong>民法第1030-1條第5項（請求時效）：</strong>自請求權人知有剩餘財產之差額時起二年；自法定財產制關係消滅時起逾五年者亦同。起算點與時效效果須依個案確認。</div>
+<div class="footer">© ${new Date().getFullYear()} InheritancePro &nbsp;·&nbsp; inheritance.choulegal.com<br>本報告只重現輸入值與加減除法。財產歸屬、排除項目、時效及實際權利須依個案確認。</div>
 <script defer src="js/coffee-button.js"><\/script>
 </body></html>`;
   }
@@ -599,7 +608,7 @@ ${claim > 0
     exportPDF(html, 'InheritancePro-剩餘財產分配');
   }
 </script>
-<div class="disclaimer-bar"><strong>免責聲明</strong>：本平台之計算結果僅供初步參考，不構成法律意見或法律諮詢服務。</div>
+<div class="disclaimer-bar"><strong>判斷界線</strong>：本頁只重現輸入值與加減除法。財產歸屬、債務可否扣除、法定財產制是否適用、時效起算及實際權利，均須依完整文件與個案確認。</div>
 <script type="module" src="js/components/save-button.js"></script>
 <script src="js/supabase-config.js"></script>
 <script type="module" src="js/auth-bar.js"></script>

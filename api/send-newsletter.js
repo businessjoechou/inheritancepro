@@ -55,7 +55,7 @@ export default async function handler(req, res) {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            from: '周全法律科技 ChouLegal <notify@choulegal.com>',
+            from: '台灣數位法治與AI教育推廣協會專案團隊（籌備中） <notify@choulegal.com>',
             to: sub.email,
             reply_to: 'businessjoechou@gmail.com',
             subject: subject,

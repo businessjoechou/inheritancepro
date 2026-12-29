@@ -3,7 +3,7 @@
 // DO NOT EDIT MANUALLY. Run `npm run build:core` to regenerate.
 // Source of truth: /Users/chouchunyeh/Desktop/choulegal/packages/core-inheritance/
 
-// ../../packages/core-inheritance/src/estate-tax.js
+// packages/core-inheritance/src/estate-tax.js
 var V2025 = {
   lawVersion: "2025 (\u8CA1\u653F\u90E8 113/11/28 \u516C\u544A)",
   appliesFrom: "2025-01-01",
@@ -190,7 +190,7 @@ function calcEstateTaxFull(p) {
   };
 }
 
-// ../../packages/core-inheritance/src/gift-tax.js
+// packages/core-inheritance/src/gift-tax.js
 var V20252 = {
   lawVersion: "2025 (\u8CA1\u653F\u90E8 113/11/28 \u516C\u544A)",
   appliesFrom: "2025-01-01",
@@ -303,7 +303,7 @@ function planGiftYears(totalAmount, opts = {}) {
   return { freeYears, remainder, annualExempt: v.annualExempt };
 }
 
-// ../../packages/core-inheritance/src/inheritance.js
+// packages/core-inheritance/src/inheritance.js
 function getHeirTier(state) {
   if (state.children > 0) return 1;
   if (state.parents > 0) return 2;
@@ -346,17 +346,43 @@ function calcStatutoryShare(p) {
     representatives = [],
     renounce = {}
   } = p;
-  const tier = getHeirTier({ children, parents, siblings, grandparents });
-  const tierKey = (
-    /** @type {''|'children'|'parents'|'siblings'|'grandparents'} */
-    ["", "children", "parents", "siblings", "grandparents"][tier]
+  const tierKeys = (
+    /** @type {const} */
+    ["children", "parents", "siblings", "grandparents"]
   );
-  const bloodCount = tierKey === "children" ? children : tierKey === "parents" ? parents : tierKey === "siblings" ? siblings : tierKey === "grandparents" ? grandparents : 0;
-  const renounced = tierKey && renounce[
-    /** @type {'children'|'parents'|'siblings'|'grandparents'} */
-    tierKey
-  ] || 0;
-  const effectiveBlood = Math.max(0, bloodCount - renounced);
+  const counts = { children, parents, siblings, grandparents };
+  let tier = 0;
+  let tierKey = (
+    /** @type {''|'children'|'parents'|'siblings'|'grandparents'} */
+    ""
+  );
+  let bloodCount = 0;
+  let renounced = 0;
+  let effectiveBlood = 0;
+  for (let index = 0; index < tierKeys.length; index++) {
+    const key = tierKeys[index];
+    const count = counts[key];
+    const waived = renounce[key] || 0;
+    if (!Number.isInteger(count) || count < 0 || !Number.isInteger(waived) || waived < 0 || waived > count) {
+      throw new RangeError(`${key} \u4EBA\u6578\u8207\u62CB\u68C4\u4EBA\u6578\u9808\u70BA\u975E\u8CA0\u6574\u6578\uFF0C\u4E14\u62CB\u68C4\u4EBA\u6578\u4E0D\u5F97\u8D85\u904E\u8A72\u9806\u4F4D\u4EBA\u6578`);
+    }
+    if (count === 0) continue;
+    const active = count - waived;
+    if (index === 0 && active === 0) {
+      return {
+        warning: "\u5168\u6578\u7B2C\u4E00\u9806\u4F4D\u62CB\u68C4\u5F8C\uFF0C\u9808\u88DC\u5145\u6B21\u89AA\u7B49\u76F4\u7CFB\u8840\u89AA\u5351\u89AA\u5C6C\u8CC7\u6599",
+        law: "\u6C11\u6CD5\xA71176",
+        heirs: []
+      };
+    }
+    if (active === 0) continue;
+    tier = index + 1;
+    tierKey = key;
+    bloodCount = count;
+    renounced = waived;
+    effectiveBlood = active;
+    break;
+  }
   if (tier === 1 && effectiveBlood <= 0) {
     return {
       warning: "\u5168\u6578\u5B50\u5973\u62CB\u68C4\u7E7C\u627F",
@@ -397,7 +423,10 @@ function calcStatutoryShare(p) {
       });
     }
     for (let i = 0; i < dec; i++) {
-      const repCount = representatives[i] || 1;
+      const repCount = representatives[i];
+      if (!Number.isInteger(repCount) || repCount <= 0) {
+        throw new RangeError(`\u7B2C ${i + 1} \u4F4D\u5DF2\u6545\u5B50\u5973\u9808\u63D0\u4F9B\u5927\u65BC 0 \u7684\u6574\u6578\u4EE3\u4F4D\u7E7C\u627F\u4EBA\u6578`);
+      }
       const perRep = perSlot / repCount;
       for (let j = 0; j < repCount; j++) {
         heirs.push({
@@ -429,7 +458,7 @@ function calcStatutoryShare(p) {
   };
 }
 
-// ../../packages/core-inheritance/src/property-tax.js
+// packages/core-inheritance/src/property-tax.js
 var PROPERTY_TAX_VERSIONS = {
   2026: {
     lawVersion: "2026-Q1",
@@ -461,8 +490,9 @@ function calcInheritedPropertyTrap(p) {
     mortgage,
     inheritedValue,
     holdYears,
-    cpiMult = 1.08,
-    expenseRate = 0.03,
+    cpiMult = 1,
+    expenseAmount = 0,
+    actualRepayment = 0,
     isForced = false,
     year
   } = p;
@@ -479,8 +509,11 @@ function calcInheritedPropertyTrap(p) {
     taxRate: naiveRate
   });
   const smartCost = inheritedValue * cpiMult;
-  const smartExp = salePrice * expenseRate;
-  const extBurden = Math.max(0, mortgage - inheritedValue);
+  const smartExp = Math.max(0, expenseAmount);
+  const extBurden = Math.min(
+    Math.max(0, mortgage - inheritedValue),
+    Math.max(0, actualRepayment)
+  );
   const smart = calcPropertyTaxOnce({
     salePrice,
     acquisitionCost: smartCost,
@@ -533,11 +566,11 @@ function calcInheritedPropertyTrap(p) {
     },
     taxYear: year || LATEST_PROPERTY_YEAR,
     lawVersion: v.lawVersion,
-    law: "\u6240\xA74-4, \xA74-5, \xA714-4\uFF1B\u8CA1\u90E8\u53F0\u8CA1\u7A05\u5B57\u7B2C 11004561660 \u865F\u51FD\uFF1B\u975E\u81EA\u9858\u51FA\u552E 20% \u4F9D\u6240\xA714-4 III \u7B2C 1 \u6B3E\u53CA\u8CA1\u653F\u90E8\u516C\u544A\u300C\u500B\u4EBA\u53CA\u71DF\u5229\u4E8B\u696D\u975E\u81EA\u9858\u4EA4\u6613\u6301\u6709\u671F\u9593\u5728 5 \u5E74\u4EE5\u4E0B\u4E4B\u623F\u5C4B\u3001\u571F\u5730\uFF0C\u5F97\u6309 20% \u7A05\u7387\u8AB2\u5FB5\u623F\u5730\u5408\u4E00\u6240\u5F97\u7A05\u60C5\u5F62\u300D"
+    law: "\u6240\u5F97\u7A05\u6CD5\xA74-4\u3001\xA714-4\uFF1B\u984D\u5916\u8CA0\u64D4\u8207\u975E\u81EA\u9858\u4EA4\u6613\u8CC7\u683C\u5747\u9808\u4F9D\u8CA1\u653F\u90E8\u5B98\u65B9\u898F\u5247\u53CA\u500B\u6848\u8B49\u660E\u78BA\u8A8D"
   };
 }
 
-// ../../packages/core-inheritance/src/utils/dates-tw.js
+// packages/core-inheritance/src/utils/dates-tw.js
 function parseDateTW(s) {
   if (s == null || s === "") return /* @__PURE__ */ new Date(NaN);
   if (s instanceof Date) return new Date(s.getTime());
@@ -549,7 +582,7 @@ function parseDateTW(s) {
   return new Date(str);
 }
 
-// ../../packages/core-inheritance/src/damages.js
+// packages/core-inheritance/src/damages.js
 var SOLATIUM_INJURY = {
   none: { low: 0, high: 0, mid: 0 },
   minor: { low: 3e4, high: 8e4, mid: 5e4 },
@@ -649,7 +682,7 @@ function calcDamageDeadline(eventDate, knownDate, today = /* @__PURE__ */ new Da
   };
 }
 
-// ../../packages/core-inheritance/src/insurance.js
+// packages/core-inheritance/src/insurance.js
 var INSURANCE_VERSIONS = {
   2026: {
     lawVersion: "2026-Q1",
@@ -739,7 +772,7 @@ function compareLoanVsSurrender(p) {
   };
 }
 
-// ../../packages/core-inheritance/src/interest.js
+// packages/core-inheritance/src/interest.js
 var LEGAL_RATE_ANNUAL = 0.05;
 var DAYS_PER_YEAR = 365;
 function simpleInterest(principal, ratePct, days) {
@@ -765,7 +798,7 @@ function calcInterest(p) {
   };
 }
 
-// ../../packages/core-inheritance/src/dates.js
+// packages/core-inheritance/src/dates.js
 var MS_PER_DAY = 864e5;
 function daysBetween(a, b) {
   const d1 = parseDateTW(a), d2 = parseDateTW(b);
@@ -821,7 +854,7 @@ function formatDate(date) {
   });
 }
 
-// ../../packages/core-inheritance/src/record.js
+// packages/core-inheritance/src/record.js
 var SCHEMA_VERSION = 1;
 var DRAFT_TTL_MS = 72 * 60 * 60 * 1e3;
 function _deepClone(v) {
@@ -898,7 +931,7 @@ function attachCaseMeta(record, meta) {
   return { ...record, meta: { ...record.meta, ...meta } };
 }
 
-// ../../packages/core-inheritance/src/inheritance-agreement.js
+// packages/core-inheritance/src/inheritance-agreement.js
 var ph = (v, fallback) => v && String(v).trim() ? String(v).trim() : fallback;
 function buildInheritanceAgreement(params) {
   const decedent = ph(params.decedentName, "\u3014\u88AB\u7E7C\u627F\u4EBA\u59D3\u540D\u3015");
@@ -933,7 +966,7 @@ ${shareNote}
 \u3000${assets}
 \u56DB\u3001\u5206\u5272\u65B9\u6CD5\uFF08\u7D93\u5168\u9AD4\u7E7C\u627F\u4EBA\u5354\u8B70\uFF09\uFF1A
 \u3000${division}
-\u4E94\u3001\u672C\u5354\u8B70\u7D93\u5168\u9AD4\u7E7C\u627F\u4EBA\u7C3D\u540D\uFF08\u84CB\u7AE0\uFF09\u5F8C\u751F\u6548\uFF1B\u907A\u7522\u5206\u5272\u4E4B\u6548\u529B\uFF0C\u4F9D\u6C11\u6CD5\u7B2C1167\u689D\u6EAF\u53CA\u7E7C\u627F\u958B\u59CB\u6642\u767C\u751F\u3002
+\u4E94\u3001\u7ACB\u5354\u8B70\u66F8\u4EBA\u78BA\u8A8D\u672C\u9801\u50C5\u4F9D\u8F38\u5165\u540D\u55AE\u7522\u751F\u8349\u7A3F\uFF1B\u7C3D\u7F72\u524D\u4ECD\u9808\u67E5\u9A57\u662F\u5426\u5217\u9F4A\u5168\u9AD4\u7E7C\u627F\u4EBA\u3001\u662F\u5426\u6709\u672A\u6210\u5E74\u4EBA\u4EE3\u7406\u5229\u76CA\u885D\u7A81\u3001\u907A\u56D1\u9650\u5236\u53CA\u5176\u4ED6\u5F71\u97FF\u6548\u529B\u4E4B\u4E8B\u9805\u3002\u907A\u7522\u5206\u5272\u4E4B\u6548\u529B\u4F9D\u6C11\u6CD5\u7B2C1167\u689D\u8655\u7406\u3002
 \u516D\u3001\u4E0D\u52D5\u7522\u4E4B\u7E7C\u627F\u53CA\u5206\u5272\u79FB\u8F49\uFF0C\u61C9\u53E6\u4F9D\u6CD5\u8FA6\u7406\u7E7C\u627F\u767B\u8A18\uFF0C\u672C\u5354\u8B70\u66F8\u4E0D\u66FF\u4EE3\u5730\u653F\u767B\u8A18\u7A0B\u5E8F\u3002
 \u4E03\u3001\u672C\u5354\u8B70\u66F8\u4E00\u5F0F ${copies || "\u3014\u7E7C\u627F\u4EBA\u4EBA\u6578\u3015"} \u4EFD\uFF0C\u7ACB\u5354\u8B70\u66F8\u4EBA\u5404\u57F7\u4E00\u4EFD\u70BA\u6191\u3002
 
@@ -947,7 +980,7 @@ ${signBlocks}
     "\u6C11\u6CD5 \xA71167\uFF08\u907A\u7522\u5206\u5272\u4E4B\u6548\u529B\u6EAF\u53CA\u7E7C\u627F\u958B\u59CB\u6642\uFF09"
   ];
   const tips = [
-    "\u5168\u9AD4\u7E7C\u627F\u4EBA\u5747\u9808\u7C3D\u540D\uFF08\u84CB\u7AE0\uFF09\u5354\u8B70\u59CB\u751F\u6548\uFF1B\u672A\u6210\u5E74\u7E7C\u627F\u4EBA\u7531\u6CD5\u5B9A\u4EE3\u7406\u4EBA\u4EE3\u7406\u4E26\u7C3D\u7AE0\uFF08\u6CE8\u610F\u5229\u76CA\u885D\u7A81\u6642\u61C9\u53E6\u9078\u4EFB\u7279\u5225\u4EE3\u7406\u4EBA\uFF09\u3002",
+    "\u672C\u9801\u4E0D\u6703\u67E5\u9A57\u8F38\u5165\u540D\u55AE\u662F\u5426\u70BA\u5168\u9AD4\u7E7C\u627F\u4EBA\uFF1B\u672A\u6210\u5E74\u7E7C\u627F\u4EBA\u7684\u4EE3\u7406\u82E5\u6709\u5229\u76CA\u885D\u7A81\uFF0C\u53EF\u80FD\u9808\u53E6\u884C\u9078\u4EFB\u7279\u5225\u4EE3\u7406\u4EBA\uFF0C\u4E0D\u80FD\u76F4\u63A5\u6CBF\u7528\u4E00\u822C\u4EE3\u7406\u6B04\u3002",
     "\u62CB\u68C4\u7E7C\u627F\u8005\u9808\u5148\u65BC\u77E5\u6089\u5F97\u7E7C\u627F\u6642\u8D77 3 \u500B\u6708\u5167\u4EE5\u66F8\u9762\u5411\u6CD5\u9662\u70BA\u4E4B\uFF08\u6C11\u6CD5 \xA71174 II\uFF09\uFF1B\u5DF2\u62CB\u68C4\u8005\u4E0D\u5217\u5165\u672C\u5354\u8B70\u5206\u5272\u3002",
     "\u4E0D\u52D5\u7522\u9808\u6301\u672C\u5354\u8B70\u66F8\uFF08\u591A\u9808\u8FA6\u7406\u5370\u9451\u8B49\u660E\uFF09\u5411\u5730\u653F\u6A5F\u95DC\u8FA6\u7406\u7E7C\u627F\u767B\u8A18\uFF0C\u5EFA\u8B70\u6D3D\u5730\u653F\u58EB\uFF1B\u907A\u7522\u7A05\u53EF\u5148\u7528\u672C\u7AD9\u300C\u907A\u7522\u7A05\u8A66\u7B97\u300D\u5DE5\u5177\u4F30\u7B97\u3002",
     "\u61C9\u7E7C\u5206\u70BA\u6CD5\u5B9A\u6BD4\u4F8B\uFF0C\u7E7C\u627F\u4EBA\u5F97\u5354\u8B70\u4E0D\u540C\u4E4B\u5206\u5272\u65B9\u5F0F\uFF1B\u60DF\u6D89\u53CA\u7279\u7559\u5206\u3001\u50B5\u52D9\u5206\u64D4\u7B49\u722D\u8B70\u6642\uFF0C\u5B9C\u5148\u8AEE\u8A62\u5C08\u696D\u610F\u898B\u3002"
@@ -955,7 +988,7 @@ ${signBlocks}
   return { title: "\u907A\u7522\u5206\u5272\u5354\u8B70\u66F8", body, legalBasis, tips };
 }
 
-// ../../packages/core-inheritance/src/utils/format.js
+// packages/core-inheritance/src/utils/format.js
 var FMT = (v) => "NT$ " + Math.round(Number(v) || 0).toLocaleString("zh-TW");
 var FMT_WAN = (v) => Math.round((Number(v) || 0) / 1e4).toLocaleString("zh-TW") + " \u842C";
 var FMT_NUM = (v) => Math.round(Number(v) || 0).toLocaleString("zh-TW");

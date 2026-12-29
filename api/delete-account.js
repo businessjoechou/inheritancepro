@@ -1,4 +1,4 @@
-// Vercel Serverless Function: delete user account (auth.users + ChouLegal account data)
+// Vercel Serverless Function: delete user account (auth.users + 台灣數位法治與AI教育推廣協會專案團隊（籌備中） account data)
 // 取代 account.html 前端的刪除邏輯：前端 anon key 無權刪 auth.users row，
 // 只能透過 server-side 的 service key + supabase.auth.admin.deleteUser() 實刪。
 // DB schema 已設 ON DELETE CASCADE（choulegal_accounts/account_data 參照 auth.users），

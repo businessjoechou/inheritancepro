@@ -7,13 +7,13 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>保單價值準備金離婚財產分配計算器｜InheritancePro</title>
-<meta name="description" content="依民法§1030-1及保險法§119，計算保單價值準備金（保價金）在離婚時應如何納入剩餘財產差額分配，含婚前/婚後保價金拆分。">
+<title>保單價值準備金與財產差額試算｜InheritancePro</title>
+<meta name="description" content="整理保單價值準備金與雙方財產輸入，透明列出含與不含保價金的淨值差額算術；是否列入及實際權利須依保單與個案確認。">
 <meta name="keywords" content="保價金,離婚財產分配,保單價值準備金,剩餘財產差額,民法1030-1,保險法119,婚後財產">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="保單價值準備金離婚財產分配計算器｜InheritancePro">
-<meta property="og:description" content="依民法§1030-1及保險法§119，計算保價金在離婚時的剩餘財產差額分配金額。免費使用。">
+<meta property="og:description" content="比較含與不含保價金的財產淨值差額算術，不直接認定可請求金額。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/insurance-divorce.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -23,12 +23,12 @@
 <meta property="og:image:height" content="400">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="保單價值準備金離婚財產分配計算器｜InheritancePro">
-<meta name="twitter:description" content="計算保價金在離婚時的剩餘財產差額分配，免費使用。">
+<meta name="twitter:description" content="整理保價金與財產輸入，透明比較兩種算術情境。">
 <link rel="canonical" href="https://inheritance.choulegal.com/insurance-divorce.html">
 <link rel="stylesheet" href="css/tool-page.css">
 <script src="js/persona.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"保單價值準備金離婚財產分配計算器","description":"依民法§1030-1及保險法§119，計算保價金在離婚時應如何納入剩餘財產差額分配。","url":"https://inheritance.choulegal.com/insurance-divorce.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro","url":"https://inheritance.choulegal.com"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"保單價值準備金與財產差額試算","description":"依使用者輸入比較含與不含保單價值準備金的財產淨值差額算術；不直接認定個案權利。","url":"https://inheritance.choulegal.com/insurance-divorce.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro","url":"https://inheritance.choulegal.com"}}
 </script>
 <script type="application/ld+json">
 {
@@ -45,13 +45,13 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "保單價值準備金（保價金）在離婚時也要拿出來分嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§1030-1，法定財產制關係消滅時（離婚或一方死亡），夫或妻現存之婚後財產，扣除婚姻關係存續中所負債務後，如有剩餘，其雙方剩餘財產之差額應平均分配。實務多數見解認為保險法§119 所稱之保單價值準備金（要保人得隨時終止契約取回之金額）為要保人之財產權，於婚姻關係存續中累積者屬婚後財產，應計入剩餘財產差額分配範圍。婚前已投保者，僅婚後增值部分（基準日保價金 − 結婚日保價金）列入計算。"}},
+    {"@type": "Question", "name": "保單價值準備金在離婚時一定列入分配嗎？", "acceptedAnswer": {"@type": "Answer", "text": "民法§1030-1處理現存婚後財產的剩餘財產差額分配；保險法第119條規範解約金與保單價值準備金。個別保單權利是否屬婚後財產、計算基準日及可採價值，仍須核對要保人、投保與繳費時間、資金來源、保單類型與可驗證裁判。本頁只計算使用者自行選擇納入的假設數值。"}},
     {"@type": "Question", "name": "保價金、解約金、保額三者有什麼差別？離婚要看哪一個？", "acceptedAnswer": {"@type": "Answer", "text": "保單價值準備金（保價金）：保險公司依精算提存於保單之責任準備金，反映保單帳面價值。解約金：要保人終止契約時保險公司實際給付的金額，依保險法§119 規定不得少於保價金的 4 分之 3，通常因解約違約金或解約費用而低於保價金。保額：身故或滿期時保險公司給付之保險金。離婚剩餘財產分配以「保價金」為準（基準日保險公司實際提存之保單價值），不是以解約金或保額計算；保額尚未發生給付請求權，不列入。"}},
-    {"@type": "Question", "name": "婚前買的保單，離婚時整張要分嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是整張分，只分婚後增值部分。民法§1030-1 第 1 項計算剩餘財產差額時，以「婚後財產」為範圍；婚前財產不列入。婚前已投保的保單，婚前已累積之保價金屬婚前財產，僅結婚後續繳保費所累積之增值部分（= 基準日保價金 − 結婚日保價金）列入婚後財產。實務上可向保險公司函查「結婚日當日保價金」與「基準日（離婚起訴日）保價金」明細以區分。投資型保單則以帳戶價值區分。"}},
-    {"@type": "Question", "name": "如果保費都是我繳的，對方還能分一半嗎？", "acceptedAnswer": {"@type": "Answer", "text": "原則上仍應分。民法§1030-1 第 1 項採平均分配，不問保費由何方繳納。但同條第 2 項規定：依前項規定平均分配顯失公平者，法院得調整或免除其分配額。實務上若一方主張平均分配顯失公平（例如他方對家庭未提供協力、或長期不負擔家計），可聲請法院依§1030-1 II 酌減或免除分配。是否「顯失公平」由法院綜合婚姻期間貢獻、財產取得方式、雙方經濟狀況等個案認定。"}},
+    {"@type": "Question", "name": "婚前買的保單如何整理？", "acceptedAnswer": {"@type": "Answer", "text": "可先向保險公司取得投保日、結婚日及法定價值基準日的保單資料，再核對繳費資金與保單權利。單以基準日價值減去結婚日價值是本頁提供的算術情境，不足以取代財產歸屬與債務的法律判斷。"}},
+    {"@type": "Question", "name": "如果保費都是我繳的，對方一定能分一半嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不能只憑誰付款回答。民法§1030-1以雙方現存婚後財產扣除債務後的差額為基礎，並允許法院在平均分配顯失公平時調整或免除。保單是否列入及列入多少仍須先核對財產性質與證據。"}},
     {"@type": "Question", "name": "對方可能在離婚前偷偷解約把保價金領走，怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "民法§1030-3 規定：夫或妻為減少他方對於剩餘財產之分配，而於法定財產制關係消滅前 5 年內處分其婚後財產者，應將該財產追加計算，視為現存之婚後財產。若擔心對方解約領回保價金，可採取以下保全措施：(1) 向法院聲請假扣押或假處分，禁止保險公司給付解約金；(2) 起訴時於聲請狀載明追加處分之保價金；(3) 函請保險公司提供基準日前 5 年內之保價金異動紀錄。請求權時效：自法定財產制關係消滅時起 5 年（§1030-1 IV）。"}},
     {"@type": "Question", "name": "投資型保單的「帳戶價值」也算婚後財產嗎？", "acceptedAnswer": {"@type": "Answer", "text": "原則上是。投資型保單雖無傳統意義之「保單價值準備金」，但其「帳戶價值」（unit value × 持有單位數）為要保人得贖回之財產權，性質上等同保價金，實務多數見解認為應比照計入婚後財產。建議以「基準日（離婚起訴日）對帳單之帳戶價值」為準，並保留當日對帳單作為佐證。婚前已投保者，仍應拆分婚前帳戶價值與婚後增值部分。"}},
-    {"@type": "Question", "name": "剩餘財產差額分配請求權有時效嗎？離婚後幾年內要請求？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§1030-1 第 4 項，剩餘財產差額分配請求權，自請求權人知有剩餘財產之差額時起，2 年間不行使而消滅；自法定財產制關係消滅時起，逾 5 年者，亦同。也就是說，離婚（或一方死亡、改用分別財產制等法定財產制消滅事由）後最遲 5 年內須行使，且自知悉差額存在時起 2 年內行使。逾期未行使請求權即消滅，無法再請求。"}}
+    {"@type": "Question", "name": "剩餘財產差額分配請求權有時效嗎？", "acceptedAnswer": {"@type": "Answer", "text": "民法§1030-1第5項規定，自知悉有剩餘財產差額時起2年不行使而消滅，自法定財產制關係消滅時起逾5年亦同。實際知悉日與關係消滅日仍須依證據確認。"}}
   ]
 }
 </script>
@@ -170,19 +170,32 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">保價金離婚財產分配</div>
   </a>
 </header>
-<main>
+<main id="main-content">
   <h1>保單價值準備金<br>離婚財產分配</h1>
-  <p class="subtitle">依民法§1030-1 及最高法院相關判決，保單價值準備金（保價金）屬婚後財產，應納入剩餘財產差額分配。<em style="color:#aaa;font-size:12px">（判決字號待律師依司法院裁判書系統核對）</em></p>
+  <p class="subtitle">依輸入值比較「含保價金」與「不含保價金」兩種財產淨值情境。保價金是否列入、歸屬期間與實際權利，須依保單、繳費來源及個案確認。</p>
 
   <div class="info-box">
-    <strong>核心概念：</strong>保險法§119所稱之「保單價值準備金」（保價金），係要保人得隨時終止契約而取回之金額。實務認定保價金為具有<strong>財產價值之權利</strong>，屬婚後財產範圍。婚前投保者，僅婚後增值部分列入計算。
+    <strong>計算邊界：</strong>保險法第 119 條規範的是解約金及其與保單價值準備金的關係；它沒有直接規定所有保價金都屬婚後財產。本頁只把使用者自行確認的數值納入算術情境，不判定財產歸屬。
   </div>
 
   <!-- ═══ 甲方 ═══ -->
@@ -190,11 +203,11 @@
     <div class="person-header"><div class="person-dot a"></div><div class="person-label">甲方</div></div>
     <div class="section-title">婚後一般財產</div>
     <div class="input-group">
-      <label>婚後一般財產<span class="hint">不含保單</span></label>
+      <label for="a_general">婚後一般財產<span class="hint">不含保單</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_general" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group">
-      <label>婚後債務</label>
+      <label for="a_debt">婚後債務</label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="a_debt" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
 
@@ -208,11 +221,11 @@
     <div class="person-header"><div class="person-dot b"></div><div class="person-label">乙方</div></div>
     <div class="section-title">婚後一般財產</div>
     <div class="input-group">
-      <label>婚後一般財產<span class="hint">不含保單</span></label>
+      <label for="b_general">婚後一般財產<span class="hint">不含保單</span></label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_general" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
     <div class="input-group">
-      <label>婚後債務</label>
+      <label for="b_debt">婚後債務</label>
       <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="b_debt" placeholder="0" min="0" inputmode="numeric"></div>
     </div>
 
@@ -259,7 +272,7 @@
       <strong>民法§1030-1 第1項：</strong>法定財產制關係消滅時，夫或妻現存之婚後財產，扣除婚姻關係存續中所負債務後，如有剩餘，其雙方剩餘財產之差額，應平均分配。
     </div>
     <div class="law-note">
-      <strong>最高法院 101 年度台上字相關判決：</strong>保單價值準備金屬要保人之財產權，於法定財產制婚姻關係消滅時，應計入婚後財產，列入剩餘財產差額分配之範圍。<em style="color:#aaa;font-size:12px">（字號待律師依司法院裁判書系統核對；實務上有 101 台上 227 等案例）</em>
+      <strong>裁判來源狀態：</strong>本頁尚未逐筆完成司法院全文、裁判日期與終局狀態核對，因此不引用網路流傳的判決字號，也不把「保價金一律列入」寫成已驗證結論。
     </div>
     <div class="law-note" style="border-left-color:var(--accent)">
       <strong>保險法§119：</strong>要保人終止保險契約，而保險費已付足一年以上者，保險人應於接到通知後一個月內償付解約金。其金額不得少於要保人應得保單價值準備金之四分之三。
@@ -273,7 +286,7 @@
       <div style="font-size:12px;color:#1a2a3a;line-height:1.9">
         <strong>如何查出對方有哪些保單</strong>：可向各壽險公司請求提供「基準日保單價值準備金」及「投保日期」，以區分婚前與婚後累積的部分。若訴訟中，可請法院發函調查。<br>
         <strong>對方主張不該分配怎麼辦</strong>：若保費全由一方薪資繳納，對方可能主張分配顯失公平，依民法§1030-1第2項請法院調整。您也可以準備家務貢獻等事證來爭取合理分配。<br>
-        <strong>請求時效要注意</strong>：自知道有剩餘財產差額時起 <strong>2 年</strong>內要提出請求；自離婚或配偶死亡起超過 <strong>5 年</strong>也不能再請求（民法§1030-4）。<br>
+        <strong>請求期間要注意</strong>：民法§1030-1第 5 項規定知悉差額起 2 年、法定財產制關係消滅起 5 年；起算事實仍須個案確認。民法§1030-4規範的是價值計算基準，不是時效條文。<br>
         <strong>擔心對方先解約領走保價金</strong>：如果有這個疑慮，可以向法院聲請假扣押或假處分，禁止保險公司將解約金給付給對方。<br>
         <strong>投資型保單要特別留意</strong>：投資型保單的「帳戶價值」與傳統保單的「保價金」計算方式不同，查詢時要分別確認。
       </div>
@@ -283,9 +296,9 @@
     <div style="background:#eef8f2;border:1.5px solid #2a6b4a;border-radius:12px;padding:16px 20px;margin-top:16px">
       <div style="font-size:12px;font-weight:700;color:#2a6b4a;letter-spacing:0.04em;margin-bottom:10px">📊 保價金查詢與稅務注意事項</div>
       <div style="font-size:12px;color:#1a3a28;line-height:1.9">
-        <strong>怎麼查保價金</strong>：(1) 向壽險公會申請「投保紀錄查詢」，可一次查出名下所有保單；(2) 再向各壽險公司索取保單價值準備金明細；(3) 若對方不配合，訴訟中可請法院發調查令函查。<br>
+        <strong>怎麼查保價金</strong>：先由要保人向各保險公司索取指定基準日的保單價值資料；他人是否有權查詢及法院是否調查，須依身分、案件與程序命令確認，本頁不保證可查得對方全部保單。<br>
         <strong>怎麼區分婚前和婚後的部分</strong>：婚前已累積的保價金 = 結婚日的保單價值準備金；婚後增值 = 基準日保價金 - 結婚日保價金。若查不到結婚日資料，可請保險公司提供歷年保價金明細來推算。<br>
-        <strong>解約會有稅的問題</strong>：保單解約時，解約金超過已繳保費總額的部分，屬於「其他所得」，要計入當年度綜合所得稅（所得稅法§14第1項第10類）。分配本身不課稅，但一旦解約就會產生所得稅。<br>
+        <strong>稅務另行核對</strong>：解約、移轉或給付的稅務效果受保單種類、所得性質與交易安排影響，本頁不以「解約一定產生其他所得」作概括結論。<br>
         <strong>投資型保單的查詢時機</strong>：帳戶價值隨市場波動，建議以「基準日」的帳戶價值為準，並保留當日對帳單作為日後佐證。
       </div>
     </div>
@@ -303,7 +316,7 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">保價金在離婚時也要拿出來分嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法§1030-1，法定財產制關係消滅時，雙方剩餘財產之差額應平均分配。實務多數見解認為保險法§119 之保單價值準備金為要保人之財產權，於婚姻存續中累積者屬婚後財產，應計入剩餘財產差額分配範圍。婚前已投保者，僅婚後增值部分（基準日保價金 − 結婚日保價金）列入計算。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法§1030-1處理現存婚後財產的差額分配；保險法第 119 條規範解約金與保單價值準備金。個別保單是否屬婚後財產、計算基準日及可採價值，仍須核對要保人、投保與繳費時間、資金來源、保單類型與可驗證裁判。本頁只計算使用者自行選擇納入的假設數值。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">保價金、解約金、保額三者有什麼差別？</div>
@@ -315,7 +328,7 @@
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">保費都是我繳的，對方還能分一半嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">原則上仍應分。民法§1030-1 I 採平均分配，不問保費由何方繳納。但同條第 2 項規定，平均分配顯失公平者，法院得調整或免除其分配額；可舉證他方對家庭未提供協力或不負擔家計，聲請法院依§1030-1 II 酌減。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不能只憑誰付款回答。民法§1030-1以雙方現存婚後財產扣除債務後的差額為基礎，並允許法院在平均分配顯失公平時調整或免除。保單是否列入及列入多少仍須先核對財產性質與證據。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">對方可能離婚前偷偷解約把保價金領走怎麼辦？</div>
@@ -327,9 +340,13 @@
     </div>
     <div style="padding:14px 0">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">剩餘財產差額分配請求權有時效嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法§1030-1 IV：自請求權人知有剩餘財產之差額時起，2 年間不行使而消滅；自法定財產制關係消滅時起，逾 5 年者亦同。逾期請求權消滅，無法再請求。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法§1030-1第 5 項規定，自知悉有剩餘財產差額時起 2 年不行使而消滅，自法定財產制關係消滅時起逾 5 年亦同。實際知悉日與關係消滅日仍須依證據確認。</div>
     </div>
   </section>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
@@ -355,13 +372,13 @@
         <button class="policy-remove" onclick="removePolicy('${side}', ${idx})" title="移除">&times;</button>
       </div>
       <div class="input-group">
-        <label>保單名稱<span class="hint">選填</span></label>
+        <label for="${side}_pname_${idx}">保單名稱<span class="hint">選填</span></label>
         <div class="input-prefix">
           <input type="text" id="${side}_pname_${idx}" placeholder="例：XX人壽終身壽險" style="font-family:'Noto Sans TC',sans-serif;font-size:13px;">
         </div>
       </div>
       <div class="input-group">
-        <label>保價金（保單價值準備金）</label>
+        <label for="${side}_cv_${idx}">保價金（保單價值準備金）</label>
         <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="${side}_cv_${idx}" placeholder="0" min="0" inputmode="numeric"></div>
       </div>
       <div class="checkbox-row">
@@ -370,7 +387,7 @@
       </div>
       <div class="premarital-cv-group" id="${side}_precv_group_${idx}">
         <div class="input-group" style="margin-bottom:0">
-          <label>婚前已累積保價金<span class="hint">結婚時之保價金</span></label>
+          <label for="${side}_precv_${idx}">婚前已累積保價金<span class="hint">結婚時之保價金</span></label>
           <div class="input-prefix"><span class="prefix-text">NT$</span><input type="number" id="${side}_precv_${idx}" placeholder="0" min="0" inputmode="numeric"></div>
         </div>
       </div>
@@ -456,11 +473,9 @@
     // Hero
     const heroEl = document.getElementById('resultHero');
     if (claim === 0) {
-      heroEl.innerHTML = '<div class="no-claim">雙方婚後淨值相等，無請求權發生。</div>';
+      heroEl.innerHTML = '<div class="no-claim">依目前輸入，雙方婚後淨值差額為 0。這不代表已完成法律認定。</div>';
     } else {
-      const requester = aNet < bNet ? '甲方' : '乙方';
-      const respondent = aNet < bNet ? '乙方' : '甲方';
-      heroEl.innerHTML = '<div class="result-hero"><div class="label">可請求金額</div><div class="result-amount">' + fmt(claim) + '</div><div class="result-sub">' + requester + ' 得向 ' + respondent + ' 請求此金額</div></div>';
+      heroEl.innerHTML = '<div class="result-hero"><div class="label">含保價金差額的二分之一</div><div class="result-amount">' + fmt(claim) + '</div><div class="result-sub">純算術結果；不代表可請求、應給付或法院會認定的金額</div></div>';
     }
 
     // 明細雙欄
@@ -468,13 +483,11 @@
     document.getElementById('detail_b').innerHTML = buildDetail(bGeneral, bDebt, bPolicies, bPolicyGain, bNet, '#1a3a5c');
 
     // 差額摘要
-    const req = aNet < bNet ? '甲方' : '乙方';
-    const resp = aNet < bNet ? '乙方' : '甲方';
     document.getElementById('summaryRows').innerHTML = `
       <div class="summary-row"><span class="sr-label">甲方婚後淨值</span><span class="sr-val" style="color:var(--gold)">${fmt(aNet)}</span></div>
       <div class="summary-row"><span class="sr-label">乙方婚後淨值</span><span class="sr-val" style="color:#1a3a5c">${fmt(bNet)}</span></div>
       <div class="summary-row"><span class="sr-label">差額</span><span class="sr-val">${fmt(diff)}</span></div>
-      <div class="claim-row"><span class="sr-label">請求金額（差額 / 2）${claim > 0 ? '，由 ' + req + ' 向 ' + resp + ' 請求' : ''}</span><span class="sr-val">${fmt(claim)}</span></div>`;
+      <div class="claim-row"><span class="sr-label">差額 ÷ 2（純算術）</span><span class="sr-val">${fmt(claim)}</span></div>`;
 
     // 長條圖
     const maxNet = Math.max(aNet, bNet, 1);
@@ -498,8 +511,8 @@
       </div>
       <div class="compare-card">
         <div class="compare-title">含 / 不含保價金分配對比</div>
-        <div class="compare-row"><span class="cr-label">含保價金 — 請求金額</span><span class="cr-val" style="color:var(--gold)">${fmt(claim)}</span></div>
-        <div class="compare-row"><span class="cr-label">不含保價金 — 請求金額</span><span class="cr-val">${fmt(claimNoPol)}</span></div>
+        <div class="compare-row"><span class="cr-label">含保價金 — 差額 ÷ 2</span><span class="cr-val" style="color:var(--gold)">${fmt(claim)}</span></div>
+        <div class="compare-row"><span class="cr-label">不含保價金 — 差額 ÷ 2</span><span class="cr-val">${fmt(claimNoPol)}</span></div>
         <div class="compare-row highlight"><span class="cr-label">保價金影響差額</span><span class="cr-val">${fmt(Math.abs(claim - claimNoPol))}</span></div>
       </div>`;
 
@@ -548,7 +561,7 @@
   addPolicy('b');
 </script>
 
-<div class="disclaimer-bar">本工具僅供參考，實際法律認定請諮詢專業律師。</div>
+<div class="disclaimer-bar">本頁只重現輸入值與加減除法，不認定保價金必然列入、財產歸屬、可請求或應給付金額；請以完整保單、繳費資料與專業複核為準。</div>
 <script src="js/supabase-config.js"></script>
 <script type="module" src="js/auth-bar.js"></script>
 <script defer src="js/coffee-button.js"></script>

@@ -1,4 +1,4 @@
-// Floating ChouLegal account UI for static public tools.
+// Floating 台灣數位法治與AI教育推廣協會專案團隊（籌備中） account UI for static public tools.
 import { ensureChouLegalAccount, supabase } from './auth.js';
 
 async function initAuthBar() {
@@ -121,8 +121,10 @@ async function initAuthBar() {
 
   const path = window.location.pathname;
   const isIndex = path === '/' || path.endsWith('/index.html');
-  document.querySelectorAll('.home-link').forEach((el) => el.remove());
-  if (!isIndex && !document.querySelector('.auth-back-btn')) {
+  const existingBackLink = document.querySelector(
+    '.home-link, .ip-home-link, header a[href="/"], header a[href="index.html"]'
+  );
+  if (!isIndex && !existingBackLink && !document.querySelector('.auth-back-btn')) {
     const backBtn = document.createElement('a');
     backBtn.className = 'auth-back-btn';
     backBtn.href = '/index.html';
@@ -258,7 +260,7 @@ async function initLawyerMatching(user) {
 
   card.innerHTML = `
     <div style="font-size: 14px; font-weight: 700; color: ${accentColor}; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-      ⚖️ 需專業律師為您評估嗎？
+      需要專業律師為您評估嗎？
     </div>
     <p style="font-size: 12px; line-height: 1.7; margin-bottom: 14px; opacity: 0.85; margin-top: 0;">
       您可以將本次試算結果與案情摘要，免費同步至您的周全帳號。周全平台合作律師將主動為您提供精準法律評估與建議。

@@ -7,12 +7,12 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="遺產繼承期限追蹤工具，追蹤多案件關鍵期限，含六項法定期限倒數、案件備註與狀態追蹤。InheritancePro。">
+<meta name="description" content="繼承期限整理工具：分別依死亡日、知悉得繼承日及法院公告期限追蹤程序，不以固定日數取代法定月期間或法院裁定。">
 <meta name="keywords" content="期限追蹤,遺產案件,繼承期限,期限管理,遺產稅申報期限,期限儀表板">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="繼承期限管理儀表板｜InheritancePro">
-<meta property="og:description" content="遺產繼承期限追蹤工具，追蹤多案件關鍵期限，含六項法定期限倒數、案件備註與狀態追蹤。">
+<meta property="og:description" content="分別依死亡日、知悉得繼承日及法院公告期限整理繼承程序，不以固定日數代替法定期間。">
 <meta property="og:url" content="https://inheritance.choulegal.com/deadline-dashboard.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://inheritance.choulegal.com/img/choulegal-icon.svg">
@@ -22,7 +22,7 @@
 <title>繼承期限管理儀表板｜InheritancePro</title>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="繼承期限管理儀表板｜InheritancePro">
-<meta name="twitter:description" content="遺產繼承期限追蹤工具，追蹤多案件關鍵期限，含六項法定期限倒數、案件備註與狀態追蹤。InheritancePro。">
+<meta name="twitter:description" content="分別依死亡日、知悉得繼承日及法院公告期限整理繼承程序，不以固定日數代替法定期間。">
 <link rel="stylesheet" href="css/tool-page.css">
 <script src="js/persona.js"></script>
 <script type="application/ld+json">
@@ -42,11 +42,11 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "如何使用繼承期限管理儀表板追蹤六項法定期限",
-  "description": "輸入案件名稱與被繼承人死亡日期，系統自動計算六項法定期限並提供倒數提醒與案件狀態管理。",
+  "name": "如何整理繼承程序的重要日期",
+  "description": "分別輸入死亡日、知悉得繼承日及法院公告所載期滿日，工具只計算有明確起算依據的日期。",
   "step": [
-    {"@type": "HowToStep", "position": 1, "name": "新增案件", "text": "在「新增案件」區填入案件名稱（如：王○○繼承案）與被繼承人死亡日期，按「＋ 新增」即建立追蹤。"},
-    {"@type": "HowToStep", "position": 2, "name": "查看六項法定期限倒數", "text": "系統依死亡日期自動計算：死亡登記（30 日，戶籍法§47）、拋棄繼承（90 日，民法§1174）、遺產清冊陳報（90 日，民法§1156）、遺產稅申報（183 日，遺贈稅法§23）、限定繼承（90 日，民法§1156）、債權人公告催告期滿（180 日，民法§1157）。逾期顯示紅色、14 日內到期顯示橘色。"},
+    {"@type": "HowToStep", "position": 1, "name": "新增案件", "text": "填入案件名稱、死亡日；如已確認知悉得繼承日與法院公告期滿日，也分別填入。"},
+    {"@type": "HowToStep", "position": 2, "name": "查看有依據的日期", "text": "死亡登記以事件發生後30日整理；拋棄繼承與遺產清冊以知悉得繼承日起3個月整理；遺產稅申報以死亡日起6個月整理。法院公告期滿日只顯示使用者依裁定或公告輸入的日期。"},
     {"@type": "HowToStep", "position": 3, "name": "勾選已完成項目", "text": "完成某項程序後，點選對應項目左側勾選框標記完成，倒數列即顯示「已完成」並自動從進度統計中移除。資料儲存於本機 localStorage，清除瀏覽器資料會消失。"},
     {"@type": "HowToStep", "position": 4, "name": "新增備註與切換狀態", "text": "展開案件後，可填寫備註（如不動產坐落地址、繼承人名單），輸入後自動儲存。狀態欄可切換「進行中／已完成／暫停」，方便多案件並行管理。"}
   ]
@@ -57,9 +57,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "六項法定期限的法源依據是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "本儀表板追蹤的六項期限分別為：（1）死亡登記 30 日（依戶籍法規定須在死亡發生後 30 日內辦理）；（2）拋棄繼承 90 日（民法第 1174 條，自知悉得繼承之時起 3 個月內向法院為之）；（3）遺產清冊陳報 90 日（民法第 1156 條）；（4）遺產稅申報 183 日（遺產及贈與稅法第 23 條，自被繼承人死亡之日起 6 個月內，得申請延長 3 個月）；（5）限定繼承（同 1156 條程序）；（6）債權人公告催告期滿 180 日（民法第 1157 條，期間不得少於 3 個月）。儀表板以「死亡日 + N 天」簡化計算，實際日數請以官方公告為準。"}},
-    {"@type": "Question", "name": "錯過 90 天拋棄繼承期限會怎樣？還能補救嗎？", "acceptedAnswer": {"@type": "Answer", "text": "原則上會視為「概括承受」被繼承人之財產與債務。但 2009 年民法修正後，繼承人原則上對被繼承人之債務僅以所得遺產為限負清償責任（民法§1148 II 之法定限定責任），因此就算錯過拋棄繼承期限，繼承人之固有財產通常仍受保護。但若被繼承人死亡前 2 年內有可疑贈與，可能被§1148-1 視為遺產追加。建議仍儘速於 90 日內聲請拋棄，避免額外舉證爭議。"}},
-    {"@type": "Question", "name": "遺產稅 183 天可以延長嗎？逾期申報罰多少？", "acceptedAnswer": {"@type": "Answer", "text": "依遺贈稅法第 26 條，納稅義務人於申報期限內得申請延長 3 個月（以一次為限）。逾期未申報依遺贈稅法§44，處應納稅額 2 倍以下罰鍰；故意以詐術逃漏稅依遺贈稅法§46 移送刑責。建議在 183 日期限將屆時，至少先依現有資料申報，避免逾期；後續再以更正申報補正細節。"}},
+    {"@type": "Question", "name": "各日期的起算依據是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "戶籍登記依戶籍法第48條自事件發生或確定後30日；拋棄繼承與遺產清冊分別依民法第1174條及第1156條，自知悉得繼承時起3個月；遺產稅申報依遺產及贈與稅法第23條，自死亡日起6個月。三個月與六個月均按曆計算，不固定換算為90日或183日。法院公告期間依民法第1157條由法院定之，不由工具推算。"}},
+    {"@type": "Question", "name": "不知道知悉日或法院公告期滿日怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "不要以死亡日代替。工具會顯示待輸入；請依實際知悉事實、法院裁定或公告確認。起算日有爭議時，應向受理法院或專業人員確認。"}},
+    {"@type": "Question", "name": "遺產稅申報期限可以延長嗎？", "acceptedAnswer": {"@type": "Answer", "text": "遺產及贈與稅法第26條規定，具有正當理由不能如期申報者，應在原申報期限屆滿前以書面申請；一般延長期限以3個月為限。工具不會把尚未核准的延長自動算入。"}},
     {"@type": "Question", "name": "資料存在哪裡？換手機或清除瀏覽器資料會不會不見？", "acceptedAnswer": {"@type": "Answer", "text": "資料儲存於您裝置的 localStorage（瀏覽器本機儲存），完全在本機運作，不上傳至任何伺服器，亦不會與他人共享。但代價是：清除瀏覽器資料、換瀏覽器、換手機都會消失。若需跨裝置同步或長期保存，請登入帳號使用儲存功能，或自行另行備份案件資料。"}},
     {"@type": "Question", "name": "本工具適合追蹤多個案件嗎？", "acceptedAnswer": {"@type": "Answer", "text": "本工具設計給個人與家屬追蹤繼承相關期限，適合單一或少量案件，介面以期限、文件與完成狀態為主。若案件數量較多，建議自行搭配試算表或其他工具輔助管理。"}},
     {"@type": "Question", "name": "倒數顯示「逾期 N 天」但我已經辦完了，怎麼移除？", "acceptedAnswer": {"@type": "Answer", "text": "請展開該案件，找到對應的期限列，點選最左側的勾選框標記為「已完成」，倒數即會變為「已完成」並從統計移除。若整個案件已結案，可將案件狀態改為「已完成」，整張卡片會收進已完成統計，不再列入逾期警示。"}}
@@ -157,6 +157,19 @@
 <script src="js/supabase-config.js"></script>
 </head>
 <body class="deadline-page">
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <div class="top-bar">
   <div class="top-bar-logo">Inheritance<span>Pro</span></div>
@@ -165,18 +178,26 @@
 
 <main class="container" id="main-content">
   <h1>繼承期限管理儀表板</h1>
-  <p class="subtitle">輸入案件名稱與死亡日期，系統自動計算所有法定期限並追蹤進度。</p>
+  <p class="subtitle">分別輸入各程序真正的起算資料；未確認的日期維持「待輸入」，不以死亡日代替。</p>
 
   <div class="add-form">
     <h2>新增案件</h2>
     <div class="form-row">
       <div class="form-group">
-        <label>案件名稱（如：王○○繼承案）</label>
+        <label for="newCaseName">案件名稱（如：王○○繼承案）</label>
         <input type="text" id="newCaseName" placeholder="案件名稱">
       </div>
       <div class="form-group">
-        <label>被繼承人死亡日期</label>
+        <label for="newDeathDate">被繼承人死亡日期</label>
         <input type="date" id="newDeathDate" aria-label="被繼承人死亡日期">
+      </div>
+      <div class="form-group">
+        <label for="newKnowledgeDate">知悉得繼承日期（如已確認）</label>
+        <input type="date" id="newKnowledgeDate">
+      </div>
+      <div class="form-group">
+        <label for="newCreditorDeadline">法院公告所載期滿日（如已有）</label>
+        <input type="date" id="newCreditorDeadline">
       </div>
       <button class="add-btn" onclick="addCase()">＋ 新增</button>
     </div>
@@ -186,15 +207,18 @@
   <div id="caseList"></div>
 
   <div class="disclaimer">
-    本儀表板資料儲存於您的裝置（localStorage），清除瀏覽器資料後將消失。各期限依中華民國民法及遺贈稅法計算，僅供參考，請以官方公告為準。
+    資料只儲存於本機瀏覽器。工具依您輸入的起算資料整理日期；知悉日爭議、法院公告期間、延長申請與個案例外不會由系統判定。法源：
+    <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" target="_blank" rel="noopener">民法</a>、
+    <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340072" target="_blank" rel="noopener">遺產及贈與稅法</a>、
+    <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030006" target="_blank" rel="noopener">戶籍法</a>（核對日：2026-07-26）。
   </div>
 
   <!-- HowTo — visible step list for HowTo schema -->
   <section style="margin:32px 0 24px">
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">使用步驟</div>
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
-      <li><strong>新增案件：</strong>填入案件名稱與被繼承人死亡日期，按「＋ 新增」即建立追蹤。</li>
-      <li><strong>查看六項法定期限倒數：</strong>系統自動計算死亡登記、拋棄繼承、遺產清冊、遺產稅申報、限定繼承、債權人公告六項期限。逾期顯示紅色、14 日內到期顯示橘色。</li>
+      <li><strong>新增案件：</strong>填入案件名稱與死亡日；如已確認知悉日及法院公告期滿日，也分別填入。</li>
+      <li><strong>查看有起算依據的日期：</strong>死亡登記為事件後 30 日；拋棄繼承與遺產清冊為知悉日起 3 個月；遺產稅申報為死亡日起 6 個月。法院公告期滿日只採您輸入的裁定或公告日期。</li>
       <li><strong>勾選已完成項目：</strong>完成某項程序後勾選，倒數即顯示「已完成」並從進度統計中移除。</li>
       <li><strong>新增備註與切換狀態：</strong>展開案件可填寫備註並切換「進行中／已完成／暫停」狀態，方便多案件並行管理。</li>
     </ol>
@@ -204,16 +228,16 @@
   <section style="margin:0 0 40px">
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">六項法定期限的法源依據是什麼？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">本儀表板追蹤的六項期限分別為：（1）死亡登記 30 日（依戶籍法規定）；（2）拋棄繼承 90 日（民法第 1174 條，自知悉得繼承之時起 3 個月內向法院為之）；（3）遺產清冊陳報 90 日（民法第 1156 條）；（4）遺產稅申報 183 日（遺產及贈與稅法第 23 條，自死亡之日起 6 個月內，得申請延長 3 個月）；（5）限定繼承（同 1156 條程序）；（6）債權人公告催告期滿 180 日（民法第 1157 條）。儀表板以「死亡日 + N 天」簡化計算，實際以官方公告為準。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">各日期的起算依據是什麼？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">死亡登記依戶籍法第 48 條，自事件發生或確定後 30 日；拋棄繼承與遺產清冊分別依民法第 1174 條、第 1156 條，自知悉得繼承時起 3 個月；遺產稅申報依遺產及贈與稅法第 23 條，自死亡日起 6 個月。三個月與六個月按曆計算，不固定換算成 90 日或 183 日。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">錯過 90 天拋棄繼承期限會怎樣？還能補救嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">原則上會視為「概括承受」被繼承人之財產與債務。但 2009 年民法修正後，繼承人原則上對被繼承人之債務僅以所得遺產為限負清償責任（民法§1148 II 之法定限定責任），繼承人之固有財產通常仍受保護。但若被繼承人死亡前 2 年內有可疑贈與，可能被§1148-1 視為遺產追加。建議仍儘速於 90 日內聲請拋棄。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">不知道知悉日或法院公告期滿日怎麼辦？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不要以死亡日代替。工具會顯示「待輸入知悉日」或「待輸入法院公告期滿日」；起算日有爭議時，應向受理法院或專業人員確認。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">遺產稅 183 天可以延長嗎？逾期申報罰多少？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依遺贈稅法第 26 條，納稅義務人於申報期限內得申請延長 3 個月（以一次為限）。逾期未申報依遺贈稅法§44，處應納稅額 2 倍以下罰鍰；故意以詐術逃漏稅依遺贈稅法§46 移送刑責。建議至少先依現有資料申報，避免逾期；後續再以更正申報補正細節。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">遺產稅申報期限可以延長嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">遺產及贈與稅法第 26 條規定，具有正當理由不能如期申報者，應在原期限屆滿前以書面申請；一般延長以 3 個月為限。尚未核准的延長不會由工具自動加入。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">資料存在哪裡？換手機或清除瀏覽器資料會不會不見？</div>
@@ -228,17 +252,53 @@
       <div style="font-size:13px;color:var(--muted);line-height:1.8">展開該案件，找到對應期限列，點選最左側勾選框標記為「已完成」，倒數即會變為「已完成」並從統計移除。若整個案件已結案，可將案件狀態改為「已完成」，整張卡片會收進已完成統計，不再列入逾期警示。</div>
     </div>
   </section>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
   const DEADLINES = [
-    { id: 'death_reg',   name: '死亡登記',           days: 30,  law: '戶籍法§47' },
-    { id: 'renounce',    name: '拋棄繼承聲請',        days: 90,  law: '民法§1174' },
-    { id: 'estate_inv',  name: '遺產清冊陳報',        days: 90,  law: '民法§1156' },
-    { id: 'estate_tax',  name: '遺產稅申報',          days: 183, law: '遺贈稅法§23' },
-    { id: 'limit_acc',   name: '限定繼承聲請',        days: 90,  law: '民法§1156' },
-    { id: 'creditor',    name: '債權人公告催告期滿',  days: 180, law: '民法§1157' },
+    { id: 'death_reg',  name: '死亡登記',          anchor: 'deathDate', days: 30, law: '戶籍法§48', basis: '死亡日後30日' },
+    { id: 'renounce',   name: '拋棄繼承聲請',       anchor: 'knowledgeDate', months: 3, law: '民法§1174', basis: '知悉日起3個月' },
+    { id: 'estate_inv', name: '遺產清冊陳報',       anchor: 'knowledgeDate', months: 3, law: '民法§1156', basis: '知悉日起3個月' },
+    { id: 'estate_tax', name: '遺產稅申報',         anchor: 'deathDate', months: 6, law: '遺贈稅法§23', basis: '死亡日起6個月（未含核准延長）' },
+    { id: 'creditor',   name: '債權人公告催告期滿', anchor: 'creditorDeadline', manual: true, law: '民法§1157', basis: '依法院裁定或公告' },
   ];
+
+  function parseLocalDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(year, month - 1, day, 12);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function addCalendarMonths(value, months) {
+    const date = parseLocalDate(value);
+    if (!date) return null;
+    const originalDay = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + months);
+    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0, 12).getDate();
+    date.setDate(Math.min(originalDay, lastDay));
+    return date;
+  }
+
+  function addCalendarDays(value, days) {
+    const date = parseLocalDate(value);
+    if (!date) return null;
+    date.setDate(date.getDate() + days);
+    return date;
+  }
+
+  function deadlineForCase(c, dl) {
+    const anchorValue = c[dl.anchor];
+    if (!anchorValue) return null;
+    if (dl.manual) return parseLocalDate(anchorValue);
+    if (dl.months) return addCalendarMonths(anchorValue, dl.months);
+    return addCalendarDays(anchorValue, dl.days);
+  }
 
   /* --- 資料遷移：吸收 ip_cases (case-manager) 到 ip_deadline_cases --- */
   (function migrateOldCases() {
@@ -262,6 +322,8 @@
           id: normalizedId,
           name: oc.name || '未命名案件',
           deathDate: oc.deathDate,
+          knowledgeDate: oc.knowledgeDate || '',
+          creditorDeadline: oc.creditorDeadline || '',
           done: {},
           notes: oc.notes || '',
           status: 'active'
@@ -285,11 +347,15 @@
   function addCase() {
     const name = document.getElementById('newCaseName').value.trim();
     const date = document.getElementById('newDeathDate').value;
+    const knowledgeDate = document.getElementById('newKnowledgeDate').value;
+    const creditorDeadline = document.getElementById('newCreditorDeadline').value;
     if (!name || !date) { alert('請填入案件名稱與死亡日期'); return; }
-    cases.unshift({ id: Date.now(), name, deathDate: date, done: {}, notes: '', status: 'active' });
+    cases.unshift({ id: Date.now(), name, deathDate: date, knowledgeDate, creditorDeadline, done: {}, notes: '', status: 'active' });
     save(); render();
     document.getElementById('newCaseName').value = '';
     document.getElementById('newDeathDate').value = '';
+    document.getElementById('newKnowledgeDate').value = '';
+    document.getElementById('newCreditorDeadline').value = '';
   }
 
   function deleteCase(id) {
@@ -356,8 +422,8 @@
     if (c.status === 'completed') return 'done';
     if (c.status === 'paused') return 'paused';
     const statuses = DEADLINES.map(dl => {
-      const date = new Date(new Date(c.deathDate).getTime() + dl.days * 86400000).toISOString().split('T')[0];
-      return getStatus(date, c.done[dl.id]);
+      const date = deadlineForCase(c, dl);
+      return date ? getStatus(date, c.done[dl.id]) : 'pending';
     });
     if (statuses.includes('overdue')) return 'overdue';
     if (statuses.includes('urgent')) return 'urgent';
@@ -404,21 +470,33 @@
     list.innerHTML = cases.map(c => {
       const urgency = caseUrgency(c);
       const badgeText = urgencyBadgeText(urgency);
-      const deathStr = new Date(c.deathDate).toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'});
+      const deathStr = parseLocalDate(c.deathDate).toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'});
       const isOpen = openIds.has(String(c.id));
       const caseStatus = c.status || 'active';
       const notesEscaped = escHtml(c.notes || '');
 
       const rows = DEADLINES.map(dl => {
-        const dlDate = new Date(new Date(c.deathDate).getTime() + dl.days * 86400000);
+        const dlDate = deadlineForCase(c, dl);
+        if (!dlDate) {
+          const pendingText = dl.anchor === 'knowledgeDate' ? '待輸入知悉得繼承日' : '待輸入法院公告期滿日';
+          return `<div class="deadline-row">
+            <input class="dl-check" type="checkbox" aria-label="${escHtml(dl.name)}是否完成" disabled>
+            <div class="dl-info">
+              <div class="dl-name">${dl.name}</div>
+              <div class="dl-date">${dl.law}　${dl.basis}</div>
+            </div>
+            <div class="dl-countdown">${pendingText}</div>
+          </div>`;
+        }
         const dlStr = dlDate.toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'});
-        const status = getStatus(dlDate.toISOString().split('T')[0], c.done[dl.id]);
-        const cdText = countdownText(dlDate.toISOString().split('T')[0], c.done[dl.id]);
+        const dateKey = `${dlDate.getFullYear()}-${String(dlDate.getMonth() + 1).padStart(2, '0')}-${String(dlDate.getDate()).padStart(2, '0')}`;
+        const status = getStatus(dateKey, c.done[dl.id]);
+        const cdText = countdownText(dateKey, c.done[dl.id]);
         return `<div class="deadline-row">
-          <input class="dl-check" type="checkbox" ${c.done[dl.id] ? 'checked' : ''} onchange="toggleDone(${c.id}, '${dl.id}')">
+          <input class="dl-check" type="checkbox" aria-label="${escHtml(dl.name)}是否完成" ${c.done[dl.id] ? 'checked' : ''} onchange="toggleDone(${c.id}, '${dl.id}')">
           <div class="dl-info">
             <div class="dl-name">${dl.name}</div>
-            <div class="dl-date">${dlStr}　${dl.law}　死亡後${dl.days}天</div>
+            <div class="dl-date">${dlStr}　${dl.law}　${dl.basis}</div>
           </div>
           <div class="dl-countdown ${status}">${cdText}</div>
         </div>`;
@@ -440,7 +518,7 @@
           ${rows}
           <div class="case-extra">
             <div class="case-extra-row">
-              <div class="case-extra-label">案件狀態</div>
+              <label class="case-extra-label" for="status-${c.id}">案件狀態</label>
               <select class="case-status-select" id="status-${c.id}" onchange="onStatusChange(${c.id})">
                 <option value="active"${caseStatus === 'active' ? ' selected' : ''}>進行中</option>
                 <option value="completed"${caseStatus === 'completed' ? ' selected' : ''}>已完成</option>
@@ -448,7 +526,7 @@
               </select>
             </div>
             <div class="case-extra-row">
-              <div class="case-extra-label">案件備註</div>
+              <label class="case-extra-label" for="notes-${c.id}">案件備註</label>
               <textarea class="case-notes-ta" id="notes-${c.id}" placeholder="例：不動產坐落地址、繼承人名單……" oninput="onNoteInput(${c.id})">${notesEscaped}</textarea>
               <div class="case-notes-saved" id="notes-saved-${c.id}">已自動儲存</div>
             </div>

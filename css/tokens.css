@@ -56,14 +56,14 @@
   --ip-font-mono:  'SF Mono', 'Menlo', 'Consolas', monospace;
 
   /* === 字體尺寸 === */
-  --ip-fs-xs:   10px;
-  --ip-fs-sm:   11px;
-  --ip-fs-base: 12px;
-  --ip-fs-md:   13px;
-  --ip-fs-lg:   15px;
-  --ip-fs-xl:   18px;
-  --ip-fs-2xl:  22px;
-  --ip-fs-3xl:  28px;
+  --ip-fs-xs:   12px;
+  --ip-fs-sm:   13px;
+  --ip-fs-base: 15px;
+  --ip-fs-md:   16px;
+  --ip-fs-lg:   17px;
+  --ip-fs-xl:   20px;
+  --ip-fs-2xl:  28px;
+  --ip-fs-3xl:  36px;
 
   /* === 間距 === */
   --ip-sp-1: 4px;
@@ -79,5 +79,5 @@
   --ip-radius-lg: 12px;
 
   /* === 版面 === */
-  --ip-content-max-w: 480px;
+  --ip-content-max-w: 720px;
 }

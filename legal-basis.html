@@ -44,16 +44,29 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 <header style="display:flex;align-items:center;justify-content:space-between;">
   <div>
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="badge">試算分析依據</div>
   </div>
   <a href="index.html" style="font-family:'Noto Serif TC',monospace;font-size:11px;color:#7a6f62;text-decoration:none;letter-spacing:0.08em;">← 首頁</a>
 </header>
 
-<main>
+<main id="main">
 <h1>試算分析依據</h1>
 <p class="intro">本頁列出 InheritancePro 各計算工具所依據之中華民國民法條文、遺產及贈與稅法規定、以及相關法院裁判見解。所有試算結果僅供參考，不構成法律意見。</p>
 
@@ -147,26 +160,26 @@
   <div class="section-title">損害賠償與訴訟</div>
 
   <div class="tool-basis">
-    <div class="tool-name">訴訟強度分析報告</div>
+    <div class="tool-name">訴訟資料準備檢核</div>
     <div class="basis-item">
-      <div class="basis-label">計算模型</div>
-      <div class="basis-text">採用 11 項因素加權評分模型。權重依實務重要性設定：書面證據充分度（×1.5）、法律依據明確度（×1.5）、有利判例支持（×1.3）、事實清晰度（×1.2）為高權重因素；自身心理承受度、費用預算為低權重（×0.5）。標準化至 55 分制後轉換為勝率百分比。</div>
+      <div class="basis-label">整理方式</div>
+      <div class="basis-text">由使用者逐項標記事實、證據、期限、執行資料與自身負擔的掌握程度，再列出待補項目。加總分數只呈現自評的資料準備概況，不使用案件樣本、統計權重或法院結果，也不轉換為勝率。</div>
     </div>
     <div class="basis-item">
-      <div class="basis-label">理論基礎</div>
-      <div class="basis-text">加權模型參考文獻：Gross & Syverud (1996) 之訴訟預測因素分析、美國 RAND Corporation 之民事案件勝訴率統計研究，並依中華民國法院審判實務調整權重。</div>
+      <div class="basis-label">使用邊界</div>
+      <div class="basis-text">本頁只是諮詢前資料清單。是否提告、和解或採取保全程序，仍須依完整事證、請求內容、期限、成本與專業意見判斷。</div>
     </div>
   </div>
 
   <div class="tool-basis">
-    <div class="tool-name">和解談判模擬器</div>
+    <div class="tool-name">和解資料與方案比較清單</div>
     <div class="basis-item">
-      <div class="basis-label">計算模型</div>
-      <div class="basis-text">期望值模型：淨期望值 = 爭議金額 × 勝率 -（律師費 + 時間折損 + 精神成本）。和解區間下限 = 淨期望值 × 85%；上限 = 爭議金額 × min(0.95, 勝率+0.15)。對手財務壓力與律師強度調整係數（±15%）。</div>
+      <div class="basis-label">整理方式</div>
+      <div class="basis-text">逐項確認爭議範圍、原始證據、金額組成、付款方式、履行期限、違約處理、權利範圍、程序影響與簽署授權。本工具不以自評勝率推算建議金額、開價或底線。</div>
     </div>
     <div class="basis-item">
-      <div class="basis-label">理論基礎</div>
-      <div class="basis-text">基於 Landes (1971) 之經濟分析和解模型，以及 Posner (1973) 之訴訟成本效益分析理論。時間折損率 3%/年依最高法院裁判慣例之遲延利息標準。</div>
+      <div class="basis-label">使用邊界</div>
+      <div class="basis-text">和解可能終止或限制既有權利，且條款效力與程序影響因事件而異。重大、不可逆或涉及多人權利的事項，簽署前應由律師依原始文件複核。</div>
     </div>
   </div>
 

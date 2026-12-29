@@ -1,6 +1,11 @@
 {
   "installCommand": "npm install --no-package-lock",
   "buildCommand": "npm run build",
+  "rewrites": [
+    { "source": "/gift-tax", "destination": "/gift-tax.html" },
+    { "source": "/deadline-dashboard", "destination": "/deadline-dashboard.html" },
+    { "source": "/inherited-property-trap", "destination": "/inherited-property-trap.html" }
+  ],
   "redirects": [
     { "source": "/gift-planner.html", "destination": "/gift-tax.html?tab=planner", "statusCode": 301 },
     { "source": "/infidelity-damages.html", "destination": "/divorce-damages.html?tab=infidelity", "statusCode": 301 },

@@ -1,5 +1,5 @@
 /**
- * case-law-render.js — InheritancePro 已驗證裁判面板
+ * case-law-render.js — InheritancePro 司法院原文已核對裁判面板
  */
 (function () {
   'use strict';
@@ -60,7 +60,7 @@
         '<div class="cl-finality">' +
           (caseData.finality === 'confirmed-final'
             ? '終局狀態：官方原文載明不得上訴'
-            : '終局狀態：尚未確認後續上訴，僅供該審裁判參考') +
+            : '終局狀態：尚未確認是否經上訴或已確定；不得視為確定判決，僅供該審裁判參考') +
         '</div>' +
         '<a class="cl-source" href="' + escapeHtml(caseData.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
           '司法院裁判書原文 · 查核日 ' + escapeHtml(caseData.verifiedAt) +
@@ -73,7 +73,7 @@
       '<div class="case-law-panel" id="' + panelId + '">' +
         '<button class="cl-toggle" onclick="this.parentElement.classList.toggle(\'cl-open\')">' +
           '<span class="cl-toggle-icon">▶</span>' +
-          '<span>已驗證裁判參考 (' + top.length + ' 則)</span>' +
+          '<span>已核對司法院原文的裁判參考 (' + top.length + ' 則)</span>' +
         '</button>' +
         '<div class="cl-body">' + casesHtml + '</div>' +
       '</div>';

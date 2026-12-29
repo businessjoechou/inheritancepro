@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-07-26",
+  "source": "司法院裁判書系統",
+  "searchUrl": "https://judgment.judicial.gov.tw/FJUD/default_AD.aspx",
+  "searchGuideUrl": "https://judgment.judicial.gov.tw/readme.aspx",
+  "policy": {
+    "confirmedFinal": "僅限官方資料明示不得上訴、已確定，或找到可明確串接且已終結的後續裁判。",
+    "unresolved": "搜尋無結果、只有原審裁判或候選結果無法確實串接時，維持 unresolved；不得推論原判決已確定。"
+  },
+  "cases": [
+    {
+      "caseNo": "臺灣臺北地方法院 110 年度簡字第 71 號民事判決",
+      "originalUrl": "https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPDV%2c110%2c%e7%b0%a1%2c71%2c20210513%2c2&ot=in",
+      "queries": [
+        "臺灣臺北地方法院110年度簡字第71號",
+        "李榮蕙 林威成",
+        "李榮蕙 76668"
+      ],
+      "review": "結果包含原判決、附帶民事裁定、刑事判決及將本案作為慰撫金比較案例的其他裁判，未找到可明確串接的本案上訴裁判。",
+      "finality": "unresolved"
+    },
+    {
+      "caseNo": "臺灣臺中地方法院 97 年度訴字第 687 號民事判決",
+      "originalUrl": "https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TCDV%2c97%2c%e8%a8%b4%2c687%2c20080930%2c1&ot=in",
+      "queries": [
+        "臺灣臺中地方法院97年度訴字第687號",
+        "689093 損害賠償"
+      ],
+      "review": "除原民事判決外，案號結果為刑事案件或前科引用；原判決當事人匿名，未找到可明確串接的後續民事裁判。",
+      "finality": "unresolved"
+    },
+    {
+      "caseNo": "臺灣新北地方法院 109 年度訴字第 2968 號民事判決",
+      "originalUrl": "https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=PCDV%2c109%2c%e8%a8%b4%2c2968%2c20201215%2c1&ot=in",
+      "queries": [
+        "臺灣新北地方法院109年度訴字第2968號",
+        "李春菊 孫詠豪",
+        "李春菊 2226765"
+      ],
+      "review": "結果包含原判決、同事故保險代位案及刑事附帶民事案件，未找到可明確串接的本案上訴裁判。",
+      "finality": "unresolved"
+    }
+  ]
+}

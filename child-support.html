@@ -7,14 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>子女扶養費計算｜InheritancePro</title>
-<meta name="twitter:description" content="中華民國子女扶養費計算工具，依民法§1084、§1116-2，按雙方收入比例分擔，支援多名子女試算。InheritancePro。">
-<meta name="description" content="中華民國子女扶養費計算工具，依民法§1084、§1116-2，按雙方收入比例分擔，支援多名子女試算。InheritancePro。">
+<title>子女扶養費收入比例情境試算｜InheritancePro</title>
+<meta name="twitter:description" content="依使用者輸入的子女需求與雙方收入，整理收入比例分攤情境；不等同法院裁定或協議應給付額。">
+<meta name="description" content="依使用者輸入的子女需求與雙方收入，整理收入比例分攤情境；民法並未規定固定收入比例公式，結果不等同法院裁定或協議應給付額。">
 <meta name="keywords" content="子女扶養費,扶養費計算,離婚扶養費,民法1084,親權,監護費用">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
-<meta property="og:title" content="子女扶養費計算｜InheritancePro">
-<meta property="og:description" content="依雙方收入比例計算子女扶養費分擔，支援多名子女。">
+<meta property="og:title" content="子女扶養費收入比例情境試算｜InheritancePro">
+<meta property="og:description" content="整理使用者輸入的收入比例分攤情境，不判定應給付額。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/child-support.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -29,7 +29,7 @@
 <script src="js/pdf-export.js"></script>
 <script src="js/persona.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"子女扶養費計算","url":"https://inheritance.choulegal.com/child-support.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"子女扶養費收入比例情境試算","description":"依使用者輸入的需求與收入整理比例情境，不判定法院或協議的應給付額。","url":"https://inheritance.choulegal.com/child-support.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro"}}
 </script>
 <script type="application/ld+json">
 {
@@ -45,12 +45,12 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "如何計算子女扶養費分擔",
-  "description": "三步驟依雙方稅後收入比例及親權歸屬，估算子女扶養費分擔金額。",
+  "name": "如何整理子女扶養費收入比例情境",
+  "description": "依雙方稅後收入與使用者填入的子女需求，整理一組比例情境；實際金額仍須協議或由法院依個案酌定。",
   "step": [
     {"@type": "HowToStep", "position": 1, "name": "輸入雙方稅後月收入並選擇親權歸屬", "text": "甲方為請求人，乙方為義務人；輸入各自稅後月收入。親權歸屬選擇主要照顧方，或共同監護（輪流）。"},
     {"@type": "HowToStep", "position": 2, "name": "新增每位子女的年齡與每月基本需求", "text": "點選「新增子女」逐一輸入年齡與每月基本需求金額。可參考各縣市政府公告之每人每月最低生活費作為需求基準。"},
-    {"@type": "HowToStep", "position": 3, "name": "查看分擔結果與調整提醒", "text": "結果顯示收入比例、各子女明細與每月應給付金額。注意扶養費可隨物價、子女需求或雙方收入變動聲請法院酌定調整。"}
+    {"@type": "HowToStep", "position": 3, "name": "查看收入比例情境", "text": "結果只重現輸入需求並按收入比例分攤，不代表法院裁定、雙方協議或可直接執行的金額。"}
   ]
 }
 </script>
@@ -60,10 +60,10 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "子女扶養費的法律依據是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§1084第2項：父母對於未成年之子女，有保護及教養之權利義務。§1116-2：父母對於未成年子女之扶養義務，不因結婚經撤銷或離婚而受影響。父母對未成年子女之扶養義務不得因離婚或親權改定而免除，雙方應依各自經濟能力分擔。"}},
-    {"@type": "Question", "name": "扶養費分擔比例如何決定？", "acceptedAnswer": {"@type": "Answer", "text": "民法未明訂分擔比例。實務上法院通常依民法§1119「扶養之程度，應按受扶養權利者之需要，與負扶養義務者之經濟能力及身分定之」，並參考雙方稅後收入比例為主要分擔基礎。本工具採收入比例法為初步試算，法院實際裁定亦會考量子女實際需求、雙方生活水準及其他特殊狀況。"}},
-    {"@type": "Question", "name": "扶養費可以請求自何時起算？", "acceptedAnswer": {"@type": "Answer", "text": "實務見解多認為扶養費請求可自向法院起訴或聲請時起算；亦有判決允許自書面催告之日起算（如存證信函）。建議在離婚協議或起訴前以書面方式向對方提出請求並保留紀錄，以利日後主張溯及之扶養費。"}},
+    {"@type": "Question", "name": "扶養費分擔比例如何決定？", "acceptedAnswer": {"@type": "Answer", "text": "民法未明訂固定收入比例。民法第1119條要求按受扶養者需要、義務人經濟能力及身分判斷；本工具的收入比例只是使用者選定的一組比較情境。"}},
+    {"@type": "Question", "name": "扶養費可以請求自何時起算？", "acceptedAnswer": {"@type": "Answer", "text": "起算點可能受既有協議、先前代墊、請求方式與程序資料影響。本頁未核對個案裁判與事證，不提供固定起算日；宜保存書面請求及實際支出紀錄並個案確認。"}},
     {"@type": "Question", "name": "子女成年後還可以請求扶養費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "原則上父母對未成年子女之保護教養義務於子女成年（民法所定18歲）時終止。成年子女如不能維持生活而無謀生能力者，得依民法§1117請求父母扶養（成年子女之扶養請求）；若成年子女有謀生能力但仍在受教育中（如大學在學），實務見解分歧，通常需個案認定。"}},
-    {"@type": "Question", "name": "對方有隱匿收入時該怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "可向法院聲請命對方提出財產及收入聲明（家事事件法第百條），或聲請法院調閱對方之所得稅申報資料、勞保投保紀錄、銀行帳戶等。若對方故意隱匿、虛報，法院得依職權調查並依顯較高之實際所得認定其經濟能力。"}},
+    {"@type": "Question", "name": "對方收入資料不完整時怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "先整理現有薪資、所得、投保及生活支出資料；進入法院程序後，是否及如何調查對方資料，須依案件類型、聲請內容與法院命令處理，本頁不預判法院會取得哪些資料。"}},
     {"@type": "Question", "name": "扶養費可以變更嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。扶養費非永久固定。依實務見解，扶養費得隨物價變動、子女實際需求變化（如就讀私立學校、生病住院）或雙方收入大幅變動，由任一方聲請法院酌定調整。建議協議書中載明定期檢討或調整條款。"}},
     {"@type": "Question", "name": "對方不付扶養費怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "若有法院確定判決或經法院調解、和解之扶養費給付名義，可依強制執行法聲請強制執行（扣薪、扣款、查封財產）。如僅有私下協議無執行名義，建議先聲請法院為調解或裁定取得執行名義。長期未給付扶養費並情節重大者，子女成年後得依民法§1118-1主張減輕或免除對該方之扶養義務。"}}
   ]
@@ -131,10 +131,23 @@
 <script src="js/supabase-config.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">子女扶養費計算</div>
   </a>
@@ -144,9 +157,9 @@
   </div>
 </header>
 
-<main>
-  <h1>子女扶養費計算</h1>
-  <p class="subtitle">依民法§1084、§1116-2，按雙方稅後收入比例計算各方應分擔之扶養費，支援多名子女。</p>
+<main id="main-content">
+  <h1>子女扶養費收入比例情境試算</h1>
+  <p class="subtitle">把使用者填入的子女需求按雙方稅後收入比例分攤，作為討論情境。民法沒有固定收入比例公式，本頁不判定應給付額。</p>
 
   <!-- 雙方收入 -->
   <div class="card">
@@ -154,21 +167,21 @@
     <div class="two-col">
       <div class="input-group" style="margin-bottom:0">
         <div class="person-label label-a">甲方（請求人）</div>
-        <label>每月稅後收入<span class="label-hint">元</span></label>
+        <label for="incomeA">每月稅後收入<span class="label-hint">元</span></label>
         <input type="number" id="incomeA" placeholder="0" min="0" max="9999999999">
       </div>
       <div class="input-group" style="margin-bottom:0">
         <div class="person-label label-b">乙方（義務人）</div>
-        <label>每月稅後收入<span class="label-hint">元</span></label>
+        <label for="incomeB">每月稅後收入<span class="label-hint">元</span></label>
         <input type="number" id="incomeB" placeholder="0" min="0" max="9999999999">
       </div>
     </div>
     <div class="input-group" style="margin-top:16px; margin-bottom:0">
-      <label>親權歸屬<span class="label-hint">子女主要由哪方照顧</span></label>
+      <label for="custody">親權歸屬<span class="label-hint">子女主要由哪方照顧</span></label>
       <select id="custody">
         <option value="A">甲方（請求對方給付）</option>
         <option value="B">乙方（對方請求甲方給付）</option>
-        <option value="shared">共同監護（輪流，費用各半）</option>
+        <option value="shared">共同照顧（並列收入比例情境）</option>
       </select>
     </div>
   </div>
@@ -183,9 +196,9 @@
   <!-- 自保須知 -->
   <div class="card">
     <div class="panel-title">自保須知：爭取扶養費要注意的事</div>
-    <div class="tip-item"><span class="tip-tag">§1116-2</span>父母雙方對未成年子女都有扶養義務，不會因為離婚就消失。法院通常按雙方收入比例來分配負擔。</div>
-    <div class="tip-item"><span class="tip-tag">對方收入</span>如果懷疑對方隱瞞收入，可以請法院調閱對方的所得稅申報資料、勞保投保紀錄或銀行帳戶（家事事件法§100）。</div>
-    <div class="tip-item"><span class="tip-tag">起算時間</span>扶養費可以從向法院提出請求那天起算。建議先用存證信函向對方催告並保留紀錄，有助於爭取更早的起算日。</div>
+    <div class="tip-item"><span class="tip-tag">民法第 1116-2 條</span>父母對未成年子女的扶養義務，不因婚姻撤銷或離婚而受影響。</div>
+    <div class="tip-item"><span class="tip-tag">收入資料</span>先整理雙方可證明的收入、資產、負債、實際照顧與子女支出；法院如何調查仍依個案程序決定。</div>
+    <div class="tip-item"><span class="tip-tag">起算時間</span>起算點可能受協議、代墊與請求紀錄影響。本頁不套用未逐案核對的裁判結論，請保留書面請求及支出證明。</div>
     <div class="tip-item"><span class="tip-tag">日後調整</span>扶養費不是永久固定的。如果物價上漲、子女有新的開銷（如就學、就醫），或雙方收入有明顯變動，任一方都可以向法院聲請調整金額。</div>
   </div>
 
@@ -206,16 +219,16 @@
     </div>
 
     <div class="result-card">
-      <div class="result-title">每月應給付金額</div>
+      <div class="result-title">收入比例情境摘要</div>
       <div id="summaryContent"></div>
       <div class="total-band" style="margin-top:14px">
-        <span class="lbl" id="payerLabel">乙方每月應給付甲方</span>
+        <span class="lbl" id="payerLabel">收入比例情境</span>
         <span class="val" id="r-totalPay">—</span>
       </div>
     </div>
 
     <div class="law-note">
-      <strong>說明：</strong>本試算以雙方稅後收入比例為基礎，依§1116-2計算各方應分擔比例。法院實際裁定時亦會考量子女實際需求、雙方生活水準及其他特殊狀況。扶養費標準可參考各縣市政府公告之每人每月最低生活費。
+      <strong>判斷邊界：</strong>民法第 1119 條要求按子女需要、父母經濟能力及身分判斷，並未指定固定收入比例。本頁只做算術分攤；輸入的需求金額也未經核實。結果不等同協議、法院裁定或可強制執行金額。官方條文：<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=1119" target="_blank" rel="noopener noreferrer">民法第 1119 條</a>（核對日：2026-07-26）。
     </div>
 
     <button class="calc-btn" onclick="downloadPDF()" style="margin-top:16px">↓ 匯出 PDF 報告</button>
@@ -230,7 +243,7 @@
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
       <li><strong>輸入雙方稅後月收入並選擇親權歸屬：</strong>甲方為請求人、乙方為義務人；親權歸屬選擇主要照顧方或共同監護（輪流）。</li>
       <li><strong>新增每位子女的年齡與每月基本需求：</strong>逐一輸入各子女年齡與每月基本需求金額；可參考各縣市政府公告之每人每月最低生活費。</li>
-      <li><strong>查看分擔結果與調整提醒：</strong>結果顯示收入比例、各子女明細與每月應給付金額；扶養費可隨物價、需求或收入變動聲請法院酌定調整。</li>
+      <li><strong>查看收入比例情境：</strong>結果只重現輸入需求並按收入比例分攤，不代表法院裁定、雙方協議或可直接執行的金額。</li>
     </ol>
   </section>
 
@@ -243,11 +256,11 @@
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">扶養費分擔比例如何決定？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法未明訂分擔比例。實務上法院通常依民法&sect;1119「扶養之程度，應按受扶養權利者之需要，與負扶養義務者之經濟能力及身分定之」，並參考雙方稅後收入比例為主要分擔基礎。本工具採收入比例法為初步試算，法院實際裁定亦會考量子女實際需求、雙方生活水準及其他特殊狀況。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法未明訂固定收入比例。民法第 1119 條要求按受扶養者需要、義務人經濟能力及身分判斷；本工具的收入比例只是使用者選定的一組比較情境。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">扶養費可以請求自何時起算？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">實務見解多認為扶養費請求可自向法院起訴或聲請時起算；亦有判決允許自書面催告之日起算（如存證信函）。建議在離婚協議或起訴前以書面方式向對方提出請求並保留紀錄，以利日後主張溯及之扶養費。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">起算點可能受既有協議、先前代墊、請求方式與程序資料影響。本頁未核對個案裁判與事證，不提供固定起算日；宜保存書面請求及實際支出紀錄並個案確認。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">子女成年後還可以請求扶養費嗎？</div>
@@ -255,7 +268,7 @@
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">對方有隱匿收入時該怎麼辦？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">可向法院聲請命對方提出財產及收入聲明（家事事件法第百條），或聲請法院調閱對方之所得稅申報資料、勞保投保紀錄、銀行帳戶等。若對方故意隱匿、虛報，法院得依職權調查並依顯較高之實際所得認定其經濟能力。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">先整理現有薪資、所得、投保及生活支出資料；進入法院程序後，是否及如何調查對方資料，須依案件類型、聲請內容與法院命令處理，本頁不預判法院會取得哪些資料。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">扶養費可以變更嗎？</div>
@@ -266,6 +279,10 @@
       <div style="font-size:13px;color:var(--muted);line-height:1.8">若有法院確定判決或經法院調解、和解之扶養費給付名義，可依強制執行法聲請強制執行（扣薪、扣款、查封財產）。長期未給付扶養費並情節重大者，子女成年後得依民法&sect;1118-1主張減輕或免除對該方之扶養義務。</div>
     </div>
   </section>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
@@ -408,7 +425,7 @@
         payNote = `甲方每月給付乙方：${FMT(shareA)}`;
         totalPayByB -= shareA;
       } else {
-        payNote = `各自負擔 50%：${FMT(needAmt * 0.5)}`;
+        payNote = `收入比例情境：甲方 ${FMT(shareA)}、乙方 ${FMT(shareB)}`;
       }
 
       // All values here are numbers formatted by FMT() or static strings — safe innerHTML
@@ -418,9 +435,9 @@
       resultDiv.innerHTML = `
         <div class="child-result-name">子女 ${Number(c.index)}（${c.age ? Number(c.age) + ' 歲' : '年齡未填'}）</div>
         <div class="child-result-row"><span class="lbl">每月需求金額</span><span class="val">${FMT(needAmt)}</span></div>
-        <div class="child-result-row"><span class="lbl">甲方應分擔（${PCT(ratioA)}）</span><span class="val">${FMT(shareA)}</span></div>
-        <div class="child-result-row"><span class="lbl">乙方應分擔（${PCT(ratioB)}）</span><span class="val">${FMT(shareB)}</span></div>
-        <div class="child-result-row" style="margin-top:4px"><span class="lbl" style="color:rgba(255,255,255,0.8)">結論</span><span class="val" style="color:var(--gold)">${payNote}</span></div>
+        <div class="child-result-row"><span class="lbl">甲方收入比例情境（${PCT(ratioA)}）</span><span class="val">${FMT(shareA)}</span></div>
+        <div class="child-result-row"><span class="lbl">乙方收入比例情境（${PCT(ratioB)}）</span><span class="val">${FMT(shareB)}</span></div>
+        <div class="child-result-row" style="margin-top:4px"><span class="lbl" style="color:rgba(255,255,255,0.8)">算術情境</span><span class="val" style="color:var(--gold)">${payNote}</span></div>
       `; // static content + Number()-validated values, safe
       childResultsEl.appendChild(resultDiv);
     });
@@ -433,14 +450,14 @@
     let payerLabelText = '';
     let displayPay = 0;
     if (custody === 'A') {
-      payerLabelText = '乙方每月應給付甲方';
+      payerLabelText = '乙方收入比例情境';
       displayPay = totalPayByB;
     } else if (custody === 'B') {
-      payerLabelText = '甲方每月應給付乙方';
+      payerLabelText = '甲方收入比例情境';
       displayPay = Math.abs(totalPayByB);
     } else {
-      payerLabelText = '各方每月自行負擔';
-      displayPay = totalNeed * 0.5;
+      payerLabelText = '子女需求輸入合計（非裁定額）';
+      displayPay = totalNeed;
     }
     document.getElementById('payerLabel').textContent = payerLabelText;
     document.getElementById('r-totalPay').textContent = FMT(displayPay);
@@ -454,7 +471,7 @@
   async function downloadPDF() {
     const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
     const resultsHTML = document.getElementById('results').innerHTML;
-    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">子女扶養費試算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
+    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('__PROT_19__');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">子女扶養費試算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
 </body></html>`;
     exportPDF(html, 'InheritancePro-子女扶養費');
   }

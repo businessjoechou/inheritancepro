@@ -25,10 +25,13 @@
   .hint { margin-top:28px; font-size:12px; color:var(--muted); }
   .hint a { color:var(--gold); text-decoration:none; }
   .hint a:hover { text-decoration:underline; }
+  .skip { position:absolute; left:16px; top:-80px; background:#fff; color:var(--ink); padding:10px 14px; z-index:2; }
+  .skip:focus { top:16px; }
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip" href="#main">跳到主要內容</a>
+<main class="wrap" id="main">
   <div class="code">404</div>
   <h1>找不到這個頁面</h1>
   <p>您要造訪的頁面可能已搬移、更名，或暫時無法存取。</p>

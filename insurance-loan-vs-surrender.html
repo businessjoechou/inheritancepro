@@ -47,7 +47,7 @@
   "description": "依保險法§120（保單借款）、保險法§119（解約金）、保險法§116（停效復效）及所得稅法§14 試算兩方案之淨現金流與保障維持成本。",
   "step": [
     {"@type": "HowToStep", "position": 1, "name": "查詢保單現況", "text": "向保險公司查詢保單價值準備金（保價金）、解約金（保險法§119 規定不得少於保價金 4 分之 3）、累計已繳保費總額。投資型保單則查詢帳戶價值與已繳保費。"},
-    {"@type": "HowToStep", "position": 2, "name": "確認資金需求與還款能力", "text": "輸入需要的資金金額、預計還款年數。注意保單借款係依保險法§120 規定，得以保險契約為質向保險人借款，借款利率以保單條款約定為主（一般 4.5%–6.5%），非按法定利率。"},
+    {"@type": "HowToStep", "position": 2, "name": "確認資金需求與還款能力", "text": "輸入需要的資金金額、預計還款年數。保單借款係依保險法§120規定以保險契約為質借款；利率以個別保單條款及保險公司最新通知為準，不能套用法定利率或一般行情。"},
     {"@type": "HowToStep", "position": 3, "name": "輸入保單借款利率與保障需求", "text": "依保單條款查得借款利率，並確認是否仍需要壽險保障。若仍需保障，借款方案優於解約（保單繼續有效）；若無保障需求，則純比淨現金流。"},
     {"@type": "HowToStep", "position": 4, "name": "比較兩方案淨現金", "text": "工具同時計算：方案①借款（取得金額 − 利息成本，保單繼續有效）；方案②解約（解約金 − 解約損失 − 解約所得稅）。解約金超過已繳保費部分依所得稅法§14 第 1 項第 10 類為「其他所得」，併入要保人當年度綜合所得稅。"},
     {"@type": "HowToStep", "position": 5, "name": "確認保單失效臨界點", "text": "保單借款積欠本息超過保價金時，保單將停止效力。依保險法§116 II 規定，停止效力之保險契約，要保人得於停止效力之日起 2 年內申請復效（清償保險費及其他費用後）；逾 2 年保險人得終止契約。借款後務必按期還息或增繳本金。"}
@@ -59,7 +59,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "保單借款的利率怎麼算？是按法定利率 5% 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是。保單借款利率係依個別保單條款約定，並非按民法§203 法定利率（5%）計算。依保險法§120 第 1 項規定：「保險費付足一年以上者，要保人得以保險契約為質，向保險人借款。保險人於接到要保人之借款通知後，得於一個月以內之期間，貸給可得質借之金額。」實務上各家壽險公司及不同保單之借款利率不同，傳統終身壽險約 4.5%–6.5%，部分舊保單利率較低、新保單利率隨市場調整。借款前請查詢保單條款或向保險公司確認確切利率。"}},
+    {"@type": "Question", "name": "保單借款的利率怎麼算？是按法定利率 5% 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是。保單借款利率依個別保單條款及保險公司最新通知，並非直接套用民法§203法定利率。借款前應向保險公司確認該張保單目前適用的確切利率，再輸入本工具。"}},
     {"@type": "Question", "name": "解約金為什麼比保價金少？少了多少？", "acceptedAnswer": {"@type": "Answer", "text": "解約金原則上等於保單價值準備金（保價金），但實務上會扣除「解約費用」（解約違約金）。依保險法§119 第 1 項規定：「要保人終止保險契約，而保險費已付足一年以上者，保險人應於接到通知後一個月內償付解約金。其金額不得少於要保人應得保單價值準備金之四分之三。」也就是解約金最低為保價金的 75%。實務上多數保單在投保前幾年解約金顯著低於保價金（部分解約費用），投保越久解約金與保價金越接近。"}},
     {"@type": "Question", "name": "解約後拿到的錢要繳所得稅嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可能要。依所得稅法§14 第 1 項第 10 類「其他所得」：解約金超過已繳保費總額之部分，屬其他所得，應計入要保人當年度綜合所得總額課徵綜合所得稅，依個人累進稅率（5%、12%、20%、30%、40%）課稅。若解約金 ≤ 已繳保費（多數短期解約案件），無所得發生，不課稅。投資型保單之解約所得計算較複雜（含分離帳戶投資收益），請向保險公司或會計師確認。"}},
     {"@type": "Question", "name": "借款不還會怎樣？保單會失效嗎？", "acceptedAnswer": {"@type": "Answer", "text": "會。依保險法§120 第 4 項規定：「以保險契約為質之借款，保險人應於借款本息超過保單價值準備金之日之三十日前，以書面通知要保人返還借款本息，要保人未於該超過之日前返還者，保險契約之效力停止。」也就是借款本息一旦達到保價金，保險人會通知並停效保單。停效後依保險法§116 II 規定，要保人得於停止效力之日起 2 年內申請復效（清償保險費及其他費用後）；逾 2 年保險人得終止契約，保障即喪失。"}},
@@ -95,9 +95,22 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">保單借款 vs 解約</div>
   </a>
@@ -106,37 +119,37 @@
     <button id="themeToggle" type="button" aria-label="切換深色/淺色模式">☀</button>
   </div>
 </header>
-<main>
+<main id="main-content">
   <h1>保單借款 vs 解約決策器</h1>
   <p class="subtitle">急需用錢時，「保單借款」還是「直接解約」比較划算？兩者稅務與成本完全不同，協助比較兩方案的成本與現金流。</p>
 
   <div class="card">
     <div class="section-title">A · 保單現況</div>
     <div class="input-group">
-      <label>保單價值準備金（保價金）<span class="label-hint">元，向保險公司查詢</span></label>
+      <label for="cashValue">保單價值準備金（保價金）<span class="label-hint">元，向保險公司查詢</span></label>
       <input type="number" id="cashValue" placeholder="例：2000000" min="0" inputmode="numeric">
     </div>
     <div class="input-group">
-      <label>解約金<span class="label-hint">元，通常低於保價金（解約違約金）</span></label>
+      <label for="surrender">解約金<span class="label-hint">元，通常低於保價金（解約違約金）</span></label>
       <input type="number" id="surrender" placeholder="例：1800000" min="0" inputmode="numeric">
     </div>
     <div class="input-group">
-      <label>累計已繳保費<span class="label-hint">元，用於計算解約所得稅</span></label>
+      <label for="totalPremium">累計已繳保費<span class="label-hint">元，用於計算解約所得稅</span></label>
       <input type="number" id="totalPremium" placeholder="例：1500000" min="0" inputmode="numeric">
     </div>
     <div class="input-group">
-      <label>個人綜所稅級距<span class="label-hint">解約所得屬「其他所得」，併入綜所稅依累進稅率課徵</span></label>
+      <label for="taxBracket">個人綜所稅級距<span class="label-hint">解約所得屬「其他所得」，併入綜所稅依累進稅率課徵</span></label>
       <select id="taxBracket" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--paper);font-size:15px;font-family:'Noto Sans TC',sans-serif;color:var(--ink);">
-        <option value="5">5%（綜合所得淨額 590,000 元以下）</option>
-        <option value="12" selected>12%（590,001 ~ 1,330,000 元）</option>
-        <option value="20">20%（1,330,001 ~ 2,660,000 元）</option>
-        <option value="30">30%（2,660,001 ~ 4,980,000 元）</option>
-        <option value="40">40%（4,980,001 元以上）</option>
+        <option value="5">5%（綜合所得淨額 610,000 元以下）</option>
+        <option value="12" selected>12%（610,001 ~ 1,380,000 元）</option>
+        <option value="20">20%（1,380,001 ~ 2,770,000 元）</option>
+        <option value="30">30%（2,770,001 ~ 5,190,000 元）</option>
+        <option value="40">40%（5,190,001 元以上）</option>
       </select>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">不確定自己的級距？依您年度綜合所得淨額（總所得 − 免稅額 − 扣除額）對照上方區間。級距金額為財政部 114 年度公告值（適用 114 年所得、115 年 5 月申報），每年可能依消費者物價指數調整，請以財政部最新公告為準。</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">依年度綜合所得淨額對照上方區間；級距為財政部公告之 115 年度所得適用值（116 年 5 月申報）。本工具不會從單筆解約所得自動判斷級距，請先合併其他所得資料。<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" target="_blank" rel="noopener noreferrer">查看官方公告</a>。</div>
     </div>
     <div class="input-group" style="margin-bottom:0">
-      <label>預計保留保障<span class="label-hint">仍需壽險保障則選擇借款為宜</span></label>
+      <label for="needProtection">預計保留保障<span class="label-hint">仍需壽險保障則選擇借款為宜</span></label>
       <select id="needProtection" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--paper);font-size:15px;font-family:'Noto Sans TC',sans-serif;color:var(--ink);">
         <option value="yes">是，仍需保障</option>
         <option value="no">否，保障不重要</option>
@@ -147,16 +160,20 @@
   <div class="card">
     <div class="section-title">B · 資金需求</div>
     <div class="input-group">
-      <label>需要資金金額<span class="label-hint">元</span></label>
+      <label for="needAmount">需要資金金額<span class="label-hint">元</span></label>
       <input type="number" id="needAmount" placeholder="例：1000000" min="0" inputmode="numeric">
     </div>
     <div class="input-group">
-      <label>預計還款時間<span class="label-hint">年數，若解約則無此概念</span></label>
+      <label for="availableLoan">保險公司目前提供的可借金額<span class="label-hint">元，請以該張保單查詢結果填寫</span></label>
+      <input type="number" id="availableLoan" placeholder="不要用保價金比例自行推估" min="0" inputmode="numeric">
+    </div>
+    <div class="input-group">
+      <label for="repayYears">預計還款時間<span class="label-hint">年數，若解約則無此概念</span></label>
       <input type="number" id="repayYears" placeholder="例：3" min="0" max="30" step="0.5" inputmode="decimal">
     </div>
     <div class="input-group" style="margin-bottom:0">
-      <label>保單借款利率 (%)<span class="label-hint">查保單條款，通常 4.5% ~ 6.5%</span></label>
-      <input type="number" id="loanRate" placeholder="5.5" min="0" max="20" step="0.1" value="5.5" inputmode="decimal">
+      <label for="loanRate">保單借款利率 (%)<span class="label-hint">請輸入保單目前實際適用利率</span></label>
+      <input type="number" id="loanRate" placeholder="依保單條款或保險公司通知填寫" min="0" max="100" step="0.01" inputmode="decimal">
     </div>
   </div>
 
@@ -164,7 +181,7 @@
 
   <div id="results">
     <div class="winner-card" id="winnerCard">
-      <div class="winner-lbl">建議方案</div>
+      <div class="winner-lbl">純算術比較</div>
       <div class="winner-name" id="r-winner">—</div>
       <div class="winner-desc" id="r-reason">—</div>
     </div>
@@ -217,7 +234,7 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">使用步驟</div>
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
       <li><strong>查詢保單現況：</strong>向保險公司查詢保價金、解約金（保險法§119：不得少於保價金 4 分之 3）、累計已繳保費總額。</li>
-      <li><strong>確認資金需求與還款能力：</strong>輸入需要金額與預計還款年數。保單借款利率以保單條款約定為主（一般 4.5%–6.5%），非按法定利率。</li>
+      <li><strong>確認資金需求與還款能力：</strong>輸入需要金額與預計還款年數；保單借款利率以個別保單條款及保險公司最新通知為準。</li>
       <li><strong>輸入借款利率與保障需求：</strong>依保單條款查得利率，並確認是否仍需要壽險保障。</li>
       <li><strong>比較兩方案淨現金：</strong>方案①借款（取得金額 − 利息，保單繼續有效）vs 方案②解約（解約金 − 解約所得稅）。解約金超過已繳保費部分依所得稅法§14 I 第 10 類為其他所得課稅。</li>
       <li><strong>確認失效臨界點：</strong>借款本息超過保價金時保單停效；依保險法§116 II，停效之日起 2 年內可申請復效。</li>
@@ -229,7 +246,7 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">保單借款利率是按法定利率 5% 嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">不是。保單借款利率依個別保單條款約定，並非民法§203 法定利率。依保險法§120 I：「保險費付足一年以上者，要保人得以保險契約為質，向保險人借款。」傳統終身壽險約 4.5%–6.5%，借款前請查詢保單條款或向保險公司確認。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不是。保單借款利率依個別保單條款及保險公司最新通知，並非直接套用民法&sect;203法定利率。借款前請向保險公司確認該張保單目前適用的確切利率。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">解約金為什麼比保價金少？</div>
@@ -256,31 +273,36 @@
       <div style="font-size:13px;color:var(--muted);line-height:1.8">投資型保單之「帳戶價值」隨投資標的市值波動，多數保險公司對投資型保單借款有不同規定，部分保單不開放借款。借款前務必向保險公司確認該保單是否提供借款、借款比例上限、利率及帳戶價值跌破門檻之強制贖回條款。本工具設計以傳統壽險為主。</div>
     </div>
   </section>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 <script>
   const FMT=v=>'NT$ '+Math.round(v).toLocaleString('zh-TW');
 
   function calculate(){
     const cashValue=parseFloat(document.getElementById('cashValue').value)||0;
-    const surrender=parseFloat(document.getElementById('surrender').value)||cashValue;
+    const surrender=parseFloat(document.getElementById('surrender').value)||0;
     const totalPremium=parseFloat(document.getElementById('totalPremium').value)||0;
     const needAmount=parseFloat(document.getElementById('needAmount').value)||0;
-    const repayYears=parseFloat(document.getElementById('repayYears').value)||1;
-    const loanRate=parseFloat(document.getElementById('loanRate').value)/100||0.055;
+    const availableLoan=parseFloat(document.getElementById('availableLoan').value)||0;
+    const repayYears=parseFloat(document.getElementById('repayYears').value)||0;
+    const loanRate=parseFloat(document.getElementById('loanRate').value)/100;
     const taxRate=(parseFloat(document.getElementById('taxBracket').value)||12)/100;
     const needProtection=document.getElementById('needProtection').value==='yes';
 
-    if(!cashValue||!needAmount){alert('請填入保價金與資金需求');return;}
+    if(!cashValue||!surrender||!needAmount||!availableLoan||!repayYears||!Number.isFinite(loanRate)){
+      alert('請填入保價金、解約金、資金需求、保險公司提供的可借金額、還款年數及實際借款利率');
+      return;
+    }
 
     // 方案 1：借款
-    const maxLoanable=cashValue*0.9; // 一般上限 90%
+    const maxLoanable=availableLoan;
     const actualLoan=Math.min(needAmount,maxLoanable);
-    // 年利息 × 年數 × 平均餘額（簡化為半額）
+    // 使用者指定的單利情境；實際計息、繳息與複利方式以保單條款為準
     const totalInterest=actualLoan*loanRate*repayYears;
-    // 借款方案淨現金流：取得 actualLoan − 支付 totalInterest，保單繼續持有
-    // 若需求 > 可借，差額以 0 計
-    const loanShortfall=Math.max(0,needAmount-maxLoanable);
-    const loanNet=actualLoan-totalInterest-loanShortfall; // 實際能用到手的現金，扣掉利息成本
+    const loanNet=actualLoan-totalInterest;
 
     // 方案 2：解約
     // 解約所得稅：超過已繳保費部分（所得稅法§14 I 第 10 類「其他所得」），依個人綜所稅累進稅率課徵
@@ -290,35 +312,16 @@
     // 解約損失（保價金 - 解約金）記錄但不計入淨現金
     const surrenderLoss=cashValue-surrender;
 
-    // 判斷勝者
-    // 若需要保障：借款通常優先
-    // 若不需要保障：比淨現金
-    let winner,reason;
     const diff=loanNet-surrenderNet;
-
-    if(needAmount>surrender && needAmount>maxLoanable){
-      winner='兩方案皆不足';
-      reason='資金需求超過兩方案可取得上限，建議考慮其他資金來源或調降需求';
-    }else if(needProtection && maxLoanable>=needAmount){
-      winner='保單借款';
-      reason=`您仍需保障，借款方案可維持壽險保障，總成本僅利息 ${FMT(totalInterest)}，比解約損失 ${FMT(surrenderLoss+incomeTax)} 更划算`;
-    }else if(diff>0){
-      winner='保單借款';
-      reason=`借款方案淨現金高出 ${FMT(diff)}，且保單保障持續有效`;
-    }else if(diff<0){
-      winner='解約';
-      reason=`解約方案淨現金高出 ${FMT(-diff)}，但您將失去壽險保障。若無保障需求可考慮`;
-    }else{
-      winner='相近';
-      reason='兩方案淨現金相近，建議依保障需求決定';
-    }
+    const winner='不提供方案建議';
+    const reason=`借款欄為「可借金額 − 輸入利率 × 年數」的單利情境；解約欄為「解約金 − 依輸入邊際稅率估列的稅額情境」。兩者權利效果不同，請另核對計息方式、保障需求、實際增額稅負與保單失效條件。`;
 
     document.getElementById('r-winner').textContent=winner;
     document.getElementById('r-reason').textContent=reason;
 
     // Winner highlight
-    document.getElementById('loanBox').className='opt-box'+(winner==='保單借款'?' winner':(winner==='解約'?' lose':''));
-    document.getElementById('surrenderBox').className='opt-box'+(winner==='解約'?' winner':(winner==='保單借款'?' lose':''));
+    document.getElementById('loanBox').className='opt-box';
+    document.getElementById('surrenderBox').className='opt-box';
 
     // 方案 1 明細
     document.getElementById('r-loanable').textContent=FMT(actualLoan);
@@ -342,19 +345,10 @@
     document.getElementById('r-dtl-loanNet').textContent=FMT(actualLoan-totalInterest);
     document.getElementById('r-dtl-surNet').textContent=FMT(surrenderNet);
     const diffAbs=Math.abs(diff);
-    document.getElementById('r-dtl-diff').textContent=(diff>=0?'借款優 +':'解約優 +')+FMT(diffAbs);
+    document.getElementById('r-dtl-diff').textContent=(diff>=0?'借款情境較高 ':'解約情境較高 ')+FMT(diffAbs);
 
-    // 保單失效警示
-    // 借款本息達保價金時失效；計算幾年失效
-    const yearsToFail=actualLoan>0 && loanRate>0?Math.log(cashValue/actualLoan)/Math.log(1+loanRate):999;
     const criticalBox=document.getElementById('criticalBox');
-    const criticalText=document.getElementById('criticalText');
-    if(yearsToFail<20 && actualLoan>0){
-      criticalBox.style.display='block';
-      criticalText.innerHTML=`若借款 <strong>${FMT(actualLoan)}</strong> 不還本息，約 <strong>${yearsToFail.toFixed(1)} 年</strong>後借款本息將達保價金，<strong>保單即刻失效</strong>。務必按期還息或增繳本金。`;
-    }else{
-      criticalBox.style.display='none';
-    }
+    criticalBox.style.display='none';
 
     document.getElementById('results').style.display='block';
     document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
@@ -363,7 +357,7 @@
   async function downloadPDF(){
     const today=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric'});
     const resultsHTML=document.getElementById('results').innerHTML;
-    const html=`<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro</title><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.winner-card{background:#1a1410;color:#fff;border-radius:12px;padding:22px;text-align:center;margin-bottom:14px;}.winner-name{font-size:22px;font-weight:700;color:#c4932a;}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}.opt-box{border:1.5px solid #c8bfb0;border-radius:12px;padding:16px;}.opt-box.winner{border:2px solid #2a6b4a;background:#f0f8f3;}.opt-title{font-size:13px;font-weight:700;text-align:center;margin-bottom:10px;}.opt-amount{font-family:'Noto Serif TC',monospace;font-size:18px;font-weight:700;color:#2a6b4a;text-align:center;padding:10px 0;}.opt-row{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;color:#7a6f62;}.opt-row .val{font-family:'Noto Serif TC',monospace;color:#1a1410;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:20px;margin-bottom:14px;}.result-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12px;}.lbl{color:rgba(255,255,255,0.65);}.val{font-family:'Noto Serif TC',monospace;}.critical-box{background:#8b1a1a;color:#fff;border-radius:10px;padding:12px 16px;font-size:12px;margin-top:14px;}.law-note{background:#f8f5e8;border-left:3px solid #c4932a;padding:12px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62">保單借款 vs 解約決策器</div></div><div style="font-size:11px;color:#7a6f62">產出日期：${today}</div></div>${resultsHTML}<div style="margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;text-align:center">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com</div><script defer src="js/coffee-button.js"><\/script>
+    const html=`<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro</title><style>@import url('__PROT_20__');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.winner-card{background:#1a1410;color:#fff;border-radius:12px;padding:22px;text-align:center;margin-bottom:14px;}.winner-name{font-size:22px;font-weight:700;color:#c4932a;}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}.opt-box{border:1.5px solid #c8bfb0;border-radius:12px;padding:16px;}.opt-box.winner{border:2px solid #2a6b4a;background:#f0f8f3;}.opt-title{font-size:13px;font-weight:700;text-align:center;margin-bottom:10px;}.opt-amount{font-family:'Noto Serif TC',monospace;font-size:18px;font-weight:700;color:#2a6b4a;text-align:center;padding:10px 0;}.opt-row{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;color:#7a6f62;}.opt-row .val{font-family:'Noto Serif TC',monospace;color:#1a1410;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:20px;margin-bottom:14px;}.result-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12px;}.lbl{color:rgba(255,255,255,0.65);}.val{font-family:'Noto Serif TC',monospace;}.critical-box{background:#8b1a1a;color:#fff;border-radius:10px;padding:12px 16px;font-size:12px;margin-top:14px;}.law-note{background:#f8f5e8;border-left:3px solid #c4932a;padding:12px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62">保單借款 vs 解約決策器</div></div><div style="font-size:11px;color:#7a6f62">產出日期：${today}</div></div>${resultsHTML}<div style="margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;text-align:center">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com</div><script defer src="js/coffee-button.js"><\/script>
 </body></html>`;
     exportPDF(html,'InheritancePro-保單借款vs解約');
   }

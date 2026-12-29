@@ -1,5 +1,5 @@
 /**
- * case-law-data.js — InheritancePro 已驗證裁判資料庫
+ * case-law-data.js — InheritancePro 司法院原文已核對裁判資料庫
  *
  * 僅可收錄已逐字核對司法院裁判書原文的資料。
  */
@@ -24,6 +24,9 @@
         verifiedAt: '2026-06-24',
         sourceType: '司法院裁判書原文',
         finality: 'unknown',
+        finalityCheckedAt: '2026-07-26',
+        finalityEvidenceReport: 'docs/judgment-finality-followup-2026-07-26.json',
+        finalityNote: '以案號、當事人與金額於司法院裁判書系統追查，未找到可明確串接的後續裁判；搜尋無結果不代表判決已確定。',
         sourceUrl: 'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TPDV%2c110%2c%e7%b0%a1%2c71%2c20210513%2c2&ot=in',
         evidence: Object.freeze([
           '被告應給付原告新臺幣柒萬陸仟陸佰陸拾捌元',
@@ -41,6 +44,9 @@
         verifiedAt: '2026-06-24',
         sourceType: '司法院裁判書原文',
         finality: 'unknown',
+        finalityCheckedAt: '2026-07-26',
+        finalityEvidenceReport: 'docs/judgment-finality-followup-2026-07-26.json',
+        finalityNote: '以案號與金額於司法院裁判書系統追查；當事人匿名，未找到可明確串接的後續裁判。搜尋無結果不代表判決已確定。',
         sourceUrl: 'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=TCDV%2c97%2c%e8%a8%b4%2c687%2c20080930%2c1&ot=in',
         evidence: Object.freeze([
           '被告應給付原告新臺幣陸拾捌萬玖仟零玖拾叁元',
@@ -75,6 +81,9 @@
         verifiedAt: '2026-06-24',
         sourceType: '司法院裁判書原文',
         finality: 'unknown',
+        finalityCheckedAt: '2026-07-26',
+        finalityEvidenceReport: 'docs/judgment-finality-followup-2026-07-26.json',
+        finalityNote: '以案號、當事人與金額於司法院裁判書系統追查，僅找到原判決或同事故相關案件，未找到可明確串接的上訴裁判。',
         sourceUrl: 'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&id=PCDV%2c109%2c%e8%a8%b4%2c2968%2c20201215%2c1&ot=in',
         evidence: Object.freeze([
           '被告應給付原告新臺幣貳佰貳拾貳萬陸仟柒佰陸拾伍元',

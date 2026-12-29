@@ -8,12 +8,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中華民國遺產計算器｜InheritancePro</title>
-<meta name="description" content="依中華民國民法精準計算遺產繼承分配，涵蓋應繼分、特留分、遺產稅試算，支援有無遺囑情境。免費使用，立即試算。">
+<meta name="description" content="依輸入資料整理中華民國民法應繼分、特留分與遺產稅算術情境，並標示仍須個案核對的項目。">
 <meta name="keywords" content="遺產計算器,應繼分計算,特留分計算,遺產稅試算,代位繼承,拋棄繼承,中華民國繼承法,民法繼承">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="中華民國遺產計算器｜InheritancePro">
-<meta property="og:description" content="中華民國專業遺產繼承計算工具，依民法快速計算應繼分與特留分。">
+<meta property="og:description" content="依輸入資料整理應繼分、特留分與遺產稅算術情境，並保留法律判斷界線。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/calculator.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -31,9 +31,17 @@
 <script src="js/persona.js"></script>
 <style>
   /* === calculator.html — tool-unique overrides (shared CSS loaded via tool-page.css) === */
-  .badge { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; font-family: 'Noto Serif TC', serif; letter-spacing: 0.06em; }
+  .badge { font-size: 12px; color: #52657f; margin-top: 3px; font-family: 'Noto Sans TC', sans-serif; letter-spacing: 0; }
   .progress-bar { height: 3px; background: var(--soft); }
   .progress-fill { height: 100%; background: var(--gold); transition: width 0.4s ease; width: 20%; }
+  .step-overview { max-width: 920px; margin: 0 auto; padding: 16px 24px 0; }
+  .step-overview-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .step-overview-current { font: 700 13px/1.4 'Noto Sans TC', sans-serif; color: var(--ink); }
+  .step-overview-time { font: 500 12px/1.4 'Noto Sans TC', sans-serif; color: var(--muted); }
+  .step-overview-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .step-overview-item { min-height: 38px; display: flex; align-items: center; justify-content: center; padding: 7px 8px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--muted); font: 500 12px/1.3 'Noto Sans TC', sans-serif; text-align: center; }
+  .step-overview-item.is-active { border-color: #8a6500; background: #fff8e6; color: #5f4500; font-weight: 700; }
+  .step-overview-item.is-complete { border-color: #8fb49a; background: #f0f8f3; color: #245137; }
   .step-label { font-family: 'Noto Serif TC', serif; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
   h2 { font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
   .input-prefix { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--paper); padding: 0 14px; transition: border-color 0.2s; }
@@ -47,7 +55,7 @@
   .counter-label { font-size: 14px; color: var(--ink); }
   .counter-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .counter-ctrl { display: flex; align-items: center; gap: 14px; }
-  .cnt-btn { width: 32px; height: 32px; border: 1.5px solid var(--border); border-radius: 50%; background: var(--paper); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: var(--ink); transition: all 0.15s; line-height: 1; }
+  .cnt-btn { width: 44px; height: 44px; flex: 0 0 44px; border: 1.5px solid var(--border); border-radius: 50%; background: var(--paper); cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; color: var(--ink); transition: all 0.15s; line-height: 1; }
   .cnt-btn:active { background: var(--soft); }
   .cnt-val { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 500; min-width: 24px; text-align: center; }
   .counter-display { font-family: 'Noto Serif TC', serif; font-size: 13px; color: var(--success); white-space: nowrap; text-align: right; flex-shrink: 0; }
@@ -83,7 +91,7 @@
   .add-row-btn:hover { border-color: var(--gold); color: var(--gold); }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .asset-total-card { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 18px 20px; margin-top: 4px; }
-  .asset-total-label { font-family: 'Noto Serif TC', serif; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+  .asset-total-label { font-family: 'Noto Serif TC', serif; font-size: 10px; color: #cbd5e1; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
   .asset-total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; font-size: 13px; }
   .asset-total-row .atr-label { color: rgba(255,255,255,0.55); }
   .asset-total-row .atr-val { font-family: 'Noto Serif TC', serif; font-size: 13px; color: rgba(255,255,255,0.85); }
@@ -109,17 +117,76 @@
   .calculator-page > header {
     padding-inline: max(24px, calc((100vw - 920px) / 2));
   }
-  .calculator-page .tool-intro {
-    padding: clamp(22px, 3.5vw, 36px);
-    border: 1px solid rgba(194, 207, 224, 0.8);
-    border-radius: 18px;
-    background:
-      radial-gradient(circle at 94% 8%, rgba(212, 175, 55, 0.16), transparent 30%),
-      linear-gradient(145deg, #fff 0%, #f8f5ed 100%);
-    box-shadow: 0 18px 50px rgba(8, 18, 32, 0.07);
+  .calculator-page {
+    background: #f5f7fa;
   }
-  .calculator-page .tool-intro h1 { max-width: 760px; }
+  .calculator-page > header {
+    min-height: 72px;
+    background: #fff;
+    border-bottom-color: #d5dde8;
+  }
+  .calculator-page > header > a {
+    display: grid;
+    gap: 1px;
+  }
+  .calculator-page > header .home-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 13px;
+    border: 1px solid #b9c6d6;
+    border-radius: 8px;
+    color: #263951;
+    background: #fff;
+    font: 700 13px/1 'Noto Sans TC', sans-serif;
+    letter-spacing: 0;
+  }
+  .calculator-page > header #themeToggle {
+    border-radius: 8px;
+    color: #263951;
+    background: #fff;
+  }
+  .calculator-page main {
+    padding-top: 30px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .calculator-page .tool-intro {
+    padding: 28px 30px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .calculator-page .tool-intro h1 {
+    max-width: 760px;
+    font-size: 38px;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+  .calculator-page .tool-intro-kicker {
+    margin-bottom: 10px;
+    color: #755000;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 700;
+  }
+  .calculator-page .tool-intro p {
+    color: #405775;
+  }
+  .calculator-page .card,
+  .calculator-page .asset-subrow,
+  .calculator-page .heir-card {
+    border-width: 1px;
+    border-color: #cbd5e1;
+    box-shadow: none;
+  }
+  .calculator-page input,
+  .calculator-page select,
+  .calculator-page textarea,
+  .calculator-page .input-prefix {
+    background: #fff;
+  }
   .calculator-page .step.active { animation: step-enter 220ms ease-out both; }
+  .choice-error { display: none; margin-top: 8px; padding: 9px 11px; border-left: 3px solid var(--danger); border-radius: 6px; background: var(--danger-bg); color: #7a2633; font: 500 13px/1.5 'Noto Sans TC', sans-serif; }
+  .choice-error.is-visible { display: block; }
   @keyframes step-enter {
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
@@ -142,26 +209,28 @@
     #step1 > .asset-total-card { height: 100%; margin: 0; }
   }
   .calculator-actions-shell {
-    width: min(calc(100% - 32px), 872px);
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
     position: fixed;
-    bottom: 18px;
+    bottom: 0;
     left: 0;
     right: 0;
     z-index: 120;
     pointer-events: none;
+    background: #fff;
+    border-top: 1px solid #cbd5e1;
   }
   .calculator-actions {
+    width: min(calc(100% - 32px), 872px);
+    margin: 0 auto;
     pointer-events: auto;
-    background: rgba(255,255,255,0.9);
-    border: 1px solid rgba(194, 207, 224, 0.9);
-    border-radius: 16px;
-    padding: 10px;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
     display: flex;
     gap: 10px;
-    box-shadow: 0 16px 46px rgba(8,18,32,0.18);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    box-shadow: none;
   }
   .calculator-actions .btn-next,
   .calculator-actions .btn-back { min-height: 50px; }
@@ -180,20 +249,40 @@
   }
   .faq-wrap .faq-q { font-size: 16px; }
   .faq-wrap .faq-a { font-size: 14px; }
+  .calculator-page .coffee-fab,
+  .calculator-page .auth-bar,
+  .calculator-page #auth-dropdown,
+  .calculator-page .auth-back-btn {
+    display: none !important;
+  }
   @media (max-width: 560px) {
     .calculator-page > header { padding-inline: 16px; }
-    .calculator-page .tool-intro { padding: 22px 20px; border-radius: 14px; }
-    .calculator-page .tool-intro h1 { font-size: 30px; line-height: 1.3; }
-    .calculator-actions-shell {
-      width: calc(100% - 24px);
-      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    .calculator-page > header {
+      min-height: 68px;
+      align-items: center;
     }
-    .calculator-actions { padding: 8px; border-radius: 14px; }
+    .calculator-page > header .badge { display: none; }
+    .calculator-page > header .logo { font-size: 18px; }
+    .calculator-page > header .parent-brand { font-size: 10px; }
+    .calculator-page main { padding-top: 20px; }
+    .step-overview { padding: 12px 16px 0; overflow: hidden; }
+    .step-overview-head { margin-bottom: 8px; }
+    .step-overview-list { gap: 5px; }
+    .step-overview-item { min-height: 32px; padding: 6px 3px; font-size: 11px; }
+    .step-overview-item span { display: none; }
+    .calculator-page .tool-intro { padding: 22px 20px; border-radius: 10px; }
+    .calculator-page .tool-intro h1 { font-size: 29px; line-height: 1.28; }
+    .calculator-actions-shell {
+      width: 100%;
+      bottom: 0;
+    }
+    .calculator-actions {
+      width: calc(100% - 24px);
+      padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+      border-radius: 0;
+    }
     .faq-wrap { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
     .faq-wrap .faq-item { padding: 18px; }
-    .calculator-page .coffee-fab,
-    .calculator-page .auth-bar,
-    .calculator-page #auth-dropdown { display: none !important; }
   }
 </style>
 <script src="js/case-law-data.js"></script>
@@ -201,19 +290,46 @@
 </head>
 <body class="calculator-page">
 <a class="skip-link" href="#calculator-main">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="badge">遺產繼承計算器</div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
     <a class="home-link" href="index.html">← 首頁</a>
-    <button id="themeToggle" type="button" aria-label="切換深色/淺色模式">☀</button>
+    <button id="themeToggle" type="button" aria-label="切換深色或淺色模式">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg>
+    </button>
   </div>
 </header>
-<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-label="計算進度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="第 1 步，共 5 步：盤點遺產"><div class="progress-fill" id="progressFill"></div></div>
+<nav class="step-overview" aria-label="計算進度">
+  <div class="step-overview-head">
+    <span class="step-overview-current" id="stepOverviewCurrent" aria-live="polite">第 1 步，共 5 步：盤點遺產</span>
+    <span class="step-overview-time">約 3–5 分鐘</span>
+  </div>
+  <ol class="step-overview-list">
+    <li class="step-overview-item is-active" data-step-indicator="1">1<span>．遺產</span></li>
+    <li class="step-overview-item" data-step-indicator="2">2<span>．配偶</span></li>
+    <li class="step-overview-item" data-step-indicator="3">3<span>．繼承人</span></li>
+    <li class="step-overview-item" data-step-indicator="4">4<span>．稅務</span></li>
+    <li class="step-overview-item" data-step-indicator="5">5<span>．結果</span></li>
+  </ol>
+</nav>
 
 <main id="calculator-main" tabindex="-1">
 <div class="tool-intro">
@@ -231,11 +347,11 @@
     <div class="section-title">案件資訊 <span class="law-pill" style="font-weight:400;font-size:11px">選填，供計算明細使用</span></div>
     <div class="two-col">
       <div class="input-group" style="margin-bottom:0">
-        <label>案件名稱</label>
+        <label for="caseName">案件名稱</label>
         <input type="text" id="caseName" placeholder="如：王○○繼承案">
       </div>
       <div class="input-group" style="margin-bottom:0">
-        <label>案件編號</label>
+        <label for="caseRef">案件編號</label>
         <input type="text" id="caseRef" placeholder="如：2026-001">
       </div>
     </div>
@@ -250,10 +366,11 @@
     </div>
     <div class="input-group" style="margin-bottom:0">
       <label>是否有遺囑？</label>
-      <div class="toggle-group">
-        <button type="button" class="toggle-btn" id="will_no" onclick="selectWill(false)">無遺囑</button>
-        <button type="button" class="toggle-btn active" id="will_yes" onclick="selectWill(true)">有遺囑（法定特留分保護）</button>
+      <div class="toggle-group" role="group" aria-label="是否有遺囑">
+        <button type="button" class="toggle-btn" id="will_no" aria-pressed="false" onclick="selectWill(false)">無遺囑</button>
+        <button type="button" class="toggle-btn" id="will_yes" aria-pressed="false" onclick="selectWill(true)">有遺囑（法定特留分保護）</button>
       </div>
+      <div class="choice-error" id="willError" role="alert">請先選擇是否有遺囑，避免以錯誤假設計算特留分。</div>
     </div>
   </div>
 
@@ -261,7 +378,7 @@
   <div class="card">
     <div class="section-title">現金、存款及金融資產</div>
     <div class="input-group" style="margin-bottom:0">
-      <label>合計金額（元）</label>
+      <label for="cash">合計金額（元）</label>
       <div class="input-prefix">
         <span class="prefix-text">NT$</span>
         <input type="number" id="cash" placeholder="0" min="0" inputmode="numeric" oninput="updateAssetTotal()">
@@ -299,7 +416,7 @@
   <div class="card">
     <div class="section-title">其他資產</div>
     <div class="input-group" style="margin-bottom:0">
-      <label>合計金額（元）<span style="font-weight:400;color:var(--muted);font-size:12px">　珠寶、藝術品、汽車、其他財產</span></label>
+      <label for="otherAssets">合計金額（元）<span style="font-weight:400;color:var(--muted);font-size:12px">　珠寶、藝術品、汽車、其他財產</span></label>
       <div class="input-prefix">
         <span class="prefix-text">NT$</span>
         <input type="number" id="otherAssets" placeholder="0" min="0" inputmode="numeric" oninput="updateAssetTotal()">
@@ -311,9 +428,10 @@
   <div class="asset-total-card" id="assetTotalCard">
     <div class="asset-total-label">估算遺產總額</div>
     <div id="assetTotalDisplay">
-      <div style="color:rgba(255,255,255,0.4);font-size:13px;text-align:center;padding:8px 0">尚未輸入任何資產</div>
+      <div style="color:#cbd5e1;font-size:13px;text-align:center;padding:8px 0">尚未輸入任何資產</div>
     </div>
   </div>
+  <div class="choice-error" id="assetError" role="alert">請至少輸入一項遺產金額，再前往下一步。</div>
 </div>
 
 <!-- ─── Step 2：配偶 ─── -->
@@ -323,18 +441,21 @@
   <p class="subtitle">配偶為當然繼承人，與各順序繼承人共同繼承，其應繼分依民法第1144條規定。</p>
   <div class="card">
     <div class="section-title">配偶狀況</div>
-    <div class="toggle-group">
-      <button type="button" class="toggle-btn active" id="spouse_yes" onclick="selectSpouse(true)">有配偶</button>
-      <button type="button" class="toggle-btn" id="spouse_no" onclick="selectSpouse(false)">無配偶</button>
+    <div class="toggle-group" role="group" aria-label="配偶狀況">
+      <button type="button" class="toggle-btn" id="spouse_yes" aria-pressed="false" onclick="selectSpouse(true)">有配偶</button>
+      <button type="button" class="toggle-btn" id="spouse_no" aria-pressed="false" onclick="selectSpouse(false)">無配偶</button>
     </div>
-    <div class="divider"></div>
-    <div class="section-title">夫妻財產制</div>
-    <div class="toggle-group">
-      <button type="button" class="toggle-btn active" id="regime_legal" onclick="selectRegime('legal')">法定財產制</button>
-      <button type="button" class="toggle-btn" id="regime_separate" onclick="selectRegime('separate')">分別財產制</button>
-    </div>
-    <div class="info-box" style="margin-top:14px">
-      <strong>💡 法定財產制下</strong>，配偶得先請求剩餘財產分配（民法第1030-1條），再計算遺產。本計算器以輸入之遺產金額為準。
+    <div class="choice-error" id="spouseError" role="alert">請先選擇是否有配偶，這會影響繼承比例與扣除額。</div>
+    <div id="regimeFields" hidden>
+      <div class="divider"></div>
+      <div class="section-title">夫妻財產制</div>
+      <div class="toggle-group" role="group" aria-label="夫妻財產制">
+        <button type="button" class="toggle-btn active" id="regime_legal" aria-pressed="true" onclick="selectRegime('legal')">法定財產制</button>
+        <button type="button" class="toggle-btn" id="regime_separate" aria-pressed="false" onclick="selectRegime('separate')">分別財產制</button>
+      </div>
+      <div class="info-box" style="margin-top:14px">
+        <strong>提醒：</strong>法定財產制下，配偶得先請求剩餘財產分配（民法第1030-1條），再計算遺產。本計算器以輸入之遺產金額為準。
+      </div>
     </div>
   </div>
 </div>
@@ -352,9 +473,9 @@
         <div class="counter-sub">包含已過世的子女</div>
       </div>
       <div class="counter-ctrl">
-        <button class="cnt-btn" onclick="change('children', -1)">−</button>
-        <span class="cnt-val" id="val_children">0</span>
-        <button class="cnt-btn" onclick="change('children', 1)">+</button>
+        <button type="button" class="cnt-btn" aria-label="減少子女人數" onclick="change('children', -1)">−</button>
+        <span class="cnt-val" id="val_children" aria-live="polite">0</span>
+        <button type="button" class="cnt-btn" aria-label="增加子女人數" onclick="change('children', 1)">+</button>
       </div>
     </div>
     <div id="childrenExtra" style="display:none">
@@ -365,9 +486,9 @@
           <div class="counter-sub">拋棄者份額由其他子女均分</div>
         </div>
         <div class="counter-ctrl">
-          <button class="cnt-btn" onclick="changeRenounce('children', -1)">−</button>
+          <button type="button" class="cnt-btn" aria-label="減少拋棄繼承的子女人數" onclick="changeRenounce('children', -1)">−</button>
           <span class="cnt-val" id="renounce_children">0</span>
-          <button class="cnt-btn" onclick="changeRenounce('children', 1)">+</button>
+          <button type="button" class="cnt-btn" aria-label="增加拋棄繼承的子女人數" onclick="changeRenounce('children', 1)">+</button>
         </div>
       </div>
       <div class="counter-row" style="padding-bottom:0">
@@ -376,9 +497,9 @@
           <div class="counter-sub">過世子女的孫子女代位繼承其份額</div>
         </div>
         <div class="counter-ctrl">
-          <button class="cnt-btn" onclick="change('deceased_children', -1)">−</button>
+          <button type="button" class="cnt-btn" aria-label="減少已過世子女人數" onclick="change('deceased_children', -1)">−</button>
           <span class="cnt-val" id="val_deceased_children">0</span>
-          <button class="cnt-btn" onclick="change('deceased_children', 1)">+</button>
+          <button type="button" class="cnt-btn" aria-label="增加已過世子女人數" onclick="change('deceased_children', 1)">+</button>
         </div>
       </div>
       <div id="representativesSection" style="display:none;margin-top:12px">
@@ -398,9 +519,9 @@
         <div class="counter-sub">生父母或養父母</div>
       </div>
       <div class="counter-ctrl">
-        <button class="cnt-btn" onclick="change('parents', -1)">−</button>
+        <button type="button" class="cnt-btn" aria-label="減少父母人數" onclick="change('parents', -1)">−</button>
         <span class="cnt-val" id="val_parents">0</span>
-        <button class="cnt-btn" onclick="change('parents', 1)">+</button>
+        <button type="button" class="cnt-btn" aria-label="增加父母人數" onclick="change('parents', 1)">+</button>
       </div>
     </div>
     <div id="parentsExtra" style="display:none">
@@ -411,9 +532,9 @@
           <div class="counter-sub">拋棄者份額由另一方父母繼承</div>
         </div>
         <div class="counter-ctrl">
-          <button class="cnt-btn" onclick="changeRenounce('parents', -1)">−</button>
+          <button type="button" class="cnt-btn" aria-label="減少拋棄繼承的父母人數" onclick="changeRenounce('parents', -1)">−</button>
           <span class="cnt-val" id="renounce_parents">0</span>
-          <button class="cnt-btn" onclick="changeRenounce('parents', 1)">+</button>
+          <button type="button" class="cnt-btn" aria-label="增加拋棄繼承的父母人數" onclick="changeRenounce('parents', 1)">+</button>
         </div>
       </div>
     </div>
@@ -423,9 +544,9 @@
     <div class="counter-row">
       <div><div class="counter-label">兄弟姊妹人數</div></div>
       <div class="counter-ctrl">
-        <button class="cnt-btn" onclick="change('siblings', -1)">−</button>
+        <button type="button" class="cnt-btn" aria-label="減少兄弟姊妹人數" onclick="change('siblings', -1)">−</button>
         <span class="cnt-val" id="val_siblings">0</span>
-        <button class="cnt-btn" onclick="change('siblings', 1)">+</button>
+        <button type="button" class="cnt-btn" aria-label="增加兄弟姊妹人數" onclick="change('siblings', 1)">+</button>
       </div>
     </div>
     <div id="siblingsExtra" style="display:none">
@@ -436,9 +557,9 @@
           <div class="counter-sub">拋棄者份額由其他兄弟姊妹均分</div>
         </div>
         <div class="counter-ctrl">
-          <button class="cnt-btn" onclick="changeRenounce('siblings', -1)">−</button>
+          <button type="button" class="cnt-btn" aria-label="減少拋棄繼承的兄弟姊妹人數" onclick="changeRenounce('siblings', -1)">−</button>
           <span class="cnt-val" id="renounce_siblings">0</span>
-          <button class="cnt-btn" onclick="changeRenounce('siblings', 1)">+</button>
+          <button type="button" class="cnt-btn" aria-label="增加拋棄繼承的兄弟姊妹人數" onclick="changeRenounce('siblings', 1)">+</button>
         </div>
       </div>
     </div>
@@ -451,9 +572,9 @@
         <div class="counter-sub">外祖父母亦同</div>
       </div>
       <div class="counter-ctrl">
-        <button class="cnt-btn" onclick="change('grandparents', -1)">−</button>
+        <button type="button" class="cnt-btn" aria-label="減少祖父母人數" onclick="change('grandparents', -1)">−</button>
         <span class="cnt-val" id="val_grandparents">0</span>
-        <button class="cnt-btn" onclick="change('grandparents', 1)">+</button>
+        <button type="button" class="cnt-btn" aria-label="增加祖父母人數" onclick="change('grandparents', 1)">+</button>
       </div>
     </div>
     <div id="grandparentsExtra" style="display:none">
@@ -464,16 +585,16 @@
           <div class="counter-sub">拋棄者份額由其他祖父母繼承</div>
         </div>
         <div class="counter-ctrl">
-          <button class="cnt-btn" onclick="changeRenounce('grandparents', -1)">−</button>
+          <button type="button" class="cnt-btn" aria-label="減少拋棄繼承的祖父母人數" onclick="changeRenounce('grandparents', -1)">−</button>
           <span class="cnt-val" id="renounce_grandparents">0</span>
-          <button class="cnt-btn" onclick="changeRenounce('grandparents', 1)">+</button>
+          <button type="button" class="cnt-btn" aria-label="增加拋棄繼承的祖父母人數" onclick="changeRenounce('grandparents', 1)">+</button>
         </div>
       </div>
     </div>
   </div>
   <div class="info-box">
-    <strong>💡 拋棄繼承</strong>：繼承人可在知悉繼承後3個月內向法院聲請拋棄，拋棄後其份額由其他同順位繼承人均分。<br><br>
-    <strong>💡 代位繼承</strong>：子女在被繼承人死亡前已過世，由其子女（孫子女）代位繼承，繼承相同份額。
+    <strong>拋棄繼承：</strong>繼承人可在知悉繼承後3個月內向法院聲請拋棄，拋棄後其份額由其他同順位繼承人均分。<br><br>
+    <strong>代位繼承：</strong>子女在被繼承人死亡前已過世，由其子女（孫子女）代位繼承，繼承相同份額。
   </div>
 </div>
 
@@ -517,7 +638,7 @@
   <div class="card">
     <div class="section-title">額外扣除額（選填）</div>
     <div class="input-group">
-      <label>子女扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">每人 56萬，填人數</span></label>
+      <label for="deduct_children_count">子女扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">每人 56萬，填人數</span></label>
       <div class="input-prefix">
         <span class="prefix-text">人數</span>
         <input type="number" id="deduct_children_count" placeholder="0" min="0" max="20" inputmode="numeric" oninput="updateChildDeduct()">
@@ -531,7 +652,7 @@
       <div id="minorAddonAmt" style="font-size:12px;color:var(--success);margin-top:6px;font-family:'Noto Serif TC',monospace"></div>
     </div>
     <div class="input-group">
-      <label>父母扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">每人 138萬，填人數</span></label>
+      <label for="deduct_parents_count">父母扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">每人 138萬，填人數</span></label>
       <div class="input-prefix">
         <span class="prefix-text">人數</span>
         <input type="number" id="deduct_parents_count" placeholder="0" min="0" max="4" inputmode="numeric" oninput="updateParentDeduct()">
@@ -539,7 +660,7 @@
       <div id="parentDeductAmt" style="font-size:12px;color:var(--success);margin-top:6px;font-family:'Noto Serif TC',monospace"></div>
     </div>
     <div class="input-group">
-      <label>身心障礙扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">重度以上，每人 693萬</span></label>
+      <label for="deduct_disabled_count">身心障礙扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">重度以上，每人 693萬</span></label>
       <div class="input-prefix">
         <span class="prefix-text">人數</span>
         <input type="number" id="deduct_disabled_count" placeholder="0" min="0" max="20" inputmode="numeric" oninput="updateDisabledDeduct()">
@@ -547,36 +668,36 @@
       <div id="disabledDeductAmt" style="font-size:12px;color:var(--success);margin-top:6px;font-family:'Noto Serif TC',monospace"></div>
     </div>
     <div class="input-group">
-      <label>其他扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">債務、未償醫療費等</span></label>
+      <label for="deduct_other">其他扣除額 <span style="font-weight:400;color:var(--muted);font-size:12px">債務、未償醫療費等</span></label>
       <div class="input-prefix">
         <span class="prefix-text">NT$</span>
         <input type="number" id="deduct_other" placeholder="0" min="0" inputmode="numeric">
       </div>
     </div>
     <div class="input-group">
-      <label>農業用地 / 公共設施保留地（元）<span style="font-weight:400;color:var(--muted);font-size:12px">全額扣除，遺贈稅法§17</span></label>
+      <label for="deduct_agri">農業用地 / 公共設施保留地（元）<span style="font-weight:400;color:var(--muted);font-size:12px">全額扣除，遺贈稅法§17</span></label>
       <div style="display:flex;align-items:center;gap:12px">
         <input type="number" id="deduct_agri" placeholder="0" min="0" inputmode="numeric" oninput="updateAgriDeduct()" style="flex:1">
         <span class="counter-display" id="deductAgriDisplay">NT$ 0</span>
       </div>
     </div>
     <div class="input-group">
-      <label>人壽保險死亡給付（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅§16-I-9 免計入遺產，惟大額保險須評估實質課稅原則</span></label>
+      <label for="deduct_insurance">已確認符合不計入遺產要件的人壽保險死亡給付（元）<span style="font-weight:400;color:var(--muted);font-size:12px">限已核對遺贈稅§16第9款要件的金額</span></label>
       <div style="display:flex;align-items:center;gap:12px">
         <input type="number" id="deduct_insurance" placeholder="0" min="0" inputmode="numeric" oninput="updateInsDeduct()" style="flex:1">
         <span class="counter-display" id="deductInsDisplay">NT$ 0</span>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:4px">超過 AMT 免稅額 3,740 萬部分，請另行評估是否觸發實質課稅原則</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">所得基本稅額的保險給付門檻不是遺產稅計入門檻，本頁不以該門檻切分遺產。若尚未確認指定受益人、契約安排或實質課稅問題，請勿填入本欄。</div>
     </div>
     <div class="input-group">
-      <label>勞保 / 公保 / 軍保死亡給付（元）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入遺產</span></label>
+      <label for="deduct_labor_ins">勞保 / 公保 / 軍保死亡給付（元）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入遺產</span></label>
       <div style="display:flex;align-items:center;gap:12px">
         <input type="number" id="deduct_labor_ins" placeholder="0" min="0" inputmode="numeric" oninput="updateLaborDeduct()" style="flex:1">
         <span class="counter-display" id="deductLaborDisplay">NT$ 0</span>
       </div>
     </div>
     <div class="input-group">
-      <label>5年內再次繼承同一財產扣除（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅法§16-1</span></label>
+      <label for="deduct_retax">5年內再次繼承同一財產扣除（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅法§16-1</span></label>
       <div style="display:flex;align-items:center;gap:12px">
         <input type="number" id="deduct_retax" placeholder="0" min="0" inputmode="numeric" oninput="updateRetaxDeduct()" style="flex:1">
         <span class="counter-display" id="deductRetaxDisplay">NT$ 0</span>
@@ -584,15 +705,15 @@
     </div>
 
     <!-- ⭐ 遺贈稅法§17-1 配偶剩餘財產差額分配請求權獨立扣除欄（憲判 113 憲判 11 號重點）-->
-    <div class="input-group" style="background:#fff8e1;border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px">
-      <label>📍 配偶剩餘財產差額分配請求權扣除（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅§17-1，民法§1030-1</span></label>
+    <div class="input-group" id="spousePropertyDeductionRow" hidden style="background:#fff8e1;border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px">
+      <label for="deduct_spouseRemaining">配偶剩餘財產差額分配請求權扣除（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅§17-1，民法§1030-1</span></label>
       <div style="display:flex;align-items:center;gap:12px">
         <input type="number" id="deduct_spouseRemaining" placeholder="0" min="0" inputmode="numeric" oninput="updateSpouseRemainingDeduct()" style="flex:1">
         <span class="counter-display" id="deductSpouseRemainingDisplay">NT$ 0</span>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6">
         法定財產制下，生存配偶依民法§1030-1 可請求「婚後財產差額 ÷ 2」；依遺贈稅§17-1 此金額得自遺產總額扣除，但須於 1 年內實際給付，否則 5 年內追繳。<br>
-        <strong style="color:var(--accent)">⚠️ 憲法法庭 113 憲判 11 號（2024/10/29）</strong>：遺贈稅法§15第1項第1款 配偶受贈部分部分違憲，須於 2026/10/28 前修法；修法後本欄計算規則可能調整。
+        <strong style="color:var(--accent)">注意：憲法法庭 113 憲判 11 號（2024/10/29）</strong>：遺贈稅法§15第1項第1款 配偶受贈部分部分違憲，須於 2026/10/28 前修法；修法後本欄計算規則可能調整。
       </div>
     </div>
 
@@ -603,7 +724,7 @@
       </button>
       <div id="advancedDeductSection" style="display:none;margin-top:12px">
         <div class="input-group">
-          <label>死亡前 2 年內贈與加計金額（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅法§15，加回遺產總額</span></label>
+          <label for="deduct_addback_gifts">死亡前 2 年內贈與加計金額（元）<span style="font-weight:400;color:var(--muted);font-size:12px">遺贈稅法§15，加回遺產總額</span></label>
           <div style="display:flex;align-items:center;gap:12px">
             <input type="number" id="deduct_addback_gifts" placeholder="0" min="0" inputmode="numeric" oninput="updateAddbackDisplay()" style="flex:1">
             <span class="counter-display" id="deductAddbackDisplay">NT$ 0</span>
@@ -611,7 +732,7 @@
           <div style="font-size:11px;color:var(--accent);margin-top:4px">⚠ 此金額將加入遺產總額計算，不是扣除</div>
         </div>
         <div class="input-group">
-          <label>受撫養兄弟姊妹、祖父母扣除 <span style="font-weight:400;color:var(--muted);font-size:12px">每人 56萬，遺贈稅法§17第4、5款，填人數</span></label>
+          <label for="deduct_siblings_count">受撫養兄弟姊妹、祖父母扣除 <span style="font-weight:400;color:var(--muted);font-size:12px">每人 56萬，遺贈稅法§17第4、5款，填人數</span></label>
           <div class="input-prefix">
             <span class="prefix-text">人數</span>
             <input type="number" id="deduct_siblings_count" placeholder="0" min="0" max="20" inputmode="numeric" oninput="updateSiblingsDeduct()">
@@ -619,7 +740,7 @@
           <div id="siblingsDeductAmt" style="font-size:12px;color:var(--success);margin-top:6px;font-family:'Noto Serif TC',monospace"></div>
         </div>
         <div class="input-group">
-          <label>公共設施保留地扣除（元）<span style="font-weight:400;color:var(--muted);font-size:12px">全額扣除，遺贈稅法§17第7款</span></label>
+          <label for="deduct_public_land">公共設施保留地扣除（元）<span style="font-weight:400;color:var(--muted);font-size:12px">全額扣除，遺贈稅法§17第7款</span></label>
           <div style="display:flex;align-items:center;gap:12px">
             <input type="number" id="deduct_public_land" placeholder="0" min="0" inputmode="numeric" oninput="updatePublicLandDisplay()" style="flex:1">
             <span class="counter-display" id="deductPublicDisplay">NT$ 0</span>
@@ -631,7 +752,7 @@
           <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:10px">遺贈稅法§16 其他不計入遺產總額（第 1-8、11-13 款）</div>
 
           <div class="input-group">
-            <label>公益捐贈扣除（遺贈稅法§16第1至3款）<span style="font-weight:400;color:var(--muted);font-size:12px">捐贈政府／公營事業／符合標準之財團法人</span></label>
+            <label for="deduct_charity">公益捐贈扣除（遺贈稅法§16第1至3款）<span style="font-weight:400;color:var(--muted);font-size:12px">捐贈政府／公營事業／符合標準之財團法人</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_charity" placeholder="0" min="0" inputmode="numeric" oninput="updateCharityDeduct()" style="flex:1">
               <span class="counter-display" id="deductCharityDisplay">NT$ 0</span>
@@ -639,7 +760,7 @@
           </div>
 
           <div class="input-group">
-            <label>文化、歷史、美術圖書物品（遺贈稅法§16第4款）<span style="font-weight:400;color:var(--muted);font-size:12px">需向稽徵機關聲明登記</span></label>
+            <label for="deduct_culture">文化、歷史、美術圖書物品（遺贈稅法§16第4款）<span style="font-weight:400;color:var(--muted);font-size:12px">需向稽徵機關聲明登記</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_culture" placeholder="0" min="0" inputmode="numeric" oninput="updateCultureDeduct()" style="flex:1">
               <span class="counter-display" id="deductCultureDisplay">NT$ 0</span>
@@ -647,7 +768,7 @@
           </div>
 
           <div class="input-group">
-            <label>被繼承人自創著作權／發明專利／藝術品（遺贈稅法§16第5款）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入</span></label>
+            <label for="deduct_ip">被繼承人自創著作權／發明專利／藝術品（遺贈稅法§16第5款）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_ip" placeholder="0" min="0" inputmode="numeric" oninput="updateIpDeduct()" style="flex:1">
               <span class="counter-display" id="deductIpDisplay">NT$ 0</span>
@@ -655,7 +776,7 @@
           </div>
 
           <div class="input-group">
-            <label>日常生活必需器具（遺贈稅法§16第6款）<span style="font-weight:400;color:var(--muted);font-size:12px">上限 100 萬（2026 適用，財政部 113/11/28 公告）</span></label>
+            <label for="deduct_dailyItems">日常生活必需器具（遺贈稅法§16第6款）<span style="font-weight:400;color:var(--muted);font-size:12px">上限 100 萬（2026 適用，財政部 113/11/28 公告）</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_dailyItems" placeholder="0" min="0" max="1000000" inputmode="numeric" oninput="updateDailyItemsDeduct()" style="flex:1">
               <span class="counter-display" id="deductDailyItemsDisplay">NT$ 0</span>
@@ -664,7 +785,7 @@
           </div>
 
           <div class="input-group">
-            <label>職業上工具（遺贈稅法§16第7款）<span style="font-weight:400;color:var(--muted);font-size:12px">上限 56 萬（2026 適用）</span></label>
+            <label for="deduct_profTools">職業上工具（遺贈稅法§16第7款）<span style="font-weight:400;color:var(--muted);font-size:12px">上限 56 萬（2026 適用）</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_profTools" placeholder="0" min="0" max="560000" inputmode="numeric" oninput="updateProfToolsDeduct()" style="flex:1">
               <span class="counter-display" id="deductProfToolsDisplay">NT$ 0</span>
@@ -673,7 +794,7 @@
           </div>
 
           <div class="input-group">
-            <label>禁伐林地（遺贈稅法§16第8款）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入，解禁後需補稅</span></label>
+            <label for="deduct_forest">禁伐林地（遺贈稅法§16第8款）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入，解禁後需補稅</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_forest" placeholder="0" min="0" inputmode="numeric" oninput="updateForestDeduct()" style="flex:1">
               <span class="counter-display" id="deductForestDisplay">NT$ 0</span>
@@ -681,7 +802,7 @@
           </div>
 
           <div class="input-group">
-            <label>配偶／子女原有財產（遺贈稅法§16第11款）<span style="font-weight:400;color:var(--muted);font-size:12px">可證明屬其原有或特有財產者</span></label>
+            <label for="deduct_spouseChildOwn">配偶／子女原有財產（遺贈稅法§16第11款）<span style="font-weight:400;color:var(--muted);font-size:12px">可證明屬其原有或特有財產者</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_spouseChildOwn" placeholder="0" min="0" inputmode="numeric" oninput="updateSpouseChildOwnDeduct()" style="flex:1">
               <span class="counter-display" id="deductSpouseChildOwnDisplay">NT$ 0</span>
@@ -689,7 +810,7 @@
           </div>
 
           <div class="input-group">
-            <label>公共設施保留地已開闢為公眾通行道路（遺贈稅法§16第12款）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入</span></label>
+            <label for="deduct_publicRoad">公共設施保留地已開闢為公眾通行道路（遺贈稅法§16第12款）<span style="font-weight:400;color:var(--muted);font-size:12px">全額不計入</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_publicRoad" placeholder="0" min="0" inputmode="numeric" oninput="updatePublicRoadDeduct()" style="flex:1">
               <span class="counter-display" id="deductPublicRoadDisplay">NT$ 0</span>
@@ -697,7 +818,7 @@
           </div>
 
           <div class="input-group" style="margin-bottom:0">
-            <label>無法收取之債權及請求權（遺贈稅法§16第13款）<span style="font-weight:400;color:var(--muted);font-size:12px">需證明確實無法收回</span></label>
+            <label for="deduct_uncollectible">無法收取之債權及請求權（遺贈稅法§16第13款）<span style="font-weight:400;color:var(--muted);font-size:12px">需證明確實無法收回</span></label>
             <div style="display:flex;align-items:center;gap:12px">
               <input type="number" id="deduct_uncollectible" placeholder="0" min="0" inputmode="numeric" oninput="updateUncollectibleDeduct()" style="flex:1">
               <span class="counter-display" id="deductUncollectibleDisplay">NT$ 0</span>
@@ -708,72 +829,21 @@
     </div>
   </div>
   <div class="info-box">
-    <strong>📋 什麼是扣除額？</strong><br>
+    <strong>什麼是扣除額？</strong><br>
     扣除額是法律允許從遺產中扣掉的金額，扣完之後才計算要繳多少稅。扣除額越多，要繳的稅越少。
   </div>
 
-  <!-- 照顧者特別貢獻 -->
+  <!-- 民法第 1149 條沒有法定估值公式，故只提供程序提醒，不輸出金額。 -->
   <div class="card">
-    <div class="section-title">照顧者特別貢獻（選填）</div>
+    <div class="section-title">生前受扶養者的酌給遺產提醒</div>
     <div style="margin-bottom:12px">
       <span class="law-pill">民法§1149</span>
-      <span class="law-pill">繼承編貢獻分草案</span>
     </div>
-    <div class="input-group">
-      <label>是否有照顧者情形</label>
-      <div class="toggle-group">
-        <button type="button" class="toggle-btn" id="care_yes" onclick="setCareEnabled(true)">有照顧者（估算貢獻值）</button>
-        <button type="button" class="toggle-btn active" id="care_no" onclick="setCareEnabled(false)">無</button>
-      </div>
-    </div>
-    <div id="careSection" style="display:none">
-      <div class="input-group">
-        <label>照顧者身份</label>
-        <div class="toggle-group">
-          <button type="button" class="toggle-btn active" id="careRole_heir" onclick="setCareRole('heir')">法定繼承人</button>
-          <button type="button" class="toggle-btn" id="careRole_nonheir" onclick="setCareRole('nonheir')">非繼承人（媳婦等）</button>
-        </div>
-      </div>
-      <div class="two-col">
-        <div class="input-group">
-          <label>照顧年數</label>
-          <input type="number" id="careYears" placeholder="5" min="0" step="0.5" inputmode="decimal" oninput="updateCareValue()">
-        </div>
-        <div class="input-group">
-          <label>每月時數（小時）</label>
-          <input type="number" id="careHours" placeholder="120" min="0" inputmode="numeric" oninput="updateCareValue()">
-        </div>
-      </div>
-      <div class="input-group">
-        <label>機構照顧時薪（元）<span style="font-weight:400;color:var(--muted);font-size:12px">　外籍看護約250，本國約350</span></label>
-        <input type="number" id="careRate" value="280" min="100" inputmode="numeric" oninput="updateCareValue()">
-      </div>
-      <div class="input-group">
-        <label>是否專職照顧（放棄工作）</label>
-        <div class="toggle-group">
-          <button type="button" class="toggle-btn active" id="careFull_yes" onclick="setCareFulltime(true)">是（放棄工作）</button>
-          <button type="button" class="toggle-btn" id="careFull_no" onclick="setCareFulltime(false)">否（兼職）</button>
-        </div>
-      </div>
-      <div class="input-group" id="careSalaryGroup">
-        <label>放棄工作月薪（元）</label>
-        <div class="input-prefix">
-          <span class="prefix-text">NT$</span>
-          <input type="number" id="careSalary" placeholder="40000" min="0" inputmode="numeric" oninput="updateCareValue()">
-        </div>
-      </div>
-      <div class="input-group" style="margin-bottom:0">
-        <label>照顧期間自費支出（元）</label>
-        <div class="input-prefix">
-          <span class="prefix-text">NT$</span>
-          <input type="number" id="careOOP" placeholder="0" min="0" inputmode="numeric" oninput="updateCareValue()">
-        </div>
-      </div>
-      <div id="careValueDisplay" style="display:none;margin-top:14px;padding:14px;background:var(--soft);border-radius:10px">
-        <div style="font-family:'Noto Serif TC',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin-bottom:6px">照顧貢獻估值</div>
-        <div id="careValueAmount" style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;color:var(--accent)">NT$ 0</div>
-      </div>
-    </div>
+    <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.75">
+      現行民法第 1149 條規定，被繼承人生前繼續扶養之人，由親屬會議依受扶養程度及其他關係酌給遺產。
+      條文沒有法定換算公式或固定上限，因此本計算器不替此項目估算金額，也不會把照顧成本直接從遺產扣除。
+    </p>
+    <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=1149" target="_blank" rel="noopener noreferrer" style="display:inline-flex;min-height:44px;align-items:center;margin-top:12px;color:var(--accent);font-weight:600">查看民法第 1149 條官方原文 ↗</a>
   </div>
 </div>
 
@@ -788,19 +858,16 @@
   <div id="taxContainer"></div>
   <div id="realEstateContainer"></div>
   <div id="stockContainer"></div>
-  <div id="careContainer"></div>
   <div id="taxPlanContainer"></div>
-  <div style="display:flex;gap:10px;margin-top:20px">
-    <button onclick="downloadPDF()" style="flex:1;padding:12px;background:var(--ink);color:var(--paper);border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans TC',sans-serif">↓ PDF 報告</button>
-    <button onclick="downloadWorkpaper()" class="accountant-only" style="flex:1;padding:12px;background:#1a3a5c;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans TC',sans-serif">↓ 計算明細</button>
+  <div class="accountant-only" style="display:flex;gap:10px;margin-top:20px">
+    <button onclick="downloadWorkpaper()" style="flex:1;padding:12px;background:#1a3a5c;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans TC',sans-serif">下載計算明細</button>
   </div>
-  <a href="inheritance-timeline.html" style="display:block;text-align:center;margin:16px 0 10px;padding:13px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;color:var(--accent);text-decoration:none;background:#f4f7fb">📅 查看繼承辦理流程與期限時間軸 →</a>
   <div id="save-btn-container"></div>
   <div class="cross-links">
     <div class="cross-links-label">下一步建議</div>
-    <a class="cross-link-btn" href="inheritance-timeline.html">📅 繼承流程時間軸　查看所有辦理期限 <span>→</span></a>
-    <a class="cross-link-btn" href="gift-tax.html">🎁 贈與稅試算　比較贈與 vs 繼承節稅策略 <span>→</span></a>
-    <a class="cross-link-btn" href="real-estate.html?tab=sale">💰 房地合一稅試算　規劃繼承後出售 <span>→</span></a>
+    <a class="cross-link-btn" href="inheritance-timeline.html">繼承流程時間軸　查看所有辦理期限 <span>→</span></a>
+    <a class="cross-link-btn" href="gift-tax.html">贈與稅試算　比較贈與與繼承策略 <span>→</span></a>
+    <a class="cross-link-btn" href="real-estate.html?tab=sale">房地合一稅試算　規劃繼承後出售 <span>→</span></a>
   </div>
 </div>
 
@@ -808,6 +875,10 @@
 <div data-law-basis style="max-width:480px;margin:24px auto"
      data-formula-ids="core-inheritance.inheritance.heirOrder,core-inheritance.inheritance.calcShares,core-inheritance.inheritance.calcSpouseShare,core-inheritance.estateTax.calcTax"></div>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <!-- Nav -->
@@ -823,13 +894,10 @@
   const totalSteps = 5;
   let propRowCount = 0;
   let stockCount = 0;
-  let careEnabled = false;
-  let careRole = 'heir';
-  let careFulltime = true;
 
   let state = {
-    hasWill: true,
-    hasSpouse: true,
+    hasWill: null,
+    hasSpouse: null,
     regime: 'legal',
     children: 0,
     deceased_children: 0,
@@ -886,56 +954,17 @@
     const el = document.getElementById('assetTotalDisplay');
     if (!el) return;
     if (totalEstate === 0) {
-      el.innerHTML = '<div style="color:rgba(255,255,255,0.4);font-size:13px;text-align:center;padding:8px 0">尚未輸入任何資產</div>';
+      el.innerHTML = '<div style="color:#cbd5e1;font-size:13px;text-align:center;padding:8px 0">尚未輸入任何資產</div>';
       return;
     }
+    hideChoiceError('assetError');
+    document.getElementById('cash').removeAttribute('aria-invalid');
     let rows = '';
     if (cash > 0) rows += `<div class="asset-total-row"><span class="atr-label">現金／存款</span><span class="atr-val">${fmt(cash)}</span></div>`;
     if (totalPropertyBase > 0) rows += `<div class="asset-total-row"><span class="atr-label">不動產稅基</span><span class="atr-val">${fmt(totalPropertyBase)}</span></div>`;
     if (totalStockValue > 0) rows += `<div class="asset-total-row"><span class="atr-label">股票估值</span><span class="atr-val">${fmt(totalStockValue)}</span></div>`;
     if (otherAssets > 0) rows += `<div class="asset-total-row"><span class="atr-label">其他資產</span><span class="atr-val">${fmt(otherAssets)}</span></div>`;
     el.innerHTML = rows + `<div class="asset-total-sum"><span class="atr-label">估算遺產總額</span><span class="atr-val">${fmt(totalEstate)}</span></div>`;
-  }
-
-  /* ─── Care helpers ─── */
-  function setCareEnabled(v) {
-    careEnabled = v;
-    document.getElementById('care_yes').classList.toggle('active', v);
-    document.getElementById('care_no').classList.toggle('active', !v);
-    document.getElementById('careSection').style.display = v ? 'block' : 'none';
-    if (v) updateCareValue();
-  }
-  function setCareRole(r) {
-    careRole = r;
-    document.getElementById('careRole_heir').classList.toggle('active', r === 'heir');
-    document.getElementById('careRole_nonheir').classList.toggle('active', r === 'nonheir');
-  }
-  function setCareFulltime(v) {
-    careFulltime = v;
-    document.getElementById('careFull_yes').classList.toggle('active', v);
-    document.getElementById('careFull_no').classList.toggle('active', !v);
-    document.getElementById('careSalaryGroup').style.display = v ? 'block' : 'none';
-    updateCareValue();
-  }
-  function updateCareValue() {
-    if (!careEnabled) return;
-    const years = parseFloat(document.getElementById('careYears').value) || 0;
-    const hours = parseFloat(document.getElementById('careHours').value) || 0;
-    const rate = parseFloat(document.getElementById('careRate').value) || 280;
-    const salary = careFulltime ? (parseFloat(document.getElementById('careSalary').value) || 0) : 0;
-    const oop = parseFloat(document.getElementById('careOOP').value) || 0;
-    const institutional = years * 12 * hours * rate;
-    const opportunity = salary * 12 * years;
-    const base = Math.max(institutional, opportunity);
-    const total = base + oop;
-    const display = document.getElementById('careValueDisplay');
-    const amount = document.getElementById('careValueAmount');
-    if (total > 0) {
-      display.style.display = 'block';
-      amount.textContent = 'NT$ ' + Math.round(total).toLocaleString('zh-TW');
-    } else {
-      display.style.display = 'none';
-    }
   }
 
   /* ─── 房地合一稅 helpers ─── */
@@ -1010,8 +1039,8 @@
         </div>
       </div>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;font-weight:400">
-        <input type="checkbox" id="propSelf_${id}" checked style="width:16px;height:16px;accent-color:var(--accent)">
-        自用住宅（地價稅0.2%；房屋稅1.2%）
+        <input type="checkbox" id="propSelf_${id}" style="width:16px;height:16px;accent-color:var(--accent)">
+        自用住宅事實標記（本頁不據此自動套用持有稅率）
       </label>`;
     container.appendChild(div);
     updateRemovePropButtons();
@@ -1129,6 +1158,19 @@
   /* ─── Step navigation ─── */
   function updateProgress() {
     document.getElementById('progressFill').style.width = (currentStep / totalSteps * 100) + '%';
+    const names = ['盤點遺產', '確認配偶', '整理繼承人', '試算稅務', '查看結果'];
+    const progressText = `第 ${currentStep} 步，共 ${totalSteps} 步：${names[currentStep - 1]}`;
+    document.getElementById('stepOverviewCurrent').textContent = progressText;
+    const progressBar = document.getElementById('progressBar');
+    progressBar.setAttribute('aria-valuenow', String(currentStep));
+    progressBar.setAttribute('aria-valuetext', progressText);
+    document.querySelectorAll('[data-step-indicator]').forEach((item) => {
+      const step = Number(item.dataset.stepIndicator);
+      item.classList.toggle('is-active', step === currentStep);
+      item.classList.toggle('is-complete', step < currentStep);
+      if (step === currentStep) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
   }
 
   function showStep(n, shouldFocus = true) {
@@ -1137,6 +1179,8 @@
 
     if (n === 4) {
       document.getElementById('autoSpouseRow').style.display = state.hasSpouse ? 'flex' : 'none';
+      document.getElementById('spousePropertyDeductionRow').hidden =
+        !(state.hasSpouse && state.regime === 'legal');
       // auto-fill deductions from step 3
       const cEl = document.getElementById('deduct_children_count');
       const pEl = document.getElementById('deduct_parents_count');
@@ -1176,8 +1220,19 @@
   function goNext() {
     if (currentStep === 1) {
       const { totalEstate } = computeAssets();
-      if (totalEstate <= 0) { alert('請至少輸入一項遺產金額'); return; }
+      if (state.hasWill === null) {
+        showChoiceError('willError', 'will_no');
+        return;
+      }
+      if (totalEstate <= 0) {
+        showChoiceError('assetError', 'cash');
+        return;
+      }
       state.totalEstate = totalEstate;
+    }
+    if (currentStep === 2 && state.hasSpouse === null) {
+      showChoiceError('spouseError', 'spouse_yes');
+      return;
     }
     currentStep++;
     showStep(currentStep);
@@ -1192,18 +1247,54 @@
     state.hasWill = v;
     document.getElementById('will_yes').classList.toggle('active', v);
     document.getElementById('will_no').classList.toggle('active', !v);
+    document.getElementById('will_yes').setAttribute('aria-pressed', String(v));
+    document.getElementById('will_no').setAttribute('aria-pressed', String(!v));
+    hideChoiceError('willError');
   }
 
   function selectSpouse(v) {
     state.hasSpouse = v;
     document.getElementById('spouse_yes').classList.toggle('active', v);
     document.getElementById('spouse_no').classList.toggle('active', !v);
+    document.getElementById('spouse_yes').setAttribute('aria-pressed', String(v));
+    document.getElementById('spouse_no').setAttribute('aria-pressed', String(!v));
+    document.getElementById('regimeFields').hidden = !v;
+    document.getElementById('spousePropertyDeductionRow').hidden =
+      !(v && state.regime === 'legal');
+    hideChoiceError('spouseError');
   }
 
   function selectRegime(v) {
     state.regime = v;
     document.getElementById('regime_legal').classList.toggle('active', v === 'legal');
     document.getElementById('regime_separate').classList.toggle('active', v === 'separate');
+    document.getElementById('regime_legal').setAttribute('aria-pressed', String(v === 'legal'));
+    document.getElementById('regime_separate').setAttribute('aria-pressed', String(v === 'separate'));
+    document.getElementById('spousePropertyDeductionRow').hidden =
+      !(state.hasSpouse && v === 'legal');
+  }
+
+  function showChoiceError(errorId, focusId) {
+    const error = document.getElementById(errorId);
+    if (error) error.classList.add('is-visible');
+    const target = document.getElementById(focusId);
+    if (target) {
+      target.setAttribute('aria-invalid', 'true');
+      target.focus({ preventScroll: false });
+    }
+  }
+
+  function hideChoiceError(errorId) {
+    const error = document.getElementById(errorId);
+    if (error) error.classList.remove('is-visible');
+    if (errorId === 'willError') {
+      document.getElementById('will_yes').removeAttribute('aria-invalid');
+      document.getElementById('will_no').removeAttribute('aria-invalid');
+    }
+    if (errorId === 'spouseError') {
+      document.getElementById('spouse_yes').removeAttribute('aria-invalid');
+      document.getElementById('spouse_no').removeAttribute('aria-invalid');
+    }
   }
 
   function toggleExtra(key) {
@@ -1235,9 +1326,9 @@
       html += `<div class="counter-row" style="${i === dec - 1 ? 'padding-bottom:0' : ''}">
         <div><div class="counter-label">第${i + 1}位過世子女的孫子女</div></div>
         <div class="counter-ctrl">
-          <button class="cnt-btn" onclick="changeRep(${i}, -1)">−</button>
+          <button type="button" class="cnt-btn" aria-label="減少第 ${i + 1} 位已過世子女的代位繼承人人數" onclick="changeRep(${i}, -1)">−</button>
           <span class="cnt-val" id="rep_${i}">${state.representatives[i]}</span>
-          <button class="cnt-btn" onclick="changeRep(${i}, 1)">+</button>
+          <button type="button" class="cnt-btn" aria-label="增加第 ${i + 1} 位已過世子女的代位繼承人人數" onclick="changeRep(${i}, 1)">+</button>
         </div>
       </div>`;
     }
@@ -1293,12 +1384,8 @@
   function updateDisabledDeduct() { const n = parseInt(document.getElementById('deduct_disabled_count').value) || 0; document.getElementById('disabledDeductAmt').textContent = n > 0 ? `= NT$ ${(n * 6930000).toLocaleString('zh-TW')}` : ''; }
   function updateAgriDeduct() { const v = parseFloat(document.getElementById('deduct_agri').value) || 0; document.getElementById('deductAgriDisplay').textContent = 'NT$ ' + v.toLocaleString('zh-TW'); }
   function updateInsDeduct() {
-    // 3,740 萬為所得基本稅額條例§12-I-2 保險死亡給付免稅額（113 年度起適用，AMT 概念，
-    // 非遺贈稅法「免計入遺產」的硬性上限；遺贈稅§16-I-9 本身無金額上限，由實質課稅原則判斷）。
-    // 此處借作「大額保險給付可能被實質課稅原則認定為遺產」的警示門檻。
     const v = parseFloat(document.getElementById('deduct_insurance').value) || 0;
-    const taxable = Math.max(0, v - 37400000);
-    document.getElementById('deductInsDisplay').textContent = 'NT$ ' + v.toLocaleString('zh-TW') + (taxable > 0 ? `（超過 3,740 萬參考門檻之部分 NT$ ${taxable.toLocaleString('zh-TW')}，建議評估是否觸發實質課稅原則）` : '');
+    document.getElementById('deductInsDisplay').textContent = 'NT$ ' + v.toLocaleString('zh-TW') + '（僅記錄已確認符合不計入要件的金額）';
   }
   function updateLaborDeduct() { const v = parseFloat(document.getElementById('deduct_labor_ins').value) || 0; document.getElementById('deductLaborDisplay').textContent = 'NT$ ' + v.toLocaleString('zh-TW'); }
   function updateRetaxDeduct() { const v = parseFloat(document.getElementById('deduct_retax').value) || 0; document.getElementById('deductRetaxDisplay').textContent = 'NT$ ' + v.toLocaleString('zh-TW'); }
@@ -1474,22 +1561,27 @@
       </div>`;
     });
 
-    if (renounced > 0) html += `<div class="info-box">⚠️ ${renounced} 人已拋棄繼承，其份額已由其他繼承人均分。</div>`;
-    if (!state.hasSpouse && heirGroups.length === 0) html += `<div class="info-box">⚠️ 無繼承人，遺產將歸屬國庫（民法第1185條）。</div>`;
+    if (renounced > 0) html += `<div class="info-box"><strong>注意：</strong>${renounced} 人已拋棄繼承，其份額已由其他繼承人均分。</div>`;
+    if (!state.hasSpouse && heirGroups.length === 0) html += `<div class="info-box"><strong>注意：</strong>無繼承人，遺產將歸屬國庫（民法第1185條）。</div>`;
 
-    const tierNotes = ['', `子女（第一順位）與配偶共同繼承，按人數均分（民法第1144條第1款）。配偶與${effectiveBlood}名子女共${effectiveBlood + 1}人，各得 1/${effectiveBlood + 1}。`,
+    const spouseTierNotes = ['', `子女（第一順位）與配偶共同繼承，按人數均分（民法第1144條第1款）。配偶與${effectiveBlood}名子女共${effectiveBlood + 1}人，各得 1/${effectiveBlood + 1}。`,
       '父母（第二順位）與配偶共同繼承，配偶得1/2，父母共得1/2（民法第1144條第2款）。',
       '兄弟姊妹（第三順位）與配偶共同繼承，配偶得1/2，兄弟姊妹共得1/2（民法第1144條第3款）。',
       '祖父母（第四順位）與配偶共同繼承，配偶得2/3，祖父母共得1/3（民法第1144條第4款）。'];
+    const bloodTierLabels = ['', '子女（第一順位）', '父母（第二順位）', '兄弟姊妹（第三順位）', '祖父母（第四順位）'];
 
-    let lawText = tier > 0 ? tierNotes[tier] : (state.hasSpouse ? '無血親繼承人，配偶單獨繼承全部遺產。' : '');
+    let lawText = tier > 0
+      ? (state.hasSpouse
+          ? spouseTierNotes[tier]
+          : `${bloodTierLabels[tier]}為同一順序繼承人時，依人數平均繼承（民法第1141條）。`)
+      : (state.hasSpouse ? '無血親繼承人，配偶單獨繼承全部遺產。' : '無法定繼承人時，遺產須依民法所定程序處理。');
     if (state.hasWill) lawText += '<br>有遺囑時，各繼承人之<strong>特留分</strong>不得侵害（民法第1223條）。';
     if (state.deceased_children > 0) lawText += '<br>已過世子女由其子女（孫子女）代位繼承（民法第1140條）。';
     if (renounced > 0) lawText += `<br>${renounced}人拋棄繼承，其份額由其他同順位繼承人均分（民法第1174條）。`;
 
     document.getElementById('resultContainer').innerHTML = html;
     IP_renderCaseLaw('inheritance', total, 'resultContainer');
-    document.getElementById('lawNote').innerHTML = '⚖️ 法律依據：' + lawText;
+    document.getElementById('lawNote').innerHTML = '<strong>法律依據：</strong>' + lawText;
 
     // 遺產分割協議書（通用骨架）— 帶入法定應繼分參考與繼承人欄位
     try {
@@ -1539,9 +1631,10 @@
 
     // Estate tax
     const insurancePaid = parseFloat(document.getElementById('deduct_insurance').value) || 0;
-    // 3,740 萬：AMT 免稅額借為實質課稅原則警示門檻（見上方 updateInsDeduct 說明）
-    const insuranceTaxable = Math.max(0, insurancePaid - 37400000);
-    const insuranceExcluded = Math.min(insurancePaid, 37400000);
+    // 本欄只接受已另行確認符合遺贈稅法§16第9款不計入要件的金額。
+    // 所得基本稅額保險給付門檻不得借作遺產稅切分門檻。
+    const insuranceTaxable = 0;
+    const insuranceExcluded = insurancePaid;
     const laborIns = parseFloat(document.getElementById('deduct_labor_ins').value) || 0;
     const agriDeduct = parseFloat(document.getElementById('deduct_agri').value) || 0;
     const retaxDeduct = parseFloat(document.getElementById('deduct_retax').value) || 0;
@@ -1630,28 +1723,22 @@
           </div>
           ${(insuranceExcluded > 0 || laborIns > 0) ? `<div style="border-top:1px solid var(--soft);padding-top:8px;margin-top:8px;font-size:11px;color:var(--muted)">
             <div style="font-weight:600;color:var(--ink);margin-bottom:4px">免計遺產項目</div>
-            ${insuranceExcluded > 0 ? `<div>人壽保險免計入遺產：NT$ ${insuranceExcluded.toLocaleString('zh-TW')}（依遺贈稅§16-I-9；超過 AMT 免稅額 3,740 萬之部分，建議評估實質課稅原則風險）</div>` : ''}
+            ${insuranceExcluded > 0 ? `<div>使用者已確認符合不計入要件的人壽保險給付：NT$ ${insuranceExcluded.toLocaleString('zh-TW')}（遺贈稅法§16第9款；本工具未替您判斷契約或實質課稅要件）</div>` : ''}
             ${laborIns > 0 ? `<div>勞保/公保/軍保給付全額免計：NT$ ${laborIns.toLocaleString('zh-TW')}</div>` : ''}
           </div>` : ''}
         </div>
       </div>
-      <div class="law-note" style="margin-top:10px">⚖️ 依《遺產及贈與稅法》第13條（自 114/01/01 起級距：5,621 萬以下 10%、5,621 萬～1 億 1,242 萬 15%、超過 1 億 1,242 萬 20%；依遺贈稅法§12-1 物價連動，財政部 113/11/28 公告）。本試算僅供參考，實際稅額以國稅局核定為準。申報期限：被繼承人死亡後 6 個月內。</div>
+      <div class="law-note" style="margin-top:10px"><strong>法律依據：</strong>《遺產及贈與稅法》第13條；115 年級距維持 5,621 萬以下 10%、5,621 萬～1 億 1,242 萬 15%、超過 1 億 1,242 萬 20%（財政部 114/11/27 公告）。本試算僅供參考，實際稅額以國稅局核定為準。申報期間原則為死亡日起 6 個月，應按曆法計算並核對展延情形。</div>
     </div>`;
 
     // Real estate section
     if (properties.length > 0) {
-      const anySelfUse = properties.some(p => p.selfUse);
       const totalLand = properties.reduce((s, p) => s + p.land, 0);
-      const totalHouseTax = properties.reduce((s, p) => s + p.building * (p.selfUse ? 0.012 : 0.024), 0);
-      const annualLandTaxSelf = properties.filter(p => p.selfUse).reduce((s, p) => s + p.land * 0.002, 0);
-      const annualLandTaxNon = properties.filter(p => !p.selfUse).reduce((s, p) => s + p.land * 0.01, 0);
-      const annualLandTax = annualLandTaxSelf + annualLandTaxNon;
 
       const propDetailRows = properties.map((p, i) => {
-        const houseTax = p.building * (p.selfUse ? 0.012 : 0.024);
         return `<div class="heir-row">
-          <span class="heir-row-label">${escHtml(p.name)}（${p.selfUse ? '自住1.2%' : '非自住2.4%'}）</span>
-          <span class="heir-row-val" style="color:var(--muted)">${p.building > 0 ? fmt(houseTax) + ' / 年' : '—'}</span>
+          <span class="heir-row-label">${escHtml(p.name)}（${p.selfUse ? '使用者標記自住' : '未標記自住'}）</span>
+          <span class="heir-row-val" style="color:var(--muted)">稅基 ${fmt(p.land + p.building)}</span>
         </div>
         <div style="padding:0 0 10px 0">
           <button id="propSaleBtn_${i}" type="button" onclick="togglePropSale(${i})" style="font-size:11px;color:var(--accent);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:2px">展開試算 ▼</button>
@@ -1683,7 +1770,7 @@
             </div>
             <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;font-weight:400;margin-bottom:12px">
               <input type="checkbox" id="ps_selfuse6_${i}" ${p.selfUse ? 'checked' : ''} style="width:15px;height:15px;accent-color:var(--accent)">
-              自住滿6年（適用10%優惠稅率；可扣除400萬免稅額）
+              已另行確認所得稅法自住房地優惠的全部要件（不只居住滿6年）
             </label>
             <button type="button" onclick="calcPropSale(${i})" style="width:100%;padding:9px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">計算房地合一稅</button>
             <div id="ps_result_${i}" style="margin-top:10px"></div>
@@ -1702,12 +1789,10 @@
             <span class="heir-fraction" style="color:var(--success)">繼承免徵</span>
           </div>
           <div class="heir-body">
-            ${totalLand > 0 ? `<div class="heir-row"><span class="heir-row-label">年地價稅估算</span><span class="heir-row-val" style="color:var(--muted)">${fmt(annualLandTax)} / 年</span></div>` : ''}
-            <div class="heir-row"><span class="heir-row-label" style="font-weight:600">年房屋稅合計</span><span class="heir-row-val" style="font-weight:700">${fmt(totalHouseTax)} / 年</span></div>
+            ${totalLand > 0 ? `<div style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:10px">本頁不以公告土地現值或房屋評定現值直接乘固定稅率估算每年地價稅、房屋稅；實際稅率與稅基須依所在地、戶數、使用情形及核定資料確認。</div>` : ''}
             ${propDetailRows}
           </div>
         </div>
-        ${anySelfUse ? `<div class="warn-box" style="margin-top:8px">自用住宅優惠：地價稅0.2%，房屋稅1.2%（非自住2.4%）。申請自用住宅須符合設籍、未出租等條件。</div>` : ''}
       </div>`;
     } else {
       document.getElementById('realEstateContainer').innerHTML = '';
@@ -1743,127 +1828,24 @@
       document.getElementById('stockContainer').innerHTML = '';
     }
 
-    // Caregiver section
-    if (careEnabled) {
-      const years = parseFloat(document.getElementById('careYears').value) || 0;
-      const hours = parseFloat(document.getElementById('careHours').value) || 0;
-      const rate = parseFloat(document.getElementById('careRate').value) || 280;
-      const salary = careFulltime ? (parseFloat(document.getElementById('careSalary').value) || 0) : 0;
-      const oop = parseFloat(document.getElementById('careOOP').value) || 0;
-      const institutional = years * 12 * hours * rate;
-      const opportunity = salary * 12 * years;
-      const base = Math.max(institutional, opportunity);
-      const careTotal = base + oop;
-      const proportion = careTotal > 0 && total > 0 ? Math.min(careTotal / total * 100, 33.33) : 0;
-      const isNonHeir = careRole === 'nonheir';
-      document.getElementById('careContainer').innerHTML = careTotal > 0 ? `
-      <div style="margin-top:16px">
-        <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">照顧者特別貢獻估算</div>
-        <div class="heir-card">
-          <div class="heir-header" style="background:#f4f0ff">
-            <span class="heir-name">照顧貢獻估值</span>
-            <span class="heir-fraction" style="color:#7c3aed">${fmt(careTotal)}</span>
-          </div>
-          <div class="heir-body">
-            ${institutional > 0 ? `<div class="heir-row"><span class="heir-row-label">機構替代成本（${years}年×12月×${hours}hr×NT$${rate}）</span><span class="heir-row-val" style="color:var(--muted)">${fmt(institutional)}</span></div>` : ''}
-            ${opportunity > 0 ? `<div class="heir-row"><span class="heir-row-label">放棄薪資機會成本（月薪${salary.toLocaleString('zh-TW')}×${years}年）</span><span class="heir-row-val" style="color:var(--muted)">${fmt(opportunity)}</span></div>` : ''}
-            ${oop > 0 ? `<div class="heir-row"><span class="heir-row-label">自墊照顧費用</span><span class="heir-row-val" style="color:var(--muted)">${fmt(oop)}</span></div>` : ''}
-            <div class="heir-row" style="border-top:1px solid var(--soft);padding-top:8px;margin-top:4px">
-              <span class="heir-row-label" style="font-weight:600">貢獻估值合計</span>
-              <span class="heir-row-val" style="font-weight:700;color:#7c3aed">${fmt(careTotal)}</span>
-            </div>
-            ${!isNonHeir ? `
-            <div class="heir-row" style="margin-top:4px">
-              <span class="heir-row-label">占遺產比例（最高1/3）</span>
-              <span class="heir-row-val" style="color:var(--muted)">${proportion.toFixed(1)}%</span>
-            </div>
-            <div class="heir-row">
-              <span class="heir-row-label">建議主張分配額</span>
-              <span class="heir-row-val" style="color:#7c3aed">${fmt(total * proportion / 100)}</span>
-            </div>` : `
-            <div style="margin-top:8px;padding:10px;background:#f4f0ff;border-radius:6px;font-size:12px;color:#5b21b6;line-height:1.7">
-              <div style="font-weight:600;margin-bottom:4px">非繼承人求償範圍（民法§1149）</div>
-              <div>建議主張低估：${fmt(careTotal * 0.30)}　高估：${fmt(careTotal * 0.60)}</div>
-            </div>`}
-          </div>
-        </div>
-        <div class="law-note" style="margin-top:8px">⚖️ 民法§1149：繼承人中如有對被繼承人扶養或照顧特別貢獻者，得主張自遺產中扣除相當數額後再行分配；上限通常為遺產1/3。非繼承人（如媳婦）可依不當得利或委任關係另行求償。本估算僅供參考，實際金額應由繼承人協議或法院認定。</div>
-      </div>` : '';
-    } else {
-      document.getElementById('careContainer').innerHTML = '';
-    }
-
-    // 節稅規劃比較
-    const annualGiftExemption = 2440000;
-    const giftScenarios = [5, 10, 15].map(yrs => {
-      const giftable = yrs * annualGiftExemption;
-      const reducedEstate = Math.max(0, total - giftable);
-      const reducedNet = Math.max(0, reducedEstate + (total > 0 ? (adjustedTotal - total) : 0) - exemption - totalDeduct);
-      const reducedTax = calcEstateTax(reducedNet);
-      return { yrs, giftable, reducedTax, saving: tax - reducedTax };
-    });
+    // 節稅安排涉及財產權屬、婚後財產差額、贈與對象與時間、保險契約及實質課稅，
+    // 不得由遺產總額套固定比例或 AMT 門檻自動產生建議。
     document.getElementById('taxPlanContainer').innerHTML = `
     <div style="margin-top:16px">
-      <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">生前贈與 vs 繼承節稅試算</div>
+      <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">後續個案核對</div>
       <div class="heir-card">
-        <div class="heir-header" style="background:#f0f4ff">
-          <span class="heir-name">節稅規劃比較</span>
-          <span class="heir-fraction" style="color:#1a3a8c">年免稅額 244 萬</span>
+        <div class="heir-header">
+          <span class="heir-name">本工具不自動產生節稅策略</span>
+          <span class="heir-fraction">需另備資料</span>
         </div>
         <div class="heir-body">
-          <div class="heir-row"><span class="heir-row-label">現況繼承稅負</span><span class="heir-row-val" style="color:var(--accent)">${tax === 0 ? '免稅' : fmt(tax)}</span></div>
-          <div style="border-top:1px solid var(--soft);padding-top:8px;margin-top:4px;margin-bottom:4px;font-size:11px;color:var(--muted)">分年贈與策略（每年贈與244萬，免贈與稅）</div>
-          ${giftScenarios.map(s => `
-          <div class="heir-row">
-            <span class="heir-row-label">提前 ${s.yrs} 年贈與（共 ${fmt(s.giftable)} ）</span>
-            <span class="heir-row-val" style="color:${s.saving > 0 ? 'var(--success)' : 'var(--muted)'}">節省 ${s.saving > 0 ? fmt(s.saving) : '—'}</span>
-          </div>`).join('')}
-          ${tax === 0 ? `<div style="margin-top:8px;font-size:12px;color:var(--muted)">目前遺產稅已免稅，贈與規劃對稅負影響有限。</div>` : ''}
+          <div style="font-size:12px;color:var(--muted);line-height:1.9">
+            配偶剩餘財產差額不能直接假設為遺產的一半；分年贈與須核對財產所有人、每年贈與總額、受贈對象與死亡前贈與併計；人壽保險須核對要保人、被保險人、受益人、保費來源與實質課稅問題。<br>
+            請先備妥夫妻婚後財產清冊、歷年贈與資料與完整保單，再就個案比較方案。本頁不顯示「最大節稅」或自動推薦。
+          </div>
         </div>
       </div>
-      <div class="law-note" style="margin-top:8px">⚖️ 每人每年贈與免稅額 244 萬（遺贈稅法§22，財政部 113/11/28 公告）。生前贈與可降低遺產稅基，但 2 年內贈與給繼承人仍須計入遺產（遺贈稅§15）。建議結合人壽保險規劃（遺贈稅§16-I-9 免計入遺產，但超過 AMT 免稅額 3,740 萬時須評估實質課稅原則）一併評估。</div>
-    </div>
-    ${tax > 0 ? `<div style="margin-top:16px">
-      <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">節稅策略綜合分析</div>
-      <div class="heir-card">
-        <div class="heir-header" style="background:#f5f0ff">
-          <span class="heir-name">三大節稅策略比較</span>
-          <span class="heir-fraction" style="color:#6b21a8">當前稅負 ${fmt(tax)}</span>
-        </div>
-        <div class="heir-body">
-          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px">策略一：配偶先行使剩餘財產分配請求權</div>
-          ${state.hasSpouse ? (() => {
-            const halfEstate = Math.floor(adjustedTotal / 2);
-            const spouseNet = Math.max(0, halfEstate - exemption - totalDeduct);
-            const spouseTax = calcEstateTax(spouseNet);
-            const spouseSaving = tax - spouseTax;
-            return `<div class="heir-row"><span class="heir-row-label">配偶先取回 ${fmt(halfEstate)}（1/2）</span><span class="heir-row-val" style="color:${spouseSaving > 0 ? 'var(--success)' : 'var(--muted)'}">${spouseSaving > 0 ? '節省 ' + fmt(spouseSaving) : '無節稅效果'}</span></div>
-            <div style="font-size:11px;color:var(--muted);margin-bottom:10px">依民法§1030-1，法定財產制下配偶得先請求剩餘財產差額分配，再計算遺產稅。</div>`;
-          })() : `<div style="font-size:12px;color:var(--muted);margin-bottom:10px">無配偶，此策略不適用。</div>`}
-          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px;border-top:1px solid var(--soft);padding-top:10px">策略二：人壽保險規劃（AMT 免稅額 3,740 萬作為警示門檻）</div>
-          ${(() => {
-            // 3,740 萬為所得基本稅額條例§12-I-2 保險死亡給付免稅額（AMT，非遺贈稅上限）；
-            // 借作大額保險是否被實質課稅原則認定為遺產的警示門檻
-            const insMax = 37400000;
-            const insNet = Math.max(0, adjustedTotal - insMax - exemption - totalDeduct);
-            const insTax = calcEstateTax(insNet);
-            const insSaving = tax - insTax;
-            return `<div class="heir-row"><span class="heir-row-label">投保 3,740 萬壽險（若未觸發實質課稅原則，得依遺贈稅§16-I-9 免計入遺產）</span><span class="heir-row-val" style="color:${insSaving > 0 ? 'var(--success)' : 'var(--muted)'}">${insSaving > 0 ? '節省 ' + fmt(insSaving) : '已無差異'}</span></div>
-            <div style="font-size:11px;color:var(--muted);margin-bottom:10px">依遺贈稅§16-I-9，約定於本人死亡時給付其指定受益人之壽險金額不計入遺產（法條本身無金額上限）；但若屬躉繳、鉅額、帶病投保、高齡投保等態樣，稽徵實務依實質課稅原則（司法院釋字第 420 號、財政部 101.7.13 台財稅字第 10100107900 號函）仍可能計入遺產。3,740 萬是《所得基本稅額條例§12-I-2》保險死亡給付 AMT 免稅額（財政部 113/11/28 公告，114 年起自 3,330 萬調升），本站借作風險評估門檻。</div>`;
-          })()}
-          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px;border-top:1px solid var(--soft);padding-top:10px">策略三：組合方案（贈與 + 保險 + 配偶分配）</div>
-          ${(() => {
-            const combo = (state.hasSpouse ? Math.floor(adjustedTotal / 2) : 0) + 37400000 + 10 * 2440000;
-            const comboRemain = Math.max(0, adjustedTotal - combo);
-            const comboNet = Math.max(0, comboRemain - exemption - totalDeduct);
-            const comboTax = calcEstateTax(comboNet);
-            const comboSaving = tax - comboTax;
-            return `<div class="heir-row"><span class="heir-row-label">三策略合計最大節稅</span><span class="heir-row-val" style="color:var(--gold);font-weight:700;font-size:15px">${comboSaving > 0 ? '節省 ' + fmt(comboSaving) : '已免稅'}</span></div>
-            <div style="font-size:11px;color:var(--muted)">以上為理論最大節稅空間，實際需依個案評估。建議諮詢會計師或律師進行專業規劃。</div>`;
-          })()}
-        </div>
-      </div>
-    </div>` : ''}`;
+    </div>`;
 
 
     initSaveButton(
@@ -1936,12 +1918,17 @@ ${stockHTML ? `<div class="section-title">股票估值明細</div>${stockHTML}` 
     const caseRef = document.getElementById('caseRef')?.value || '—';
     const deathDateRaw = document.getElementById('deathDate')?.value;
     const deathDateStr = deathDateRaw ? new Date(deathDateRaw).toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'}) : '（未填）';
-    const deadlineStr = deathDateRaw ? new Date(new Date(deathDateRaw).getTime() + 183*24*3600*1000).toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'}) : '—';
+    const addCalendarMonths = (iso, months) => {
+      const [year, month, day] = iso.split('-').map(Number);
+      const targetFirst = new Date(year, month - 1 + months, 1);
+      const lastDay = new Date(targetFirst.getFullYear(), targetFirst.getMonth() + 1, 0).getDate();
+      return new Date(targetFirst.getFullYear(), targetFirst.getMonth(), Math.min(day, lastDay));
+    };
+    const deadlineStr = deathDateRaw ? addCalendarMonths(deathDateRaw, 6).toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'}) : '—';
     const today = new Date().toLocaleDateString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit'});
 
     const insurancePaid = parseFloat(document.getElementById('deduct_insurance')?.value) || 0;
-    // 3,740 萬：AMT 免稅額借為警示門檻；詳見 updateInsDeduct 說明
-    const insuranceTaxable = Math.max(0, insurancePaid - 37400000);
+    const insuranceTaxable = 0;
     const adjustedTotal = totalEstate + insuranceTaxable;
     // SSOT：免稅額自 core 取得；fallback 為當前公告值（遺贈稅法§18 公告 1,333 萬）
     const exemption = (window.IP_CORE && window.IP_CORE.ESTATE_EXEMPTION) || 13330000;
@@ -2017,7 +2004,6 @@ td{padding:5px 10px;border:1px solid #ddd;font-size:12px;vertical-align:top;}
 <table>
   <tr><th style="width:36px">#</th><th>項目說明</th><th style="width:160px;text-align:right">金額（新台幣元）</th></tr>
   ${assetRows}
-  ${insuranceTaxable > 0 ? `<tr><td></td><td>保險金計入遺產（超過 AMT 免稅額 3,740 萬部分，提醒實質課稅原則風險）</td><td style="text-align:right">＋ ${fmtN(insuranceTaxable)}</td></tr>` : ''}
   <tr class="total-row"><td></td><td>遺產總額（調整後）</td><td style="text-align:right">${fmtN(adjustedTotal)}</td></tr>
 </table>
 
@@ -2056,7 +2042,17 @@ td{padding:5px 10px;border:1px solid #ddd;font-size:12px;vertical-align:top;}
 
   function restart() {
     currentStep = 1;
-    state = { hasWill: true, hasSpouse: true, regime: 'legal', children: 0, deceased_children: 0, representatives: [], parents: 0, siblings: 0, grandparents: 0, renounce: { children: 0, parents: 0, siblings: 0, grandparents: 0 }, totalEstate: 0 };
+    state = { hasWill: null, hasSpouse: null, regime: 'legal', children: 0, deceased_children: 0, representatives: [], parents: 0, siblings: 0, grandparents: 0, renounce: { children: 0, parents: 0, siblings: 0, grandparents: 0 }, totalEstate: 0 };
+    ['will_yes', 'will_no', 'spouse_yes', 'spouse_no'].forEach((id) => {
+      const button = document.getElementById(id);
+      if (button) {
+        button.classList.remove('active');
+        button.setAttribute('aria-pressed', 'false');
+        button.removeAttribute('aria-invalid');
+      }
+    });
+    document.getElementById('regimeFields').hidden = true;
+    ['willError', 'assetError', 'spouseError'].forEach(hideChoiceError);
     ['children', 'deceased_children', 'parents', 'siblings', 'grandparents'].forEach(k => { const el = document.getElementById('val_' + k); if (el) el.textContent = '0'; });
     ['children', 'parents', 'siblings', 'grandparents'].forEach(k => { const el = document.getElementById('renounce_' + k); if (el) el.textContent = '0'; const ex = document.getElementById(k + 'Extra'); if (ex) ex.style.display = 'none'; });
     ['deduct_children_count', 'deduct_parents_count', 'deduct_disabled_count', 'deduct_other', 'deduct_agri', 'deduct_insurance', 'deduct_labor_ins', 'deduct_retax', 'deduct_addback_gifts', 'deduct_siblings_count', 'deduct_public_land', 'cash', 'otherAssets'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
@@ -2084,7 +2080,7 @@ td{padding:5px 10px;border:1px solid #ddd;font-size:12px;vertical-align:top;}
   <div class="faq-label">常見問題</div>
   <div class="faq-item">
     <div class="faq-q">應繼分和特留分有什麼差別？</div>
-    <div class="faq-a">應繼分是依法律規定，各繼承人對遺產所應取得的比例；特留分則是法律保障繼承人最低應得的遺產比例，即使被繼承人有遺囑也不能剝奪。特留分為應繼分的二分之一，若遺囑侵害特留分，繼承人可行使扣減權。</div>
+    <div class="faq-a">應繼分是法定繼承比例；特留分則是民法第1223條保障的最低比例。配偶、直系血親卑親屬及父母的特留分為其應繼分二分之一；兄弟姊妹及祖父母為其應繼分三分之一。是否受侵害及如何主張仍須依遺囑、遺產與生前處分資料判斷。</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">2026年中華民國遺產稅免稅額是多少？</div>
@@ -2120,7 +2116,7 @@ td{padding:5px 10px;border:1px solid #ddd;font-size:12px;vertical-align:top;}
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type": "Question", "name": "應繼分和特留分有什麼差別？", "acceptedAnswer": {"@type": "Answer", "text": "應繼分是依法律規定，各繼承人對遺產所應取得的比例；特留分則是法律保障繼承人最低應得的遺產比例，即使被繼承人有遺囑也不能剝奪。特留分為應繼分的二分之一，若遺囑侵害特留分，繼承人可行使扣減權。"}},
+      {"@type": "Question", "name": "應繼分和特留分有什麼差別？", "acceptedAnswer": {"@type": "Answer", "text": "應繼分是法定繼承比例；特留分是民法第1223條保障的最低比例。配偶、直系血親卑親屬及父母為其應繼分二分之一；兄弟姊妹及祖父母為其應繼分三分之一。是否受侵害及如何主張仍須依個案資料判斷。"}},
       {"@type": "Question", "name": "2026年中華民國遺產稅免稅額是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2026年遺產稅免稅額為新台幣1,333萬元。配偶扣除額為553萬元，直系血親卑親屬扣除額每人56萬元，父母扣除額每人138萬元，身心障礙特別扣除額693萬元，喪葬費扣除額138萬元。超過免稅額的遺產依累進稅率課徵10%至20%。"}},
       {"@type": "Question", "name": "代位繼承是什麼意思？", "acceptedAnswer": {"@type": "Answer", "text": "代位繼承是指繼承人在被繼承人死亡前已先死亡，或喪失繼承權時，由其直系血親卑親屬代替繼承其應繼分。例如兒子在父親前先過世，則孫子可代位繼承爺爺遺產中原本屬於父親的部分。"}},
       {"@type": "Question", "name": "拋棄繼承後還需要繳遺產稅嗎？", "acceptedAnswer": {"@type": "Answer", "text": "拋棄繼承後，該繼承人不繼承遺產，也不需為被繼承人的債務負責。但遺產稅的申報義務仍由其他繼承人負責。若所有繼承人均拋棄繼承，遺產將由遺產管理人處理。"}},
@@ -2132,7 +2128,7 @@ td{padding:5px 10px;border:1px solid #ddd;font-size:12px;vertical-align:top;}
     "@type": "SoftwareApplication",
     "name": "遺產分配與遺產稅試算",
     "alternateName": "繼承計算機｜InheritancePro",
-    "description": "依民法繼承編及遺產及贈與稅法計算應繼分、特留分、遺產稅與扣除額，整合不動產稅基計算與代位/拋棄繼承情境。免費使用。",
+    "description": "依輸入資料整理民法繼承編的應繼分、特留分與遺產及贈與稅法算術情境，並標示仍須個案核對的項目。",
     "url": "https://inheritance.choulegal.com/calculator.html",
     "applicationCategory": "FinanceApplication",
     "applicationSubCategory": "民法財產權計算工具",
@@ -2153,8 +2149,8 @@ td{padding:5px 10px;border:1px solid #ddd;font-size:12px;vertical-align:top;}
       "累進稅率自動套用"
     ],
     "publisher": {
-      "@type": "Organization",
-      "name": "周全法律科技 ChouLegal",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com"
     }
   },

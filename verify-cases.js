@@ -4,10 +4,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { pathToFileURL } = require('node:url');
 
 const ROOT = __dirname;
 const DATA_FILE = path.join(ROOT, 'js', 'case-law-data.js');
 const RENDERER_FILE = path.join(ROOT, 'js', 'case-law-render.js');
+const FINALITY_EVIDENCE_FILE = path.join(ROOT, 'docs', 'judgment-finality-followup-2026-07-26.json');
 const CASE_NUMBER_PATTERN = /\b\d{2,3}\s*年(?:度)?\s*(?:台上|台抗|上易|上|家上|家財訴|家繼訴|婚|重訴|訴|簡|勞訴|勞上更一|勞上易|勞上|簡上|判)字\s*第?\s*(?:\d+|X+)\s*號?/gu;
 const SKIP_DIRS = new Set([
   '.git', '.vercel', 'node_modules', 'ios', 'www', 'vendor', '.agents', '.claude',
@@ -90,6 +92,12 @@ const INHERITANCE_TAX_BARE_ARTICLES = new Set([
 ]);
 const STRONG_INSURANCE_STANDARD_BARE_ARTICLES = new Set(['2', '3', '6', '7']);
 
+function avsImport(specifier, relativeFile) {
+  const packageRoot = process.env.AVS_PACKAGE_ROOT;
+  if (!packageRoot) return specifier;
+  return pathToFileURL(path.resolve(packageRoot, relativeFile)).href;
+}
+
 function loadCaseDatabase() {
   const source = fs.readFileSync(DATA_FILE, 'utf8');
   const sandbox = { window: {} };
@@ -139,12 +147,25 @@ function validateCaseRecord(category, record, index) {
   if (!['confirmed-final', 'unknown', 'not-final'].includes(record.finality)) {
     errors.push(`${location}: finality 必須標示裁判終局狀態`);
   }
+  if (record.finality === 'unknown') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(record.finalityCheckedAt || '')) {
+      errors.push(`${location}: unknown 裁判必須記錄 finalityCheckedAt`);
+    }
+    if (record.finalityEvidenceReport !== 'docs/judgment-finality-followup-2026-07-26.json') {
+      errors.push(`${location}: unknown 裁判必須連結可重跑的後續查核證據`);
+    }
+    if (!record.finalityNote || !record.finalityNote.includes('未找到')) {
+      errors.push(`${location}: unknown 裁判必須說明未確認終局性的原因`);
+    }
+  }
 
   return errors;
 }
 
 function walk(directory, files = []) {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+  const entries = fs.readdirSync(directory, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+  for (const entry of entries) {
     if (entry.isDirectory() && SKIP_DIRS.has(entry.name)) continue;
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
@@ -160,10 +181,42 @@ function walk(directory, files = []) {
   return files;
 }
 
-function findHardcodedCaseNumbers() {
+async function loadSourceFiles() {
+  const files = walk(ROOT);
+  const loaded = new Array(files.length);
+  let nextIndex = 0;
+  let completed = 0;
+  let lastProgressAt = Date.now();
+  const workerCount = Math.min(16, files.length);
+
+  console.error(`[verify-cases] 讀取 ${files.length} 個 HTML/JS 來源檔…`);
+
+  async function worker() {
+    while (nextIndex < files.length) {
+      const index = nextIndex++;
+      const file = files[index];
+      loaded[index] = {
+        file,
+        source: await fs.promises.readFile(file, 'utf8'),
+      };
+      completed++;
+
+      const now = Date.now();
+      if (completed === files.length || now - lastProgressAt >= 5_000) {
+        console.error(`[verify-cases] 已讀取 ${completed}/${files.length} 個來源檔`);
+        lastProgressAt = now;
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+  return loaded;
+}
+
+function findHardcodedCaseNumbers(sourceFiles) {
   const findings = [];
-  for (const file of walk(ROOT)) {
-    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  for (const { file, source } of sourceFiles) {
+    const lines = source.split(/\r?\n/);
     lines.forEach((line, index) => {
       const matches = line.match(CASE_NUMBER_PATTERN) || [];
       for (const caseNo of matches) {
@@ -277,12 +330,13 @@ function isBareCitationPartOfFullCitation(line, index) {
   return new RegExp(`(${LAW_NAME_PATTERN})\\s*$`, 'u').test(before);
 }
 
-function findLegalCitations() {
+function findLegalCitations(sourceFiles) {
   const findings = [];
   const seen = new Set();
 
-  for (const file of walk(ROOT)) {
-    const source = fs.readFileSync(file, 'utf8').replace(/&sect;/g, '§');
+  for (const sourceFile of sourceFiles) {
+    const { file } = sourceFile;
+    const source = sourceFile.source.replace(/&sect;/g, '§');
     for (const match of source.matchAll(LAW_CITATION_PATTERN)) {
       const [, lawName, token] = match;
       collectLawCitation(findings, lawName, token, file, source, match.index);
@@ -348,6 +402,9 @@ async function verifyLegalCitations(citations, lookupLaw, offline) {
     if (result.error) {
       const first = occurrences[0];
       errors.push(`${first.file}:${first.line} 法條「${article}」未通過 AVS 官方法規驗證：${result.error}`);
+    } else if (/^[（(]刪除[）)]$/.test((result.text || '').trim())) {
+      const first = occurrences[0];
+      errors.push(`${first.file}:${first.line} 法條「${article}」是官方資料庫中的刪除條文，不得作為現行法依據`);
     }
   }
 
@@ -409,6 +466,18 @@ function verifyRendererGate() {
 }
 
 async function main() {
+  if (!fs.existsSync(FINALITY_EVIDENCE_FILE)) {
+    throw new Error(`缺少裁判終局性查核證據：${FINALITY_EVIDENCE_FILE}`);
+  }
+  const finalityEvidence = JSON.parse(fs.readFileSync(FINALITY_EVIDENCE_FILE, 'utf8'));
+  if (
+    finalityEvidence.source !== '司法院裁判書系統' ||
+    !Array.isArray(finalityEvidence.cases) ||
+    finalityEvidence.cases.length !== 3 ||
+    finalityEvidence.cases.some((item) => item.finality !== 'unresolved')
+  ) {
+    throw new Error('裁判終局性查核證據格式或 unresolved 邊界不符');
+  }
   const database = loadCaseDatabase();
   const validationErrors = [];
   const citations = [];
@@ -424,8 +493,9 @@ async function main() {
     });
   }
 
-  const hardcodedCases = findHardcodedCaseNumbers();
-  const legalCitations = findLegalCitations();
+  const sourceFiles = await loadSourceFiles();
+  const hardcodedCases = findHardcodedCaseNumbers(sourceFiles);
+  const legalCitations = findLegalCitations(sourceFiles);
   let rendererError = null;
   try {
     verifyRendererGate();
@@ -433,8 +503,12 @@ async function main() {
     rendererError = error;
   }
 
-  const { verifyJudgmentCitations } = await import('avs/judgment-registry');
-  const { lookupLaw } = await import('avs/law-registry');
+  const { verifyJudgmentCitations } = await import(
+    avsImport('avs/judgment-registry', 'src/judgment-registry/index.js')
+  );
+  const { lookupLaw } = await import(
+    avsImport('avs/law-registry', 'src/law-registry/fetch-law.js')
+  );
   const offline = !process.argv.includes('--refresh');
   const avsReport = await verifyJudgmentCitations(citations, {
     offline,

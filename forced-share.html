@@ -7,14 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>特留分侵害試算｜InheritancePro</title>
-<meta name="twitter:description" content="民法§1223特留分侵害計算工具，依繼承人組成計算特留分比例，判斷遺囑或生前贈與是否侵害特留分，計算可追索金額。InheritancePro。">
-<meta name="description" content="民法§1223特留分侵害計算工具，依繼承人組成計算特留分比例，判斷遺囑或生前贈與是否侵害特留分，計算可追索金額。InheritancePro。">
+<title>特留分基礎與假設情境試算｜InheritancePro</title>
+<meta name="twitter:description" content="依民法第1223條、第1224條整理特留分比例與假設分配差額；不判定侵害、扣減對象或可追索金額。">
+<meta name="description" content="依民法第1223條、第1224條整理特留分比例與假設分配差額；實際遺囑、贈與、債務與分配資料未核實，本頁不判定侵害或可追索金額。">
 <meta name="keywords" content="特留分,特留分侵害,民法1223,遺囑侵害特留分,特留分計算,扣減權">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
-<meta property="og:title" content="特留分侵害試算｜InheritancePro">
-<meta property="og:description" content="依民法§1223逐人計算特留分，判斷遺囑或生前贈與是否構成侵害，估算可主張金額。">
+<meta property="og:title" content="特留分基礎與假設情境試算｜InheritancePro">
+<meta property="og:description" content="依民法第1223條、第1224條整理特留分基礎，不作侵害或追索結論。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/forced-share.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="400">
 <meta property="og:image:height" content="400">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="特留分侵害試算｜InheritancePro">
+<meta name="twitter:title" content="特留分基礎與假設情境試算｜InheritancePro">
 <link rel="canonical" href="https://inheritance.choulegal.com/forced-share.html">
 <link rel="stylesheet" href="css/tool-page.css">
 <script src="js/pdf-export.js"></script>
@@ -33,9 +33,9 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "特留分侵害試算",
+    "name": "特留分基礎與假設情境試算",
     "alternateName": "特留分計算工具｜InheritancePro",
-    "description": "依民法§1223計算特留分比例，依繼承人組成判斷遺囑或生前贈與是否侵害特留分，並試算可追索金額。免費使用。",
+    "description": "依民法第1223條、第1224條整理特留分比例與假設分配差額，不判定侵害、扣減對象或可追索金額。",
     "url": "https://inheritance.choulegal.com/forced-share.html",
     "applicationCategory": "FinanceApplication",
     "applicationSubCategory": "民法財產權計算工具",
@@ -51,12 +51,12 @@
     "featureList": [
       "民法§1223 特留分比例計算",
       "依繼承人組成自動分配應繼分",
-      "遺囑/生前贈與侵害判定",
-      "扣減權追索金額試算"
+      "依使用者輸入整理假設分配",
+      "清楚標示未核實債務、遺囑及贈與的判斷邊界"
     ],
     "publisher": {
-      "@type": "Organization",
-      "name": "周全法律科技 ChouLegal",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com"
     }
   },
@@ -73,7 +73,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "特留分侵害試算",
+        "name": "特留分基礎與假設情境試算",
         "item": "https://inheritance.choulegal.com/forced-share.html"
       }
     ]
@@ -102,12 +102,25 @@
 <script src="js/supabase-config.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
-    <div class="page-sub">特留分侵害試算 · §1223</div>
+    <div class="page-sub">特留分基礎 · 民法第 1223 條</div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
     <a class="home-link" href="index.html">← 首頁</a>
@@ -115,9 +128,9 @@
   </div>
 </header>
 
-<main>
-  <h1>特留分侵害試算</h1>
-  <p class="subtitle">依民法§1223計算各繼承人特留分，判斷遺囑或生前贈與是否構成侵害，估算可主張之追索金額。</p>
+<main id="main-content">
+  <h1>特留分基礎與假設情境試算</h1>
+  <p class="subtitle">依民法第 1223 條整理比例，並依使用者輸入做假設分配比較。本頁不判定侵害、扣減對象或可追索金額。</p>
 
   <!-- A. 繼承人組成 -->
   <div class="card">
@@ -156,6 +169,10 @@
       <input type="number" id="addBackGifts" placeholder="0" min="0" max="9999999999" oninput="autoCalc()">
     </div>
     <div class="input-group">
+      <label for="estateDebts">應從計算基礎扣除的債務<span class="label-hint">元；僅填入已有資料支持、經你確認的金額</span></label>
+      <input type="number" id="estateDebts" placeholder="0" min="0" max="9999999999" oninput="autoCalc()">
+    </div>
+    <div class="input-group">
       <label for="willedToHeirs">遺囑指定給特定繼承人之金額<span class="label-hint" style="color:#b03030"><strong>⚠ 本欄僅作紀錄，不進入自動計算</strong>（工具未問指定對象，無法正確分配；如需精算請諮詢律師）</span></label>
       <input type="number" id="willedToHeirs" placeholder="0" min="0" max="9999999999" oninput="autoCalc()">
     </div>
@@ -165,13 +182,14 @@
     </div>
   </div>
 
-  <button class="calc-btn" onclick="calculate()">計算特留分侵害</button>
+  <button class="calc-btn" onclick="calculate()">計算特留分基礎與假設差額</button>
 
   <div id="results">
     <div class="result-card">
       <div class="result-title">計算基礎</div>
       <div class="summary-row"><span class="lbl">遺產總額</span><span class="val" id="r-gross">—</span></div>
       <div class="summary-row"><span class="lbl">加計生前贈與</span><span class="val" id="r-addback">—</span></div>
+      <div class="summary-row"><span class="lbl">扣除輸入債務</span><span class="val" id="r-debts">—</span></div>
       <div class="summary-row"><span class="lbl" style="color:#fff;font-weight:500">計算基礎合計</span><span class="val gold" id="r-base">—</span></div>
     </div>
 
@@ -184,8 +202,8 @@
             <th>應繼分</th>
             <th>特留分</th>
             <th>特留分金額</th>
-            <th>實際可得</th>
-            <th>侵害金額</th>
+            <th>假設可得</th>
+            <th>假設差額</th>
           </tr>
         </thead>
         <tbody id="heirTableBody"></tbody>
@@ -193,12 +211,12 @@
     </div>
 
     <div class="result-card">
-      <div class="result-title">侵害總結</div>
+      <div class="result-title">假設情境摘要</div>
       <div id="summaryContent"></div>
     </div>
 
     <div class="law-note">
-      <strong>法律依據：</strong>§1223（特留分比例）、§1224（特留分之算定）、§1225（特留分被侵害時之扣減權）；生前特種贈與加回依§1173（因結婚、分居、營業所受之贈與應於繼承時歸入應繼遺產）。扣減權行使期限民法未明文，實務及學說分別援用民法§1146（繼承回復請求權，2 年／10 年）或民法§197 之 2（侵權行為請求權，2 年／10 年），見解分歧，實際請諮詢律師。<br><span style="color:#aaa;font-size:11px">⚠️ 注意：§1148-1（繼承人於繼承前 2 年內受贈視為所得遺產）僅適用於<strong>限定繼承責任範圍</strong>之計算，<strong>不是</strong>特留分加回條款，請勿混用。</span>
+      <strong>法律依據：</strong><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=1223" target="_blank" rel="noopener noreferrer">民法第 1223 條</a>（特留分比例）、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=1224" target="_blank" rel="noopener noreferrer">民法第 1224 條</a>（由第 1173 條算定的應繼財產除去債務額）、民法第 1225 條（遺贈致不足時的扣減）。官方條文核對日：2026-07-26。民法沒有在第 1225 條寫入可套用所有爭議的統一期限，本頁不顯示固定 2 年／10 年倒數。<br><span style="color:#aaa;font-size:11px">⚠️ 注意：民法第 1148-1 條是繼承債務清償責任範圍規定，不是特留分加回公式。</span>
     </div>
     <div class="law-note" style="background:#fff8e1;border-left:3px solid #d4691e;padding:12px 14px;margin-top:8px;font-size:12px;line-height:1.7">
       <strong>⚠️ 計算假設（請詳讀）</strong>：本工具以「遺贈先扣，剩餘按應繼分公平分配」為計算邏輯。若遺囑對<strong>特定繼承人超額指定</strong>（如：兩子女但遺囑把 80% 給長子），本工具無法辨識指定對象，計算結果可能<strong>未反映被超額指定者以外的繼承人實際情形</strong>。遇此情境：請先算出「若無遺囑」各人應繼分，再比對實際分配差額。建議委請律師試算。
@@ -213,6 +231,10 @@
     <div data-law-basis style="margin-top:24px"
          data-formula-ids="core-inheritance.inheritance.calcReservedPortion,core-inheritance.inheritance.calcShares,core-inheritance.inheritance.heirOrder"></div>
   </div>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script src="js/law-basis.js" defer></script>
@@ -309,9 +331,10 @@
   function calculate(silent = false) {
     const gross = sanitizeNum(getVal('grossEstate'));
     const addBack = sanitizeNum(getVal('addBackGifts'));
+    const debts = sanitizeNum(getVal('estateDebts'));
     const willedToHeirs = sanitizeNum(getVal('willedToHeirs'));
     const willedToThird = sanitizeNum(getVal('willedToThird'));
-    const base = gross + addBack;
+    const base = Math.max(0, gross + addBack - debts);
 
     const heirs = computeHeirs();
     if (heirs.length === 0) { alert('請至少選擇一位繼承人'); return; }
@@ -319,6 +342,7 @@
     document.getElementById('results').style.display = 'block';
     document.getElementById('r-gross').textContent = FMT(gross);
     document.getElementById('r-addback').textContent = addBack > 0 ? '+ ' + FMT(addBack) : '—';
+    document.getElementById('r-debts').textContent = debts > 0 ? '− ' + FMT(debts) : '—';
     document.getElementById('r-base').textContent = FMT(base);
 
     // Total deviated from normal distribution (遺囑給第三人 + 特定繼承人過多)
@@ -366,17 +390,15 @@
     const summaryEl = document.getElementById('summaryContent');
     if (totalInfringement > 0) {
       summaryEl.innerHTML = `
-        <div class="summary-row"><span class="lbl">特留分侵害總金額</span><span class="val red">${FMT(totalInfringement)}</span></div>
+        <div class="summary-row"><span class="lbl">本假設下的差額合計</span><span class="val red">${FMT(totalInfringement)}</span></div>
         <div class="summary-row"><span class="lbl">遺囑贈予第三人</span><span class="val">${FMT(willedToThird)}</span></div>
         <div class="action-box">
-          <strong>⚠ 建議行動</strong><br>
-          受侵害之繼承人可依§1225行使<strong>扣減權</strong>，向受遺贈人或特定繼承人請求返還侵害金額。<br>
-          期限：知悉後 <strong>2年</strong> 或繼承開始後 <strong>10年</strong>，擇一先到期者為準。<br>
-          可先向受遺贈人行使，不足再向特定繼承人請求。
+          <strong>⚠ 不是侵害結論</strong><br>
+          這個差額只來自「第三人遺贈先扣、其餘按法定應繼分分配」的假設。實際遺囑內容、受遺贈人、指定應繼分、債務及第 1173 條加計範圍都會改變結果；主張民法第 1225 條前須逐項核對。
         </div>`;
     } else {
       summaryEl.innerHTML = `
-        <div class="no-infringement">✓ 未發現特留分侵害<br><span style="font-size:12px;opacity:0.8">各繼承人實際所得均達特留分標準</span></div>`;
+        <div class="no-infringement">此簡化假設未出現差額<br><span style="font-size:12px;opacity:0.8">不代表實際個案沒有特留分爭議</span></div>`;
     }
 
     if (!silent) document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -385,7 +407,7 @@
   async function downloadPDF() {
     const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
     const resultsHTML = document.getElementById('results').innerHTML;
-    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">特留分侵害計算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
+    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 情境報告</title><style>@import url('__PROT_19__');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">特留分基礎與假設情境</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告只重現輸入情境，不是侵害、扣減對象或可追索金額之法律結論。</div></div><script defer src="js/coffee-button.js"><\/script>
 </body></html>`;
     exportPDF(html, 'InheritancePro-特留分');
   }

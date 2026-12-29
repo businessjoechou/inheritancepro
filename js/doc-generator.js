@@ -23,6 +23,7 @@
   if (window.DocGen) return;
 
   var STYLE_ID = 'dg-style';
+  var dialogSequence = 0;
   function injectStyle() {
     if (document.getElementById(STYLE_ID)) return;
     var css = [
@@ -33,11 +34,11 @@
       '.dg-trigger:hover{filter:brightness(1.08)}.dg-trigger:active{transform:translateY(1px)}',
       '.dg-trigger .dg-ic{font-size:16px;line-height:1}',
       '.dg-dialog{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;',
-      'width:min(680px,94vw);max-height:90vh;border:1.5px solid var(--border-2,#3a4768);',
+      'width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1.5px solid var(--border-2,#3a4768);',
       'border-radius:var(--radius-lg,14px);padding:0;background:var(--card,#1a2233);color:var(--paper,#eef2f8);',
       'overflow:hidden}',
       '.dg-dialog::backdrop{background:rgba(8,12,20,.62);}',
-      '.dg-wrap{display:flex;flex-direction:column;max-height:90vh}',
+      '.dg-wrap{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);min-width:0}',
       '.dg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;',
       'padding:20px 24px 14px;border-bottom:1px solid var(--border,#2a3550)}',
       ".dg-head h3{margin:0;font-family:var(--font-serif,serif);font-size:19px;color:var(--paper,#eef2f8)}",
@@ -135,6 +136,7 @@
   function create(config) {
     injectStyle();
     var dialog = null;
+    var returnFocus = null;
 
     function buildDialog(prefill) {
       var vals = prefill || {};
@@ -230,24 +232,30 @@
       if (variantSel) variantSel.addEventListener('change', function () { out.innerHTML = ''; });
 
       var closeBtn = el('button', { class: 'dg-x', type: 'button', 'aria-label': '關閉', html: '&times;' });
+      var titleId = 'dg-title-' + (++dialogSequence);
       var head = el('div', { class: 'dg-head' }, [
         el('div', {}, [
-          el('h3', { text: '產生' + (config.docLabel || '文件') }),
+          el('h3', { id: titleId, text: '產生' + (config.docLabel || '文件') }),
           el('p', { text: config.subtitle || '填寫資料後產生，可複製／下載／列印，再到郵局辦理。' }),
         ]),
         closeBtn,
       ]);
       var actions = el('div', { class: 'dg-actions' }, [genBtn]);
       var wrap = el('div', { class: 'dg-wrap' }, [head, body, actions]);
-      var dlg = el('dialog', { class: 'dg-dialog' }, [wrap]);
+      var dlg = el('dialog', { class: 'dg-dialog', 'aria-labelledby': titleId }, [wrap]);
       closeBtn.addEventListener('click', function () { dlg.close(); });
-      dlg.addEventListener('close', function () { dlg.remove(); });
+      dlg.addEventListener('close', function () {
+        dlg.remove();
+        if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+        returnFocus = null;
+      });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       return dlg;
     }
 
     function open(prefill) {
       if (dialog) { dialog.close(); }
+      returnFocus = document.activeElement;
       dialog = buildDialog(prefill);
       document.body.appendChild(dialog);
       dialog.showModal();
@@ -256,7 +264,7 @@
     function mountButton(container, getPrefill, label) {
       if (!container) return;
       var btn = el('button', { class: 'dg-trigger', type: 'button' }, [
-        el('span', { class: 'dg-ic', html: '&#9993;' }),
+        el('span', { class: 'dg-ic', html: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>' }),
         el('span', { text: label || ('生成' + (config.docLabel || '文件') + '（可複製到郵局辦理）') }),
       ]);
       btn.addEventListener('click', function () {

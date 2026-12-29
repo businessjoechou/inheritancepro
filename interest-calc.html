@@ -8,13 +8,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>法定利率利息計算器｜InheritancePro</title>
-<meta name="twitter:description" content="中華民國法定利率利息計算工具，依民法§203年利率5%，計算損害賠償、借貸糾紛自請求日或起訴日起算之利息金額。InheritancePro。">
-<meta name="description" content="中華民國法定利率利息計算工具，依民法§203年利率5%，計算損害賠償、借貸糾紛自請求日或起訴日起算之利息金額。InheritancePro。">
+<meta name="twitter:description" content="依民法第203條年利率5%或使用者輸入的利率，試算指定日期區間的單利；不自動判斷法律上的利率與起算日。">
+<meta name="description" content="依民法第203條年利率5%或使用者輸入的利率，試算指定日期區間的單利；不自動判斷法律上的利率與起算日。">
 <meta name="keywords" content="法定利率,利息計算,年利率5%,民法203,損害賠償利息,遲延利息">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="法定利率利息計算器｜InheritancePro">
-<meta property="og:description" content="依民法§203年利率5%計算損害賠償、借貸糾紛自請求日或起訴日起算之利息金額，含逐年明細。">
+<meta property="og:description" content="按使用者確認的本金、利率與日期區間進行單利試算，含逐年明細。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/interest-calc.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -46,12 +46,12 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "如何計算法定利率（年息 5%）利息金額",
-  "description": "依民法§203 法定利率年息 5%，計算自起算日（起訴日／請求日／事故日）至終止日之利息金額。",
+  "description": "依民法第203條法定利率年息5%或使用者輸入利率，按使用者確認的起算日與終止日進行單利試算。",
   "step": [
-    {"@type": "HowToStep", "position": 1, "name": "輸入本金與選擇利率類型", "text": "填入本金金額。利率預設為法定利率 5%（§203），亦可切換為自訂利率。約定利率超過年利率 16%（§205）時，工具會提示超過部分不得請求。"},
-    {"@type": "HowToStep", "position": 2, "name": "選擇起算日與終止日", "text": "起算日可選起訴日（最常用，自起訴狀繕本送達被告翌日起算）、請求日（須有書面催告證明）、事故發生日或自訂；終止日預設為今日。"},
-    {"@type": "HowToStep", "position": 3, "name": "選擇單利或複利計算方式", "text": "法院損害賠償實務以單利為標準計算方式，採「本金 × 年利率 × 天數 ÷ 365」。複利僅供參考，實務不採。"},
-    {"@type": "HowToStep", "position": 4, "name": "查看利息金額與逐年明細", "text": "系統顯示利息金額、本利合計與最多 10 年逐年累計明細，可作為訴之聲明利息計算依據。"}
+    {"@type": "HowToStep", "position": 1, "name": "輸入本金與選擇利率類型", "text": "填入本金金額。利率預設為民法第203條的一般法定利率5%，亦可切換為自訂利率。一般約定利率超過年利率16%時，工具依民法第205條將試算值上限設為16%；修法前法律關係或特別法仍須另行確認。"},
+    {"@type": "HowToStep", "position": 2, "name": "自行確認起算日與終止日", "text": "依契約到期、催告到達、催告所定期限、訴狀送達或其他法律依據填入日期。工具不把起訴日、請求日或事故日自動認定為利息起算日。"},
+    {"@type": "HowToStep", "position": 3, "name": "以單利試算", "text": "本工具採「本金×年利率×日曆日差÷365」單利試算。民法第207條的利息滾入原本例外涉及書面約定、利息遲付期間、催告與商業習慣，本工具未蒐集必要事實，因此不提供複利試算。"},
+    {"@type": "HowToStep", "position": 4, "name": "查看算術結果", "text": "系統顯示利息、本利合計與最多10年的逐年明細。結果只是算術整理，不等於法院認定的本金、利率、起算日或可請求金額。"}
   ]
 }
 </script>
@@ -60,13 +60,13 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "法定利率是多少？依據哪一條？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§203，應付利息之債務，其利率未經約定，亦無法律可據者，週年利率為 5%（百分之五）。此即所謂「法定利率」，適用於損害賠償、借貸糾紛、債務不履行等多數民事案件之利息計算基礎。實務上裁判主文「按年息 5% 計算之利息」即源於此。"}},
-    {"@type": "Question", "name": "約定利率最高可以多少？超過會怎樣？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§205（2021/1/20 修正後），約定利率超過週年 16% 者，超過部分之約定無效。本工具於自訂利率超過 16% 時會提示警告。修法前舊條文上限為 20%，舊案件適用舊法。另地下錢莊年息常超過此標準，超過部分不得請求，且可能涉及刑法§344 重利罪。"}},
-    {"@type": "Question", "name": "損害賠償的利息從什麼時候起算？", "acceptedAnswer": {"@type": "Answer", "text": "侵權行為損害賠償係屬「未定期限之債」，依民法§229 第 2 項，債權人得催告債務人為給付，債務人於催告期間屆滿時起負遲延責任；經債權人起訴而送達訴狀者，與催告有同一效力。實務上利息通常自「起訴狀繕本送達被告翌日」起算，亦得依個案以債權人催告日或知悉損害日為起算點。訴之聲明應明確記載起算日及年利率。"}},
-    {"@type": "Question", "name": "遲延利息和法定利率有什麼關係？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§233 第 1 項，遲延之債務以支付金錢為標的者，債權人得請求依法定利率計算之遲延利息；但約定利率較高者，仍從其約定利率。同條第 2 項規定：對於利息，無須支付遲延利息（即「複利禁止」原則，避免利上加利）。第 3 項另規定，前二項情形，債權人證明有其他損害者，並得請求賠償。"}},
-    {"@type": "Question", "name": "單利和複利哪個對？法院實務怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "法院民事判決一律採「單利」計算遲延利息：利息 = 本金 × 年利率 × 天數 ÷ 365。複利（利上加利）為民法§233 第 2 項所禁止，僅在當事人有特別合意（如商業放款）且符合法令規定時才可能適用。本工具預設單利並標示為「法院標準」，複利選項僅供參考、不應直接用於訴之聲明。"}},
-    {"@type": "Question", "name": "本工具的計算結果可以直接寫進訴之聲明嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可作為計算依據參考，但訴之聲明的標準格式為：「被告應給付原告新台幣○元，及自民國○年○月○日起至清償日止，按年息 5% 計算之利息。」訴之聲明不需自行算到清償日，只需載明利率與起算日，由法院於判決確定後或執行時換算。本工具產出的利息金額僅供您評估訴訟標的價值與裁判費（依民事訴訟費用法）之用。"}},
-    {"@type": "Question", "name": "請求權時效會影響利息計算嗎？", "acceptedAnswer": {"@type": "Answer", "text": "會。利息為定期給付之債，依民法§126，5 年間不行使而消滅（即「利息 5 年時效」）。意即請求過去利息時，超過起訴日起算前 5 年部分可能因時效消滅而無法請求。若對造提出時效抗辯，法院僅會判給訴前 5 年內之利息。本工具不自動套用時效限制，請依個案情況自行截算。"}}
+    {"@type": "Question", "name": "法定利率是多少？依據哪一條？", "acceptedAnswer": {"@type": "Answer", "text": "民法第203條規定，應付利息之債務若利率未經約定、也無法律可據，週年利率為5%。個案若有有效約定或特別法規定，不能直接套用5%。"}},
+    {"@type": "Question", "name": "約定利率最高可以多少？超過會怎樣？", "acceptedAnswer": {"@type": "Answer", "text": "民法第205條規定，約定利率超過週年16%者，超過部分之約定無效。本工具對高於16%的輸入只以16%試算；修法前法律關係或其他特別規定仍須另外確認。"}},
+    {"@type": "Question", "name": "損害賠償的利息從什麼時候起算？", "acceptedAnswer": {"@type": "Answer", "text": "不能只憑事故日或起訴日決定。民法第229條區分有確定期限、無確定期限且經催告、催告另定期限，以及訴狀或支付命令送達等情形。請依契約、催告內容、實際送達日期與個案法律依據確認後，再把日期輸入本工具。"}},
+    {"@type": "Question", "name": "遲延利息和法定利率有什麼關係？", "acceptedAnswer": {"@type": "Answer", "text": "民法第233條規定，遲延的金錢債務得請求依法定利率計算的遲延利息；約定利率較高者，仍從其約定利率。該條也規定對於利息無須支付遲延利息，並保留證明其他損害時的賠償請求。"}},
+    {"@type": "Question", "name": "為什麼本工具只提供單利？", "acceptedAnswer": {"@type": "Answer", "text": "民法第207條原則上禁止利息滾入原本再生利息，但對書面約定、利息遲付逾一年、催告不清償及商業習慣設有條件或例外。本工具未蒐集這些必要事實，因此只提供單利試算。"}},
+    {"@type": "Question", "name": "本工具的計算結果可以直接寫進訴之聲明嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不應直接套用。本工具未核對本金、請求權、遲延責任、利率或起算日；訴之聲明內容應依個案資料與程序需求撰寫。本頁不提供可直接套用的訴之聲明格式。"}},
+    {"@type": "Question", "name": "請求權時效會影響利息計算嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可能會。民法第126條規定利息等一年或不及一年定期給付債權的五年時效，但起算、中斷、重行起算及抗辯仍須依個案確認。本工具不自動刪除任何期間，也不判定時效是否完成。"}}
   ]
 }
 </script>
@@ -120,10 +120,23 @@
 <script src="js/supabase-config.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">法定利率利息計算器</div>
   </a>
@@ -133,31 +146,31 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <h1>法定利率利息計算器</h1>
-  <p class="subtitle">依民法§203年利率5%，計算損害賠償、借貸糾紛自請求日或起訴日起算之利息金額，支援單利與複利，含逐年明細。</p>
+  <p class="subtitle">依民法第203條年利率5%或自訂利率，按使用者確認的日期區間進行單利試算；本頁不自動判斷個案利率、起算日或可請求範圍。</p>
 
   <!-- A. 本金與利率 -->
   <div class="card">
     <div class="section-title">A · 本金與利率</div>
     <div class="input-group">
-      <label>本金金額<span class="label-hint">元</span></label>
+      <label for="principal">本金金額<span class="label-hint">元</span></label>
       <input type="number" id="principal" placeholder="0" min="0" oninput="autoCalc()">
     </div>
     <div class="input-group">
       <label>利率類型</label>
       <div class="rate-toggle">
-        <button class="rate-toggle-btn active" onclick="setRateType('statutory')" id="rt-statutory">法定利率 5%（§203）</button>
+        <button class="rate-toggle-btn active" onclick="setRateType('statutory')" id="rt-statutory">一般法定利率 5%（民法第203條）</button>
         <button class="rate-toggle-btn" onclick="setRateType('custom')" id="rt-custom">自訂利率</button>
       </div>
     </div>
     <div class="input-group" id="custom-rate-group" style="display:none">
-      <label>自訂年利率<span class="label-hint">%</span></label>
+      <label for="customRate">自訂年利率<span class="label-hint">%</span></label>
       <input type="number" id="customRate" placeholder="5" min="0" max="200" step="0.01" oninput="autoCalc(); checkRate()">
-      <div id="rateWarning" style="display:none;color:#c0392b;font-size:12px;margin-top:4px">⚠️ 超過民法第205條法定上限（年利率16%），超過部分不得請求</div>
+      <div id="rateWarning" style="display:none;color:#c0392b;font-size:12px;margin-top:4px">已依民法第205條排除超過年利率16%的部分，本次以16%試算。</div>
     </div>
     <div class="input-group" id="display-rate-group">
-      <label>適用年利率</label>
+      <label for="displayRate">適用年利率</label>
       <input type="number" id="displayRate" value="5" readonly>
     </div>
   </div>
@@ -168,19 +181,20 @@
     <div class="input-group">
       <label>起算日</label>
       <div class="preset-btns" id="start-presets">
-        <button class="preset-btn" onclick="setStartPreset('lawsuit')" id="sp-lawsuit">起訴日</button>
-        <button class="preset-btn" onclick="setStartPreset('demand')" id="sp-demand">請求日</button>
-        <button class="preset-btn" onclick="setStartPreset('accident')" id="sp-accident">事故發生日</button>
-        <button class="preset-btn active" onclick="setStartPreset('custom')" id="sp-custom">自訂</button>
+        <button class="preset-btn" onclick="setStartPreset('lawsuit')" id="sp-lawsuit">訴狀送達翌日</button>
+        <button class="preset-btn" onclick="setStartPreset('demand')" id="sp-demand">催告期限屆滿翌日</button>
+        <button class="preset-btn" onclick="setStartPreset('accident')" id="sp-accident">契約到期翌日</button>
+        <button class="preset-btn active" onclick="setStartPreset('custom')" id="sp-custom">其他已確認日期</button>
       </div>
-      <input type="date" id="startDate" oninput="onDateChange()">
+      <input type="date" id="startDate" aria-label="利息起算日" oninput="onDateChange()">
+      <div class="date-info">按鈕只是資料標籤，點選後仍請輸入實際日期；本頁不代查送達、催告或到期日。</div>
     </div>
     <div class="input-group">
       <label>終止日</label>
       <div class="preset-btns">
         <button class="preset-btn active" onclick="setEndToday()" id="ep-today">今日</button>
       </div>
-      <input type="date" id="endDate" oninput="onDateChange()">
+      <input type="date" id="endDate" aria-label="利息截止日" oninput="onDateChange()">
     </div>
     <div class="date-info" id="date-info">計算期間：— 天（— 年）</div>
   </div>
@@ -189,14 +203,9 @@
   <div class="card">
     <div class="section-title">C · 計算方式</div>
     <div class="method-toggle">
-      <button class="method-toggle-btn active" onclick="setMethod('simple')" id="m-simple">
-        單利（法院標準）
-      </button>
-      <button class="method-toggle-btn" onclick="setMethod('compound')" id="m-compound">
-        複利
-      </button>
+      <button class="method-toggle-btn active" type="button" id="m-simple">單利試算</button>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6">單利為法院損害賠償計算之標準方式。複利僅供參考。</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6">民法第207條的例外須檢查書面約定、逾期期間、催告及商業習慣。本工具未蒐集這些事實，因此不提供利息滾入原本的試算。</p>
   </div>
 
   <button class="calc-btn" onclick="calculate()">計算利息</button>
@@ -250,18 +259,18 @@
     <div style="background:#eef3fa;border:1.5px solid #3a5a80;border-radius:12px;padding:16px 20px;margin-top:16px">
       <div style="font-size:12px;font-weight:700;color:#1a3a5c;margin-bottom:8px;letter-spacing:0.04em">📋 請求利息時要知道的事</div>
       <div style="font-size:12px;color:#1a2a3a;line-height:1.9">
-        <strong>利息從哪天開始算（§233）：</strong>如果是打官司求償，利息通常從<em>法院把起訴狀送達對方的隔天</em>開始算；也可能依判決以其他日期為準，起訴時要在訴之聲明裡寫清楚。<br>
-        <strong>遲延利息（§233）：</strong>對方遲遲不付錢時，您可以要求遲延利息；就算原本約定的利率比法定利率低，仍可以按法定利率（年息 5%）請求。<br>
-        <strong>起訴時怎麼寫：</strong>訴之聲明的利息部分通常寫成：「被告應給付原告新台幣○元，及自民國○年○月○日起至清償日止，按年息5%計算之利息。」<br>
+        <strong>利息從哪天開始：</strong>民法第229條會依有無確定期限、催告及訴狀或支付命令送達而異；事故日、起訴日或請求日都不能不經核對直接套用。<br>
+        <strong>遲延利息：</strong>民法第233條規範金錢債務的遲延利息；是否已負遲延責任、適用法定或約定利率，仍須先確認。<br>
+        <strong>起訴文件：</strong>本金、利率與起算日必須依個案資料填寫；本頁不提供可直接套用的訴之聲明結論。<br>
         <strong>注意：</strong>打官司的費用（裁判費、律師費）是另外計算的，不包含在本試算結果中。
       </div>
       <div style="font-size:11px;color:#999;margin-top:6px">
-        提示：「自起訴狀繕本送達翌日」是法院最常用的利息起算日；如果您選「自催告翌日」，要有書面催告的證明（例如存證信函）。
+        提示：請保存契約、催告內容與送達證明；若催告另定給付期限，還須核對該期限何時屆滿。
       </div>
     </div>
 
     <div class="law-note">
-      <strong>法律依據：</strong>民法§203（法定利率年息5%）、§233（遲延利息）。本工具採簡單日計算（天數÷365×本金×利率），法院實務或採不同計算基礎，僅供參考。
+      <strong>法律依據：</strong><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=203" target="_blank" rel="noopener">民法第203條</a>（利率未約定且無法律可據時，週年利率5%）、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=205" target="_blank" rel="noopener">第205條</a>（一般約定利率上限）、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=207" target="_blank" rel="noopener">第207條</a>（利息滾入原本）、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=229" target="_blank" rel="noopener">第229條</a>（遲延起點）、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=233" target="_blank" rel="noopener">第233條</a>（遲延利息）。本工具採「日曆日差÷365×本金×利率」的算術約定，是否適用須另行確認。法源核對：2026-07-26；pcode B0000001。
     </div>
 
     <button class="calc-btn" onclick="downloadPDF()" style="margin-top:16px">↓ 匯出 PDF 報告</button>
@@ -270,10 +279,10 @@
   <section style="margin:32px auto 24px;padding:0 4px;max-width:680px">
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">使用步驟</div>
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
-      <li><strong>輸入本金與選擇利率類型：</strong>預設為法定利率 5%（§203），亦可切換自訂利率。超過 16% 會提示§205 上限警告。</li>
-      <li><strong>選擇起算日與終止日：</strong>起算日可選起訴日／請求日／事故發生日／自訂；終止日預設今日。</li>
-      <li><strong>選擇單利或複利：</strong>單利為法院標準（本金 × 年利率 × 天數 ÷ 365）；複利僅供參考，§233 II 禁止利上加利。</li>
-      <li><strong>查看利息明細：</strong>顯示利息金額、本利合計與最多 10 年逐年累計表，可作為訴之聲明利息計算依據。</li>
+      <li><strong>輸入本金與選擇利率類型：</strong>預設為民法第203條的一般法定利率5%，亦可切換自訂利率；輸入超過16%時，本工具依民法第205條只以16%試算。</li>
+      <li><strong>確認起算日與終止日：</strong>依契約、催告、送達或其他法律依據自行輸入實際日期；按鈕只標記資料來源，不代查日期。</li>
+      <li><strong>以單利試算：</strong>採本金×年利率×日曆日差÷365；涉及民法第207條例外時，請另行確認個案要件。</li>
+      <li><strong>查看利息明細：</strong>顯示算術利息、本利合計與最多10年的逐年明細，不代表法院認定。</li>
     </ol>
   </section>
 
@@ -282,49 +291,52 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">法定利率是多少？依據哪一條？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法§203，應付利息之債務，其利率未經約定，亦無法律可據者，週年利率為 5%。此即「法定利率」，適用於損害賠償、借貸糾紛、債務不履行等多數民事案件。實務上裁判主文「按年息 5% 計算之利息」即源於此。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法第203條規定，應付利息之債務若利率未經約定、也無法律可據，週年利率為5%。個案若有有效約定或特別法規定，不能直接套用5%。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">約定利率最高可以多少？超過會怎樣？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法§205（2021/1/20 修正後），約定利率超過週年 16% 者，超過部分之約定無效。本工具於自訂利率超過 16% 時會提示警告。修法前舊條文上限為 20%，舊案件適用舊法。地下錢莊年息常超過此標準，超過部分不得請求，且可能涉及刑法重利罪。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法第205條規定，約定利率超過週年16%者，超過部分之約定無效。本工具只以16%試算；修法前法律關係或特別規定仍須另外確認。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">損害賠償的利息從什麼時候起算？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">侵權行為損害賠償為「未定期限之債」，依民法§229 第 2 項，債權人得催告債務人為給付，債務人於催告期間屆滿時起負遲延責任；經債權人起訴而送達訴狀者，與催告有同一效力。實務上利息通常自「起訴狀繕本送達被告翌日」起算，亦得依個案以債權人催告日或知悉損害日為起算點。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不能只憑事故日或起訴日決定。民法第229條區分有確定期限、無確定期限且經催告、催告另定期限，以及訴狀或支付命令送達等情形。請依契約、催告內容、實際送達日期與個案法律依據確認。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">遲延利息和法定利率有什麼關係？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法§233 第 1 項，遲延之債務以支付金錢為標的者，債權人得請求依法定利率計算之遲延利息；但約定利率較高者，仍從其約定利率。同條第 2 項規定：對於利息，無須支付遲延利息（「複利禁止」原則）。第 3 項：債權人證明有其他損害者，並得請求賠償。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法第233條規定，遲延的金錢債務得請求依法定利率計算的遲延利息；約定利率較高者，仍從其約定利率。該條也規定對於利息無須支付遲延利息，並保留證明其他損害時的賠償請求。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">單利和複利哪個對？法院實務怎麼算？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">法院民事判決一律採「單利」計算遲延利息：利息 = 本金 × 年利率 × 天數 ÷ 365。複利為民法§233 第 2 項所禁止，僅在當事人有特別合意且符合法令規定時才可能適用。本工具預設單利並標示為「法院標準」，複利選項僅供參考、不應直接用於訴之聲明。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">為什麼本工具只提供單利？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">民法第207條原則上禁止利息滾入原本再生利息，但對書面約定、利息遲付逾一年、催告不清償及商業習慣設有條件或例外。本工具未蒐集必要事實，因此只提供單利試算。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">本工具的計算結果可以直接寫進訴之聲明嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">可作為計算依據參考，但訴之聲明標準格式為：「被告應給付原告新台幣○元，及自民國○年○月○日起至清償日止，按年息 5% 計算之利息。」訴之聲明不需自行算到清償日，只需載明利率與起算日，由法院於判決確定後或執行時換算。本工具產出之利息金額供評估訴訟標的價值與裁判費之用。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不應直接套用。本工具未核對本金、請求權、遲延責任、利率或起算日；訴之聲明內容應依個案資料與程序需求撰寫。</div>
     </div>
     <div style="padding:14px 0">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">請求權時效會影響利息計算嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">會。利息為定期給付之債，依民法§126，5 年間不行使而消滅（即「利息 5 年時效」）。意即請求過去利息時，超過起訴日起算前 5 年部分可能因時效消滅而無法請求。若對造提出時效抗辯，法院僅會判給訴前 5 年內之利息。本工具不自動套用時效限制，請依個案情況自行截算。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">可能會。民法第126條規定利息等一年或不及一年定期給付債權的五年時效，但起算、中斷、重行起算及抗辯仍須依個案確認。本工具不自動刪除任何期間，也不判定時效是否完成。</div>
     </div>
   </section>
 
   <!-- 即時：本計算依據條文 -->
   <div data-law-basis style="max-width:480px;margin:24px auto"
-       data-formula-ids="core-inheritance.interest.simpleInterest,core-inheritance.interest.compoundInterest"></div>
+       data-formula-ids="core-inheritance.interest.simpleInterest"></div>
   <script defer src="js/law-basis.js"></script>
 
   <div class="disclaimer" style="font-size:11px;color:#aaa;text-align:center;padding:16px 0;line-height:1.6">
     本工具計算結果僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。
   </div>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
   const FMT = v => '$ ' + Math.round(v).toLocaleString('zh-TW');
 
   let rateType = 'statutory';
-  let method = 'simple';
   let startPreset = 'custom';
 
   // Init dates
@@ -352,22 +364,14 @@
     autoCalc();
   }
 
-  function setMethod(m) {
-    method = m;
-    document.getElementById('m-simple').classList.toggle('active', m === 'simple');
-    document.getElementById('m-compound').classList.toggle('active', m === 'compound');
-    autoCalc();
-  }
-
   function setStartPreset(preset) {
     startPreset = preset;
     ['lawsuit','demand','accident','custom'].forEach(p => {
       document.getElementById('sp-' + p).classList.toggle('active', p === preset);
     });
     if (preset !== 'custom') {
-      const today = new Date();
-      document.getElementById('startDate').value = toDateStr(today);
       document.getElementById('startDate').setAttribute('data-preset', preset);
+      document.getElementById('startDate').focus();
     }
     updateDateInfo();
     autoCalc();
@@ -413,7 +417,7 @@
   function getRate() {
     if (rateType === 'statutory') return 5;
     const v = parseFloat(document.getElementById('customRate').value);
-    return isNaN(v) ? 5 : v;
+    return isNaN(v) ? 5 : Math.min(Math.max(v, 0), 16);
   }
 
   function checkRate() {
@@ -428,13 +432,7 @@
 
   function calcInterest(principal, ratePct, days) {
     const r = ratePct / 100;
-    if (method === 'simple') {
-      return principal * r * (days / 365);
-    } else {
-      // compound annual
-      const years = days / 365;
-      return principal * (Math.pow(1 + r, years) - 1);
-    }
+    return principal * r * (days / 365);
   }
 
   function calculate(silent = false) {
@@ -442,24 +440,24 @@
     const rate = getRate();
     const days = getDays();
 
+    const startVal = document.getElementById('startDate').value;
+    const endVal = document.getElementById('endDate').value;
     if (principal <= 0) { if (!silent) alert('請輸入本金金額'); return; }
+    if (!startVal || !endVal) { if (!silent) alert('請輸入已核對的起算日與終止日'); return; }
     if (days < 0) { if (!silent) alert('終止日不得早於起算日'); return; }
 
     const interest = calcInterest(principal, rate, days);
     const total = principal + interest;
     const years = days / 365;
 
-    const startVal = document.getElementById('startDate').value;
-    const endVal = document.getElementById('endDate').value;
-
-    const presetLabels = { lawsuit: '起訴日', demand: '請求日', accident: '事故發生日', custom: '' };
+    const presetLabels = { lawsuit: '訴狀送達翌日', demand: '催告期限屆滿翌日', accident: '契約到期翌日', custom: '' };
     const startLabel = startPreset !== 'custom' ? `（${presetLabels[startPreset]}）` : '';
 
     document.getElementById('results').style.display = 'block';
     document.getElementById('r-principal').textContent = FMT(principal);
     document.getElementById('r-rate').textContent = rate + '%';
     document.getElementById('r-period').textContent = `${startVal}${startLabel} → ${endVal}　${days.toLocaleString()} 天 / ${years.toFixed(4)} 年`;
-    document.getElementById('r-method').textContent = method === 'simple' ? '單利（Simple Interest）' : '複利（Compound Interest）';
+    document.getElementById('r-method').textContent = '單利（Simple Interest）';
     document.getElementById('r-interest').textContent = FMT(interest);
     document.getElementById('r-total').textContent = FMT(total);
 
@@ -504,7 +502,7 @@
   async function downloadPDF() {
     const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
     const resultsHTML = document.getElementById('results').innerHTML;
-    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">利息計算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
+    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('__PROT_24__');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">利息計算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
 </body></html>`;
     exportPDF(html, 'InheritancePro-利息計算');
   }

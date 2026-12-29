@@ -87,10 +87,23 @@
 <script src="js/supabase-config.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">限定繼承 · §1148</div>
   </a>
@@ -100,7 +113,7 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <h1>限定繼承債務試算</h1>
   <p class="subtitle">依民法§1148，中華民國自2009年起全面採限定繼承制度，繼承人無需辦理任何申請，清償債務上限即為遺產總額。本工具協助計算淨遺產及各繼承人實際責任。</p>
 
@@ -108,19 +121,19 @@
   <div class="card">
     <div class="section-title">A · 遺產資產</div>
     <div class="input-group">
-      <label>不動產市值<span class="label-hint">元（土地＋房屋公告現值或市場價格）</span></label>
+      <label for="realEstate">不動產市值<span class="label-hint">元（土地＋房屋公告現值或市場價格）</span></label>
       <input type="number" id="realEstate" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="input-group">
-      <label>存款（銀行帳戶）<span class="label-hint">元</span></label>
+      <label for="deposits">存款（銀行帳戶）<span class="label-hint">元</span></label>
       <input type="number" id="deposits" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="input-group">
-      <label>有價證券（股票、基金）<span class="label-hint">元</span></label>
+      <label for="securities">有價證券（股票、基金）<span class="label-hint">元</span></label>
       <input type="number" id="securities" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="input-group">
-      <label>其他資產<span class="label-hint">元（車輛、珠寶、應收款等）</span></label>
+      <label for="otherAssets">其他資產<span class="label-hint">元（車輛、珠寶、應收款等）</span></label>
       <input type="number" id="otherAssets" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="sub-total">
@@ -133,19 +146,19 @@
   <div class="card">
     <div class="section-title">B · 遺產負債（被繼承人的債務）</div>
     <div class="input-group">
-      <label>銀行貸款（房貸、車貸等）<span class="label-hint">元</span></label>
+      <label for="bankLoans">銀行貸款（房貸、車貸等）<span class="label-hint">元</span></label>
       <input type="number" id="bankLoans" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="input-group">
-      <label>信用卡債務<span class="label-hint">元</span></label>
+      <label for="creditCard">信用卡債務<span class="label-hint">元</span></label>
       <input type="number" id="creditCard" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="input-group">
-      <label>稅務欠款（遺產稅、所得稅）<span class="label-hint">元</span></label>
+      <label for="taxDebt">稅務欠款（遺產稅、所得稅）<span class="label-hint">元</span></label>
       <input type="number" id="taxDebt" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="input-group">
-      <label>其他債務<span class="label-hint">元（借款、保證責任等）</span></label>
+      <label for="otherDebts">其他債務<span class="label-hint">元（借款、保證責任等）</span></label>
       <input type="number" id="otherDebts" placeholder="0" min="0" max="9999999999" oninput="updateSubTotals(); autoCalc()">
     </div>
     <div class="sub-total">
@@ -158,7 +171,7 @@
   <div class="card">
     <div class="section-title">C · 繼承人人數</div>
     <div class="input-group" style="margin-bottom:0">
-      <label>繼承人總人數<span class="label-hint">含配偶及各順位法定繼承人</span></label>
+      <label for="heirCount">繼承人總人數<span class="label-hint">含配偶及各順位法定繼承人</span></label>
       <input type="number" id="heirCount" placeholder="1" min="1" max="50" oninput="autoCalc()">
     </div>
   </div>
@@ -211,7 +224,7 @@
       <div style="font-size:12px;font-weight:700;color:#1a3a5c;margin-bottom:8px;letter-spacing:0.04em">⚖ 您可以注意的事項</div>
       <div style="font-size:12px;color:#1a2a3a;line-height:1.9">
         <strong>過世者生前有移轉財產的跡象嗎</strong>：如果發現過世者生前有脫產行為（例如無償移轉不動產或大額匯款），債權人可在知悉起 1 年內依民法§244 向法院聲請撤銷。您可以檢視有無這類可追回的財產。<br>
-        <strong>要不要拋棄繼承</strong>：如果遺產明顯「債務大於資產」，可以考慮在知道自己是繼承人起 3 個月內（民法§1174）到法院辦理拋棄繼承。但要注意，連帶保證責任不會因拋棄繼承而消滅。<br>
+        <strong>要不要拋棄繼承</strong>：如果遺產明顯「債務大於資產」，可在知悉得繼承時起 3 個月內（民法§1174）評估向法院聲明拋棄。有效拋棄後不繼承被繼承人的保證債務；但繼承人自己原已簽署的保證責任，不會因拋棄他人遺產而消滅。<br>
         <strong>債務不清楚時可以聲請清算</strong>：如果不確定過世者到底欠多少錢，可以向法院聲請遺產清算（民法§1156），由法院公告請債權人來申報債權，避免日後再冒出不明債務。<br>
         <strong>容易被忽略的債務</strong>：稅務欠款（含滯納金）、票據責任（支票本票）、侵權損害賠償等，都是繼承人容易忽略的潛在債務，建議全面清查。
       </div>
@@ -264,6 +277,10 @@
   <!-- 即時：本計算依據條文 -->
   <div data-law-basis style="max-width:480px;margin:24px auto"
        data-formula-ids="core-inheritance.inheritance.heirOrder,core-inheritance.inheritance.calcShares"></div>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 <script src="js/law-basis.js" defer></script>
 
@@ -355,7 +372,7 @@
   async function downloadPDF() {
     const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
     const resultsHTML = document.getElementById('results').innerHTML;
-    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">限定繼承試算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
+    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('__PROT_18__');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.total-band{background:rgba(196,147,42,0.15);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">限定繼承試算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
 </body></html>`;
     exportPDF(html, 'InheritancePro-限定繼承');
   }

@@ -8,13 +8,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>不動產繼承稅務試算｜InheritancePro</title>
-<meta name="twitter:description" content="計算繼承不動產之遺產稅基、超額遺產稅、應繼分、土地增值稅免徵說明及年地價稅估算。含繼承後出售房地合一稅2.0試算與完整稅負比較。">
-<meta name="description" content="計算繼承不動產之遺產稅基、超額遺產稅、應繼分、土地增值稅免徵說明及年地價稅估算。含繼承後出售房地合一稅2.0試算與完整稅負比較。">
+<meta name="twitter:description" content="整理繼承不動產的土地公告現值與房屋評定標準價格；不以單一資產估值推算整體遺產稅、法定應繼分或地方持有稅。">
+<meta name="description" content="整理繼承不動產的土地公告現值與房屋評定標準價格；不以單一資產估值推算整體遺產稅、法定應繼分或地方持有稅。">
 <meta name="keywords" content="不動產繼承,遺產稅試算,土地增值稅,地價稅,繼承房屋,遺產及贈與稅法,公告現值,房地合一稅,繼承出售">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="不動產繼承稅務試算｜InheritancePro">
-<meta property="og:description" content="計算繼承不動產之遺產稅基、超額遺產稅、應繼分、土地增值稅免徵及房地合一稅2.0試算。">
+<meta property="og:description" content="整理繼承不動產申報估值；不以單一資產推算整體遺產稅或應繼分。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/real-estate.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -47,12 +47,12 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "如何使用不動產繼承稅務試算工具",
-  "description": "輸入土地公告現值與房屋評定現值，試算遺產稅基、應繼分與年度持有稅；亦可切換至「出售規劃」試算房地合一稅。",
+  "description": "輸入土地公告現值與房屋評定標準價格，整理不動產申報估值；本頁不以單一資產推算整體遺產稅、法定應繼分或地方持有稅。",
   "step": [
-    {"@type": "HowToStep", "position": 1, "name": "新增不動產明細", "text": "於「繼承稅務」分頁逐筆輸入土地公告現值、房屋評定現值，並勾選是否自用住宅。可新增多筆。"},
-    {"@type": "HowToStep", "position": 2, "name": "輸入繼承人總人數", "text": "填入應繼分人數，工具依民法規定以等分方式估算各繼承人就不動產部分之應繼分價值。"},
-    {"@type": "HowToStep", "position": 3, "name": "查看遺產稅基與年度持有稅", "text": "系統依遺贈稅法§10 以土地公告現值＋房屋評定現值認列遺產稅基，超過 1,333 萬免稅額部分依§13 三段累進稅率（10%／15%／20%）試算遺產稅，並推算年地價稅與房屋稅。"},
-    {"@type": "HowToStep", "position": 4, "name": "（選用）試算繼承後出售之房地合一稅", "text": "切換到「出售規劃」分頁，輸入被繼承人取得日、出售日與成本，依所得稅法§4-4、§14-4 房地合一稅 2.0 計算稅率與應納稅額；持有期間依§4-5 第 1 項第 5 款合併計算被繼承人持有年數。"}
+    {"@type": "HowToStep", "position": 1, "name": "新增不動產明細", "text": "逐筆輸入死亡日當期土地公告現值與房屋評定標準價格，可新增多筆。"},
+    {"@type": "HowToStep", "position": 2, "name": "查看不動產申報估值", "text": "工具只加總各筆土地與房屋申報價值，不扣除整體遺產免稅額，也不推算法定應繼分。"},
+    {"@type": "HowToStep", "position": 3, "name": "帶入整體遺產", "text": "應納遺產稅須與存款、股票及其他財產合計，並處理扣除額、債務與扣抵項目，請另用綜合計算器。"},
+    {"@type": "HowToStep", "position": 4, "name": "出售規劃採條件式試算", "text": "出售試算只在使用者已確認新舊制、成本費用與優惠要件時提供情境數字；是否適用仍由稽徵機關依個案認定。"}
   ]
 }
 </script>
@@ -62,9 +62,9 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "遺產中的不動產如何認列價值？", "acceptedAnswer": {"@type": "Answer", "text": "依遺產及贈與稅法§10，遺產價值以被繼承人死亡時之時價估定。土地以「公告土地現值」、房屋以「房屋評定現值」計算，而非市場行情或實際成交價。此基準同時適用於遺產稅與不動產稅基認列。"}},
-    {"@type": "Question", "name": "繼承不動產要繳土地增值稅嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。依土地稅法§28-1，因繼承而移轉之土地免徵土地增值稅。但此免徵僅適用繼承當下；繼承人日後將該土地出售時，仍需依規定計算並繳納土地增值稅。"}},
-    {"@type": "Question", "name": "2026 年遺產稅免稅額是多少？超過要怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年遺產稅免稅額為 1,333 萬元（依遺贈稅法§12-1 物價指數調整後）。超過免稅額之課稅遺產淨額依§13 採三級累進稅率：10%、15%、20%；級距金額亦依§12-1 隨消費者物價指數調整，最新級距以財政部公告為準。本工具會自動套用現行累進級距試算。"}},
-    {"@type": "Question", "name": "自用住宅地價稅與房屋稅有什麼優惠？", "acceptedAnswer": {"@type": "Answer", "text": "依土地稅法§17，自用住宅用地之地價稅優惠稅率為 0.2%（一般用地依土地稅法§14 採累進稅率）。房屋稅依房屋稅條例之規定，自住住家用房屋有較低稅率，非自住住家用房屋稅率較高，具體稅率以最新房屋稅條例及地方政府公告為準。申請自住優惠須符合本人或配偶、直系親屬辦竣戶籍登記且無出租或營業使用等要件。"}},
+    {"@type": "Question", "name": "繼承不動產要繳土地增值稅嗎？", "acceptedAnswer": {"@type": "Answer", "text": "土地稅法第28條規定，因繼承而移轉的土地免徵土地增值稅；日後另行移轉時是否課徵及如何計算，須依當時交易與個案條件判斷。"}},
+    {"@type": "Question", "name": "這個不動產合計能直接算遺產稅嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不能。不動產只是遺產的一部分，應納稅額須合計全部遺產，再處理免稅額、扣除額、債務與扣抵項目。本頁不從不動產合計產生整體遺產稅。"}},
+    {"@type": "Question", "name": "為什麼本頁不估地價稅與房屋稅？", "acceptedAnswer": {"@type": "Answer", "text": "地價稅可能涉及累進起點地價、土地歸戶與自用要件；房屋稅涉及房屋用途、戶數、地方差別稅率及申報狀態。僅憑公告現值與單一勾選無法可靠判定，因此本頁不自動產生持有稅。"}},
     {"@type": "Question", "name": "繼承後馬上賣掉不動產要繳房地合一稅嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可能要。依所得稅法§4-4 及§14-4 房地合一稅 2.0（2021/7/1 起施行），個人出售房地，課稅所得乘以稅率。重要的是依§4-5 第 1 項第 5 款，繼承取得者「持有期間」可合併計算被繼承人持有年數，而非從繼承日重新起算，因此實際稅率可能比預期低。"}},
     {"@type": "Question", "name": "房地合一稅 2.0 的稅率怎麼分？", "acceptedAnswer": {"@type": "Answer", "text": "依所得稅法§14-4，個人出售房地之稅率：持有未滿 2 年 45%；持有 2 年以上未滿 5 年 35%；持有 5 年以上未滿 10 年 20%；持有 10 年以上 15%。若符合自住要件（本人、配偶或未成年子女設籍且無出租、無營業使用，並連續滿 6 年）且課稅所得未超過 400 萬，免稅；超過部分稅率 10%。因繼承債務被迫出售等非自願因素，持有未滿 5 年者得適用 20%。"}},
     {"@type": "Question", "name": "繼承人多人時，不動產要怎麼分割？", "acceptedAnswer": {"@type": "Answer", "text": "繼承開始時，繼承人有數人時，依民法§1151 在分割遺產前對遺產全部為公同共有。繼承人可依§1164 隨時請求分割遺產，分割方法可協議定之；協議不成者得聲請法院裁判分割。本工具僅就稅基與應繼分價值試算，實際分割方案應依繼承人協議或法院裁判為準。"}},
@@ -137,10 +137,23 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">不動產繼承試算</div>
   </a>
@@ -156,7 +169,7 @@
   <a href="calculator.html" style="color:#f5c842;font-weight:600;margin-left:6px;text-decoration:underline">前往新版 →</a>
 </div>
 
-<main>
+<main id="main-content">
 
   <!-- Tab bar -->
   <div class="ip-tab-bar" id="reTabs">
@@ -171,14 +184,11 @@
     <div class="step active" id="step1">
       <div class="step-label">Step 1 of 2 · 不動產資料</div>
       <h1>不動產繼承試算</h1>
-      <p class="subtitle">輸入不動產評定現值與繼承資訊，估算遺產稅基、應繼分及地價稅。</p>
+      <p class="subtitle">輸入死亡日當期土地公告現值與房屋評定標準價格，整理不動產申報估值；不從單一資產推算整體遺產稅或應繼分。</p>
 
       <div style="margin-bottom:14px">
         <span class="law-pill">遺贈稅法§10</span>
-        <span class="law-pill">遺贈稅法§11</span>
-        <span class="law-pill">土地稅法§28-1</span>
-        <span class="law-pill">土地稅法§14</span>
-        <span class="law-pill">房屋稅條例§4</span>
+        <span class="law-pill">土地稅法§28</span>
       </div>
 
       <div class="card">
@@ -187,22 +197,7 @@
         <button type="button" onclick="addPropertyRow()" style="width:100%;padding:11px;border:1.5px dashed var(--border);border-radius:8px;background:transparent;font-size:14px;color:var(--muted);cursor:pointer;margin-top:4px;font-family:'Noto Sans TC',sans-serif;">＋ 新增不動產</button>
       </div>
 
-      <div class="card">
-        <div class="section-title">繼承人資料</div>
-        <div class="input-group">
-          <label>繼承人總人數</label>
-          <input type="number" id="heirCount" placeholder="例如：3" min="1" value="1">
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">地價稅試算（選填）</div>
-        <div class="input-group" id="taxRateGroup">
-          <label>地價稅率（%）<span style="font-weight:400;color:var(--muted);font-size:12px">　自用住宅含自住房屋勾選後自動計算</span></label>
-          <input type="number" id="taxRate" placeholder="自用住宅：0.2，一般：1" step="0.01" min="0" max="10" value="0.2">
-          <div class="law-note" style="margin-top:8px">土地稅法§14：一般地價稅1%；自用住宅§17優惠稅率0.2%。系統依各房產自住勾選加總後自動推算。</div>
-        </div>
-      </div>
+      <div class="warn-box">本頁不估算地價稅或房屋稅：兩者還涉及土地歸戶、累進起點地價、自用資格、房屋用途、戶數及地方差別稅率，無法只靠這些欄位可靠判定。</div>
 
     </div>
 
@@ -212,13 +207,6 @@
       <h2>試算結果</h2>
       <p class="subtitle">以下為依您輸入資料所試算之不動產繼承稅務概況，僅供參考。</p>
       <div id="resultContent"></div>
-
-      <!-- 跨稅種聯動：完整稅負比較 -->
-      <div id="crossTaxCard" class="cross-tax-card" style="display:none">
-        <div class="section-title">完整稅負比較</div>
-        <p class="subtitle" style="margin-bottom:14px;font-size:12px">一次看到繼承、持有、出售的完整稅務全貌</p>
-        <div id="crossTaxContent"></div>
-      </div>
 
       <div id="save-btn-container"></div>
       <div class="cross-links">
@@ -235,7 +223,7 @@
 
     <div class="step-label">房地合一稅 2.0 · 所得稅法§4-4§14-4</div>
     <h2>房地合一稅試算</h2>
-    <p class="subtitle">繼承後出售不動產時，持有年數從<strong>被繼承人取得日</strong>起算（非繼承日），計算適用稅率及應納稅額。</p>
+    <p class="subtitle">依您已確認的新制適用範圍、持有期間、成本費用及優惠要件提供條件式情境；工具不判定個案資格。</p>
 
     <div class="info-box">
       <strong>重要提醒</strong>：2021/7/1 後出售的房地，適用房地合一稅2.0。繼承取得者，持有期間合併計算被繼承人的持有年數（所得稅法§4-5第1項第5款）。
@@ -246,17 +234,17 @@
       <div class="section-title">Step 1 · 基本資料</div>
 
       <div class="input-group">
-        <label>被繼承人取得不動產日期 <span style="font-weight:400;color:var(--muted);font-size:12px">持有年數起算點</span></label>
+        <label for="sale_acquire_date">被繼承人取得不動產日期 <span style="font-weight:400;color:var(--muted);font-size:12px">持有年數起算點</span></label>
         <input type="date" id="sale_acquire_date" onchange="saleCalcHoldYears()">
       </div>
 
       <div class="input-group">
-        <label>繼承日期 <span style="font-weight:400;color:var(--muted);font-size:12px">被繼承人死亡日期</span></label>
+        <label for="sale_inherit_date">繼承日期 <span style="font-weight:400;color:var(--muted);font-size:12px">被繼承人死亡日期</span></label>
         <input type="date" id="sale_inherit_date" onchange="saleCalcHoldYears()">
       </div>
 
       <div class="input-group">
-        <label>出售日期 <span style="font-weight:400;color:var(--muted);font-size:12px">預計或實際出售日</span></label>
+        <label for="sale_sale_date">出售日期 <span style="font-weight:400;color:var(--muted);font-size:12px">預計或實際出售日</span></label>
         <input type="date" id="sale_sale_date" onchange="saleCalcHoldYears()">
       </div>
 
@@ -265,18 +253,26 @@
       </div>
 
       <div class="input-group">
-        <label>出售價格（元）</label>
+        <label for="sale_sale_price">出售價格（元）</label>
         <input type="number" id="sale_sale_price" placeholder="0" min="0" inputmode="numeric">
       </div>
 
       <div class="input-group">
-        <label>取得成本（被繼承人當時買入價格，元）<span style="font-weight:400;color:var(--muted);font-size:12px">若不明，可填公告現值或0</span></label>
+        <label for="sale_acquisition_cost">已確認的可減除成本（元）<span style="font-weight:400;color:var(--muted);font-size:12px">繼承案件通常涉及繼承時房地現值及物價指數調整；不明時請勿猜填</span></label>
         <input type="number" id="sale_acquisition_cost" placeholder="0" min="0" inputmode="numeric">
       </div>
 
       <div class="input-group" style="margin-bottom:0">
-        <label>可列舉費用（元）<span style="font-weight:400;color:var(--muted);font-size:12px">修繕費、仲介費、廣告費等</span></label>
+        <label for="sale_expenses">已確認可減除的實際費用（元）<span style="font-weight:400;color:var(--muted);font-size:12px">只填有憑證且依法可減除者</span></label>
         <input type="number" id="sale_expenses" placeholder="0" min="0" inputmode="numeric">
+      </div>
+      <div class="input-group">
+        <label for="sale_land_increment">依法可減除的土地漲價總數額（元）</label>
+        <input type="number" id="sale_land_increment" placeholder="0" min="0" inputmode="numeric">
+      </div>
+      <div class="input-group" style="margin-bottom:0">
+        <label for="sale_prior_loss">可減除的前 3 年房地交易損失餘額（元）</label>
+        <input type="number" id="sale_prior_loss" placeholder="0" min="0" inputmode="numeric">
       </div>
     </div>
 
@@ -294,7 +290,7 @@
       </div>
 
       <div class="input-group">
-        <label>是否自住（設籍並居住）</label>
+        <label>是否測試自住房地優惠情境</label>
         <div class="sale-toggle-group">
           <button class="sale-toggle-btn" id="sale_btn_self_yes" onclick="saleSetSelfOccupied(true)">是</button>
           <button class="sale-toggle-btn active" id="sale_btn_self_no" onclick="saleSetSelfOccupied(false)">否</button>
@@ -302,17 +298,21 @@
       </div>
 
       <div class="input-group" id="sale_selfResideGroup">
-        <label>連續設籍居住年數 <span style="font-weight:400;color:var(--muted);font-size:12px">達6年可適用10%自住優惠稅率</span></label>
+        <label for="sale_self_reside_years">連續設籍居住年數 <span style="font-weight:400;color:var(--muted);font-size:12px">達6年可適用10%自住優惠稅率</span></label>
         <input type="number" id="sale_self_reside_years" placeholder="0" min="0" max="99" inputmode="numeric">
         <div style="font-size:11px;color:var(--muted);margin-top:4px;">自住優惠條件：本人、配偶或未成年子女設籍，且無出租、無供營業，連續居住滿6年，課稅所得前400萬免稅，稅率10%。</div>
+        <label style="display:flex;gap:8px;margin-top:10px;align-items:flex-start">
+          <input type="checkbox" id="sale_self_confirm" style="width:18px;height:18px;flex:0 0 auto">
+          我已逐項確認連續設籍、持有並居住滿 6 年、交易前 6 年無出租或營業，且本人、配偶及未成年子女 6 年內未曾適用本優惠
+        </label>
       </div>
 
       <div class="input-group" style="margin-bottom:0; margin-top: 18px; border-top: 1px dashed var(--soft); padding-top: 18px;">
         <div class="checkbox-row" style="margin-bottom:0">
           <input type="checkbox" id="sale_chk_forced" onchange="saleCalcHoldYears()" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;flex-shrink:0;">
           <label for="sale_chk_forced" style="margin-bottom:0; cursor:pointer;">
-            符合「非自願因素」<br>
-            <span style="font-weight:400;color:var(--muted);font-size:11px">因無力清償該房地擔保之繼承債務，被迫出售（持有未滿5年得獲20%稅率）</span>
+            測試「非自願交易」20% 情境<br>
+            <span style="font-weight:400;color:var(--muted);font-size:11px">只有已確認符合財政部公告的具體情形時才勾選；勾選本身不證明資格</span>
           </label>
         </div>
       </div>
@@ -341,7 +341,7 @@
       <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">試算結果</div>
 
       <div class="result-hero">
-        <div class="result-hero-label">預估應納房地合一稅</div>
+        <div class="result-hero-label">條件式房地合一稅情境</div>
         <div class="result-hero-amount" id="sale_r_tax">NT$ —</div>
         <div class="result-hero-sub" id="sale_r_rate_label">—</div>
       </div>
@@ -389,7 +389,7 @@
             <span class="sale-heir-row-val" style="font-size:17px" id="sale_r_tax_detail">—</span>
           </div>
           <div class="sale-heir-row">
-            <span class="sale-heir-row-label" style="font-weight:500;color:var(--ink)">稅後實得金額</span>
+            <span class="sale-heir-row-label" style="font-weight:500;color:var(--ink)">出售價扣本情境所得稅（未扣房貸等）</span>
             <span class="sale-heir-row-val" style="color:var(--success)" id="sale_r_after_tax">—</span>
           </div>
         </div>
@@ -420,10 +420,10 @@
   <section style="max-width:700px;margin:40px auto 24px;padding:0 4px">
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">使用步驟</div>
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
-      <li><strong>新增不動產明細：</strong>於「繼承稅務」分頁逐筆輸入土地公告現值、房屋評定現值，並勾選是否自用住宅。</li>
-      <li><strong>輸入繼承人總人數：</strong>系統依等分方式估算各繼承人就不動產部分之應繼分價值。</li>
-      <li><strong>查看遺產稅基與年度持有稅：</strong>系統依遺贈稅法&sect;10 以土地公告現值＋房屋評定現值認列遺產稅基，超過免稅額部分依&sect;13 三段累進稅率試算遺產稅，並推算年地價稅與房屋稅。</li>
-      <li><strong>（選用）試算房地合一稅：</strong>切換到「出售規劃」分頁，依所得稅法&sect;4-4、&sect;14-4 試算稅率與應納稅額；持有期間依&sect;4-5 第 1 項第 5 款合併計算被繼承人持有年數。</li>
+      <li><strong>新增不動產明細：</strong>逐筆輸入死亡日當期土地公告現值與房屋評定標準價格。</li>
+      <li><strong>查看申報估值：</strong>工具只加總本頁不動產價值，不扣整體免稅額，也不推算法定應繼分。</li>
+      <li><strong>帶入整體遺產：</strong>如需遺產稅或應繼分，請另用綜合計算器合計全部財產、債務與扣除項目。</li>
+      <li><strong>出售情境：</strong>只有在新舊制、成本費用及優惠資格均已確認時，才使用出售試算；結果不取代稽徵機關認定。</li>
     </ol>
   </section>
 
@@ -436,15 +436,15 @@
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">繼承不動產要繳土地增值稅嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">不需要。依土地稅法&sect;28-1，因繼承而移轉之土地免徵土地增值稅。但此免徵僅適用繼承當下；繼承人日後將該土地出售時，仍需依規定計算並繳納土地增值稅。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">土地稅法第 28 條規定，因繼承而移轉的土地免徵土地增值稅；日後另行移轉時仍須依當時交易與個案條件判斷。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">2026 年遺產稅免稅額是多少？超過要怎麼算？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">2026 年遺產稅免稅額為 1,333 萬元（依遺贈稅法&sect;12-1 物價指數調整後）。超過免稅額之課稅遺產淨額依&sect;13 採三級累進稅率：10%、15%、20%；級距金額亦依&sect;12-1 隨消費者物價指數調整，最新級距以財政部公告為準。本工具會自動套用現行累進級距試算。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">這個不動產合計能直接算遺產稅嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不能。應納遺產稅須合計全部遺產，再處理免稅額、扣除額、債務與扣抵項目。本頁不從單一類資產推算稅額。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">自用住宅地價稅與房屋稅有什麼優惠？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依土地稅法&sect;17，自用住宅用地之地價稅優惠稅率為 0.2%（一般用地依土地稅法&sect;14 採累進稅率）。房屋稅依房屋稅條例之規定，自住住家用房屋有較低稅率，非自住住家用房屋稅率較高，具體稅率以最新房屋稅條例及地方政府公告為準。申請自住優惠須符合本人或配偶、直系親屬辦竣戶籍登記且無出租或營業使用等要件。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">為什麼本頁不估地價稅與房屋稅？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">地價稅涉及土地歸戶、累進起點地價與自用要件；房屋稅涉及用途、戶數、地方差別稅率及申報狀態。只靠本頁欄位無法可靠判定，因此不自動產生持有稅。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">繼承後馬上賣掉不動產要繳房地合一稅嗎？</div>
@@ -469,6 +469,10 @@
        data-formula-ids="core-inheritance.estateTax.calcTax,core-inheritance.propertyTax.calcPropertyTax"></div>
   <script defer src="js/law-basis.js"></script>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <div class="nav-bar" id="navBar">
@@ -492,21 +496,17 @@
         <button type="button" onclick="removePropertyRow(${id})" class="remove-prop-btn" style="border:none;background:none;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;padding:0 4px;">×</button>
       </div>
       <div class="input-group" style="margin-bottom:10px">
-        <label style="font-size:12px;margin-bottom:6px">不動產名稱／說明</label>
+        <label for="propName_${id}" style="font-size:12px;margin-bottom:6px">不動產名稱／說明</label>
         <input type="text" id="propName_${id}" placeholder="如「台北市大安區自宅」" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;background:#fff;font-size:14px;font-family:'Noto Sans TC',sans-serif;color:var(--ink);">
       </div>
       <div class="input-group" style="margin-bottom:10px">
-        <label style="font-size:12px;margin-bottom:6px">土地公告現值（元）</label>
+        <label for="propLand_${id}" style="font-size:12px;margin-bottom:6px">土地公告現值（元）</label>
         <input type="number" id="propLand_${id}" placeholder="例如：5000000" min="0" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;background:#fff;font-size:14px;font-family:'Noto Sans TC',sans-serif;color:var(--ink);">
       </div>
       <div class="input-group" style="margin-bottom:10px">
-        <label style="font-size:12px;margin-bottom:6px">房屋評定現值（元）</label>
+        <label for="propBuilding_${id}" style="font-size:12px;margin-bottom:6px">房屋評定現值（元）</label>
         <input type="number" id="propBuilding_${id}" placeholder="例如：1200000" min="0" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;background:#fff;font-size:14px;font-family:'Noto Sans TC',sans-serif;color:var(--ink);">
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
-        <input type="checkbox" id="propSelf_${id}" checked style="width:16px;height:16px;accent-color:var(--accent);">
-        自用住宅（地價稅0.2%；房屋稅1.2%）
-      </label>
     `;
     container.appendChild(div);
     updateRemoveButtons();
@@ -533,28 +533,6 @@
     return 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
   }
 
-  // 優先 bridge 到 core；fallback 同步 V2025（2025-2026 皆用此版，CPI 未達遺贈稅§12-1 10% 門檻沿用）
-  // ⚠️ 若 core estate-tax.js 的 LATEST_TAX_YEAR 更新或級距變動，必須同步改此處 t1/t2 數值，否則 core 未載入時 fallback 會與 prod 不一致
-  function calcEstateTax(net) {
-    if (window.IP_CORE && typeof window.IP_CORE.calcEstateTax === 'function') {
-      return window.IP_CORE.calcEstateTax(net);
-    }
-    if (net <= 0) return 0;
-    const t1 = 56210000, t2 = 112420000;
-    if (net <= t1) return Math.round(net * 0.10);
-    if (net <= t2) return Math.round(t1 * 0.10 + (net - t1) * 0.15);
-    return Math.round(t1 * 0.10 + (t2 - t1) * 0.15 + (net - t2) * 0.20);
-  }
-
-  function estateTaxRateLabel(netEstate) {
-    if (window.IP_CORE && typeof window.IP_CORE.estateTaxRateLabel === 'function') {
-      return window.IP_CORE.estateTaxRateLabel(netEstate);
-    }
-    if (netEstate <= 56210000) return '稅率 10%';
-    if (netEstate <= 112420000) return '稅率 10%（5,621 萬以下）+ 15%（超出部分）';
-    return '稅率 10% / 15% / 20% 累進';
-  }
-
   function collectProperties() {
     const rows = document.querySelectorAll('#propertyRows > div');
     const props = [];
@@ -563,8 +541,7 @@
       const name = (document.getElementById(`propName_${id}`)?.value || '').trim() || `不動產 #${parseInt(id)+1}`;
       const land = parseFloat(document.getElementById(`propLand_${id}`)?.value) || 0;
       const building = parseFloat(document.getElementById(`propBuilding_${id}`)?.value) || 0;
-      const selfUse = document.getElementById(`propSelf_${id}`)?.checked ?? true;
-      props.push({ name, land, building, selfUse });
+      props.push({ name, land, building });
     });
     return props;
   }
@@ -574,44 +551,15 @@
 
   window.calculate = function() {
     const props = collectProperties();
-    const heirCount = Math.max(1, parseInt(document.getElementById('heirCount').value) || 1);
-    const taxRate = parseFloat(document.getElementById('taxRate').value);
-
     const totalLand = props.reduce((s, p) => s + p.land, 0);
     const totalBuilding = props.reduce((s, p) => s + p.building, 0);
     const estateTaxBase = totalLand + totalBuilding;
-
-    // SSOT：免稅額自 core 取得（遺贈稅法§18 公告）
-    const EXEMPTION = (window.IP_CORE && window.IP_CORE.ESTATE_EXEMPTION) || 13330000;
-    const netEstate = Math.max(0, estateTaxBase - EXEMPTION);
-    const excess = netEstate;
-    const estateTax = calcEstateTax(netEstate);
-    const share = estateTaxBase / heirCount;
-
-    const anySelfUse = props.some(p => p.selfUse);
-    const effectiveTaxRate = !isNaN(taxRate) ? taxRate : (anySelfUse ? 0.2 : 1);
-    const annualLandTax = totalLand > 0 ? totalLand * (effectiveTaxRate / 100) : 0;
-
-    const propDetailRows = props.map(p => {
-      const houseTaxRate = p.selfUse ? 0.012 : 0.024;
-      const houseTax = p.building * houseTaxRate;
-      return `
-        <div class="result-row">
-          <span class="result-label">${escHtml(p.name)}（${p.selfUse ? '自住1.2%' : '非自住2.4%'}）</span>
-          <span class="result-value">${p.building > 0 ? fmt(houseTax) + ' / 年' : '—'}</span>
-        </div>`;
-    }).join('');
 
     const propSummaryRows = props.map((p, i) => `
       <div class="result-row">
         <span class="result-label">${escHtml(p.name)}</span>
         <span class="result-value">${fmt(p.land + p.building)}</span>
       </div>`).join('');
-
-    const totalHouseTax = props.reduce((s, p) => {
-      const r = p.selfUse ? 0.012 : 0.024;
-      return s + p.building * r;
-    }, 0);
 
     document.getElementById('resultContent').innerHTML = `
       <div class="result-hero">
@@ -620,10 +568,7 @@
         <div class="result-hero-sub">共 ${props.length} 筆不動產｜土地 + 房屋評定現值</div>
       </div>
 
-      ${excess > 0
-        ? `<div class="info-box">⚠ 不動產遺產稅基超過免稅額 NT$13,330,000，超額部分估算遺產稅 <strong>${fmt(estateTax)}</strong>（${estateTaxRateLabel(netEstate)}）。建議搭配全部遺產申報，實際稅額以國稅局核定為準。</div>`
-        : `<div class="success-box">✓ 不動產遺產稅基未超過免稅額（1,333萬），若全部遺產亦未超過，無需繳納遺產稅。</div>`
-      }
+      <div class="warn-box">此金額只是本頁所列不動產的申報估值合計，不代表課稅遺產淨額、應納遺產稅、任何繼承人的法定應繼分或持有稅。</div>
 
       <div class="card">
         <div class="section-title">各筆不動產稅基</div>
@@ -632,69 +577,31 @@
           <span class="result-label" style="font-weight:600">不動產遺產稅基合計</span>
           <span class="result-value" style="font-weight:700">${fmt(estateTaxBase)}</span>
         </div>
-        <div class="result-row">
-          <span class="result-label">遺產稅免稅額（2026年）</span>
-          <span class="result-value">NT$ 13,330,000</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">超過免稅額部分</span>
-          <span class="result-value ${excess > 0 ? 'accent' : 'success'}">${excess > 0 ? fmt(excess) : '未超過'}</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">超額遺產稅估算（${excess > 0 ? estateTaxRateLabel(netEstate) : '10%'}）</span>
-          <span class="result-value ${excess > 0 ? 'accent' : 'success'}">${excess > 0 ? fmt(estateTax) : '— '}</span>
-        </div>
       </div>
 
       <div class="card">
-        <div class="section-title">應繼分與地價稅</div>
-        <div class="result-row">
-          <span class="result-label">您的應繼分（不動產部分）</span>
-          <span class="result-value" style="font-weight:700">${fmt(share)}</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">繼承人總數</span>
-          <span class="result-value">${heirCount} 人（等分計算）</span>
-        </div>
+        <div class="section-title">程序提醒</div>
         <div class="result-row">
           <span class="result-label">土地增值稅</span>
-          <span class="result-value success">免徵</span>
+          <span class="result-value success">因繼承移轉免徵（仍須依個案辦理）</span>
         </div>
-        ${totalLand > 0 ? `
         <div class="result-row">
-          <span class="result-label">年地價稅估算（${effectiveTaxRate}%）</span>
-          <span class="result-value">${fmt(annualLandTax)} / 年</span>
-        </div>` : ''}
-      </div>
-
-      <div class="card">
-        <div class="section-title">年房屋稅估算（持有期間）</div>
-        ${propDetailRows}
-        <div class="result-row" style="margin-top:4px">
-          <span class="result-label" style="font-weight:600">合計年房屋稅</span>
-          <span class="result-value" style="font-weight:700">${fmt(totalHouseTax)} / 年</span>
+          <span class="result-label">整體遺產稅與應繼分</span>
+          <span class="result-value"><a href="calculator.html">改用綜合計算器</a></span>
         </div>
       </div>
-
-      <div class="success-box">✓ 繼承取得土地免徵土地增值稅（土地稅法§28-1）。此免徵優惠僅適用繼承情形，嗣後出售仍需課徵。</div>
-
-      ${anySelfUse ? `<div class="warn-box">自用住宅優惠：地價稅稅率0.2%，房屋稅優惠稅率1.2%（非自住2.4%）。申請自用住宅須符合設籍、未出租等條件。</div>` : ''}
 
       <div class="card">
         <div class="law-note">
           <strong>遺產及贈與稅法§10</strong>：遺產價值以被繼承人死亡時之時價估定，土地以公告現值、房屋以評定現值計算。<br><br>
-          <strong>土地稅法§28-1</strong>：因繼承而移轉之土地，免徵土地增值稅。<br><br>
-          <strong>土地稅法§14</strong>：地價稅每年徵收一次；土地稅法§17規定自用住宅優惠稅率0.2%。<br><br>
-          <strong>房屋稅條例§4</strong>：自住用途1.2%；非自住2.4%。
+          <strong>土地稅法§28</strong>：因繼承而移轉之土地免徵土地增值稅。<br><br>
+          <a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/estate-tax/calculation/n3gKKPA" target="_blank" rel="noopener">財政部：不動產遺產價值如何計算</a>（核對日：2026-07-26）。
         </div>
       </div>
     `;
 
     // Store result for cross-tax card
-    window._inheritLastResult = {
-      estateTaxBase, estateTax, annualLandTax, totalHouseTax, effectiveTaxRate, props
-    };
-    renderCrossTaxCard();
+    window._inheritLastResult = { estateTaxBase, props };
 
     document.querySelectorAll('#step1, #step2').forEach(s => s.classList.remove('active'));
     document.getElementById('step2').classList.add('active');
@@ -708,8 +615,8 @@
     initSaveButton(
       'real-estate',
       `不動產繼承試算 ${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}`,
-      `遺產稅基：${fmt(estateTaxBase)}，應繼分：${fmt(share)}`,
-      { props, heirCount, estateTaxBase }
+      `不動產申報估值合計：${fmt(estateTaxBase)}（未計算整體遺產稅或應繼分）`,
+      { props, estateTaxBase }
     );
   };
 
@@ -771,11 +678,12 @@
 
   function saleHighlightRateRow(years) {
     const selfResideYears = parseInt(document.getElementById('sale_self_reside_years').value) || 0;
+    const selfConfirmed = document.getElementById('sale_self_confirm').checked;
     const isForcedSale = document.getElementById('sale_chk_forced').checked;
     ['45','35','20','15','self'].forEach(id => {
       document.getElementById('sale_rate_row_' + id).classList.remove('active-rate');
     });
-    if (sale_isSelfOccupied && selfResideYears >= 6) document.getElementById('sale_rate_row_self').classList.add('active-rate');
+    if (sale_isSelfOccupied && selfResideYears >= 6 && selfConfirmed) document.getElementById('sale_rate_row_self').classList.add('active-rate');
     else if (isForcedSale && years < 5) document.getElementById('sale_rate_row_20').classList.add('active-rate');
     else if (years < 2) document.getElementById('sale_rate_row_45').classList.add('active-rate');
     else if (years < 5) document.getElementById('sale_rate_row_35').classList.add('active-rate');
@@ -783,12 +691,12 @@
     else document.getElementById('sale_rate_row_15').classList.add('active-rate');
   }
 
-  function saleGetTaxRate(holdYears, isSelfOccupied, selfOccupiedYears, isForcedSale) {
-    if (isSelfOccupied && selfOccupiedYears >= 6) {
-      return { rate: 0.10, label: '自住優惠稅率（持有且設籍6年以上）' };
+  function saleGetTaxRate(holdYears, isSelfOccupied, selfOccupiedYears, selfConfirmed, isForcedSale) {
+    if (isSelfOccupied && selfOccupiedYears >= 6 && selfConfirmed) {
+      return { rate: 0.10, label: '假設已符合全部自住房地要件：10%' };
     }
     if (isForcedSale && holdYears < 5) {
-      return { rate: 0.20, label: '符合非自願因素（持有未滿5年，20%）' };
+      return { rate: 0.20, label: '假設已符合財政部公告非自願情形：20%' };
     }
     if (holdYears < 2) return { rate: 0.45, label: '持有未滿 2 年（45%）' };
     if (holdYears < 5) return { rate: 0.35, label: '持有 2 年以上未滿 5 年（35%）' };
@@ -807,6 +715,8 @@
     const salePrice = parseFloat(document.getElementById('sale_sale_price').value) || 0;
     const acquisitionCost = parseFloat(document.getElementById('sale_acquisition_cost').value) || 0;
     const expenses = parseFloat(document.getElementById('sale_expenses').value) || 0;
+    const landIncrement = parseFloat(document.getElementById('sale_land_increment').value) || 0;
+    const priorLoss = parseFloat(document.getElementById('sale_prior_loss').value) || 0;
     const selfResideYears = parseInt(document.getElementById('sale_self_reside_years').value) || 0;
 
     if (!acquireDateVal || !saleDateVal) {
@@ -821,6 +731,10 @@
     const parseLocalDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
     const acquireDate = parseLocalDate(acquireDateVal);
     const saleDate = parseLocalDate(saleDateVal);
+    if (acquireDate < new Date(2016, 0, 1)) {
+      alert('被繼承人於 2016 年以前取得的房地可能不適用本頁的新制公式；本工具不以單一規則推算，請先確認新舊制。');
+      return;
+    }
     const holdYears = (saleDate - acquireDate) / (365.25 * 24 * 3600 * 1000);
 
     if (holdYears < 0) {
@@ -829,11 +743,16 @@
     }
 
     const isForcedSale = document.getElementById('sale_chk_forced').checked;
-    const rateInfo = saleGetTaxRate(holdYears, sale_isSelfOccupied, selfResideYears, isForcedSale);
+    const selfConfirmed = document.getElementById('sale_self_confirm').checked;
+    if (sale_isSelfOccupied && !selfConfirmed) {
+      alert('自住房地優惠須逐項確認全部要件；若尚未確認，請取消自住優惠情境。');
+      return;
+    }
+    const rateInfo = saleGetTaxRate(holdYears, sale_isSelfOccupied, selfResideYears, selfConfirmed, isForcedSale);
     const { rate, label } = rateInfo;
 
-    const gain = salePrice - acquisitionCost - expenses;
-    const selfOccupiedExemption = (sale_isSelfOccupied && selfResideYears >= 6) ? 4000000 : 0;
+    const gain = salePrice - acquisitionCost - expenses - landIncrement - priorLoss;
+    const selfOccupiedExemption = (sale_isSelfOccupied && selfResideYears >= 6 && selfConfirmed) ? 4000000 : 0;
     const actualSelfExemption = Math.min(Math.max(0, gain), selfOccupiedExemption);
     const taxableGain = Math.max(0, gain - actualSelfExemption);
     const tax = Math.round(taxableGain * rate);
@@ -871,21 +790,9 @@
     let suggestion = '';
 
     if (isForcedSale && holdYears < 5) {
-       suggestion = `您已勾選「非自願因素被迫出售」，適用 20% 稅率。請務必保留金融機構債務清償證明與財力證明等相關文件備查。`;
-    } else if (holdYears < 2) {
-      const daysTo2yr = Math.ceil((2 * 365.25) - holdYears * 365.25);
-      const taxAt35 = Math.round(taxableGain * 0.35);
-      suggestion = `目前持有未滿 2 年，適用最高 45% 稅率。若再持有約 <strong>${daysTo2yr} 天</strong> 至滿 2 年，稅率可降至 35%，預計可節稅 <strong>${fmt(tax - taxAt35)}</strong>。`;
-    } else if (holdYears < 5) {
-      const daysTo5yr = Math.ceil((5 * 365.25) - holdYears * 365.25);
-      const taxAt20 = Math.round(taxableGain * 0.20);
-      suggestion = `目前持有未滿 5 年，適用 35% 稅率。若再持有約 <strong>${daysTo5yr} 天</strong> 至滿 5 年，稅率可大降至 20%，預計可節稅 <strong>${fmt(tax - taxAt20)}</strong>。`;
-    } else if (holdYears < 10) {
-      const daysTo10yr = Math.ceil((10 * 365.25) - holdYears * 365.25);
-      const taxAt15 = Math.round(taxableGain * 0.15);
-      suggestion = `目前適用 20% 稅率。若再持有約 <strong>${daysTo10yr} 天</strong> 至滿 10 年，稅率可降至 15%，預計可節稅 <strong>${fmt(tax - taxAt15)}</strong>。`;
-    } else if (!sale_isSelfOccupied || selfResideYears < 6) {
-      suggestion = `目前持有10年以上，適用15%最低一般稅率。若符合「自住條件」（設籍居住滿6年且無營業出租），可申請 10% 優惠稅率，且享 400 萬免稅額。`;
+       suggestion = `本結果只呈現「假設已符合財政部公告非自願情形」的 20% 情境；是否適用仍須以具體事由、證明文件及稽徵機關認定為準。`;
+    } else {
+      suggestion = `本結果依已輸入且已確認的成本、費用、土地漲價總數額、損失餘額與日期計算；未輸入或尚未確認的項目不會由工具補推。`;
     }
 
     if (suggestion) {
@@ -901,72 +808,17 @@
     // Store for cross-tax
     window._saleLastResult = { tax, rate, holdStr, salePrice, acquisitionCost };
 
-    // Also update cross-tax if inherit result exists
-    if (window._inheritLastResult) renderCrossTaxCard();
-
     // Dispatch event for module script to pick up and mount save button
     window._saleSavePayload = {
       tool: 'property_sale_tax',
       title: `房地合一稅試算 ${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}`,
       summary: `持有 ${holdStr}，稅率 ${(rate*100).toFixed(0)}%，應納稅額 ${fmt(tax)}`,
-      data: { acquireDate: acquireDateVal, saleDate: saleDateVal, salePrice, acquisitionCost, expenses, propertyType: sale_propertyType, isSelfOccupied: sale_isSelfOccupied, selfResideYears, isForcedSale },
+      data: { acquireDate: acquireDateVal, saleDate: saleDateVal, salePrice, acquisitionCost, expenses, landIncrement, priorLoss, propertyType: sale_propertyType, isSelfOccupied: sale_isSelfOccupied, selfResideYears, selfConfirmed, isForcedSale },
       containerId: 'sale-save-btn-container'
     };
     window.dispatchEvent(new CustomEvent('sale-save-ready'));
   };
 })();
-</script>
-
-<!-- ======================== Cross-tax comparison ======================== -->
-<script>
-  function renderCrossTaxCard() {
-    const r = window._inheritLastResult;
-    if (!r) { document.getElementById('crossTaxCard').style.display = 'none'; return; }
-
-    function fmt(n) { return 'NT$ ' + Math.round(n).toLocaleString('zh-TW'); }
-
-    const annualHoldingTax = r.annualLandTax + r.totalHouseTax;
-    const holdYearsInput = document.getElementById('crossTaxHoldYears');
-    const holdN = holdYearsInput ? (parseInt(holdYearsInput.value) || 5) : 5;
-    const totalHoldingTax = annualHoldingTax * holdN;
-
-    const saleTaxAmt = window._saleLastResult ? window._saleLastResult.tax : 0;
-    const hasSale = !!window._saleLastResult;
-    const totalTax = r.estateTax + totalHoldingTax + saleTaxAmt;
-
-    let html = `
-      <div class="result-row">
-        <span class="result-label">遺產稅（不動產部分估算）</span>
-        <span class="result-value" style="font-weight:600">${r.estateTax > 0 ? fmt(r.estateTax) : '免繳'}</span>
-      </div>
-      <div class="result-row">
-        <span class="result-label">年度持有稅（地價稅 + 房屋稅）</span>
-        <span class="result-value">${fmt(annualHoldingTax)} / 年</span>
-      </div>
-      <div class="result-row" style="display:flex;align-items:center;gap:8px">
-        <span class="result-label" style="flex:1">持有年數（可調整）</span>
-        <input type="number" id="crossTaxHoldYears" value="${holdN}" min="1" max="99" style="width:60px;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;text-align:center;font-family:'Noto Serif TC',monospace;" onchange="renderCrossTaxCard()"> 年
-      </div>
-      <div class="result-row">
-        <span class="result-label">持有稅合計（${holdN} 年）</span>
-        <span class="result-value">${fmt(totalHoldingTax)}</span>
-      </div>
-      <div class="result-row">
-        <span class="result-label">預估房地合一稅${hasSale ? '' : '（尚未試算）'}</span>
-        <span class="result-value">${hasSale ? fmt(saleTaxAmt) : '<span style="color:var(--muted);font-size:12px">請至「出售規劃」分頁試算</span>'}</span>
-      </div>
-      <div class="result-row cross-tax-total-row">
-        <span class="result-label" style="font-weight:700">總稅負估算</span>
-        <span class="result-value">${fmt(totalTax)}</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6">
-        總稅負 = 遺產稅 + 持有稅(${holdN}年) ${hasSale ? '+ 房地合一稅' : ''}。僅供初步參考，實際稅額以各稅捐機關核定為準。
-      </div>
-    `;
-
-    document.getElementById('crossTaxContent').innerHTML = html;
-    document.getElementById('crossTaxCard').style.display = 'block';
-  }
 </script>
 
 <!-- ======================== Tab bar init + sale save button ======================== -->

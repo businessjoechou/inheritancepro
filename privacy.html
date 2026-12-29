@@ -28,15 +28,17 @@
     --ink: #1a1410;
     --paper: #f5f0e8;
     --accent: #8b2020;
-    --gold: #c4932a;
+    --gold: #966b12;
     --soft: #e8e0d0;
-    --muted: #7a6f62;
+    --muted: #665d53;
     --border: #c8bfb0;
   }
   *:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
+  .skip-link { position: fixed; left: 16px; top: 12px; z-index: 9999; padding: 8px 12px; background: var(--ink); color: #fff; transform: translateY(-160%); }
+  .skip-link:focus { transform: translateY(0); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--paper); color: var(--ink); font-family: 'Noto Sans TC', sans-serif; font-size: 15px; line-height: 1.8; }
 
@@ -99,16 +101,29 @@
 </script>
 </head>
 <body class="legal-page">
+<a class="skip-link" href="#main">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">隱私權政策</div>
   </a>
 </header>
 
-<main>
+<main id="main">
   <h1>隱私權政策</h1>
   <div class="updated">最後更新：2026 年 4 月 1 日</div>
 

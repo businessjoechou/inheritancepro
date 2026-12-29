@@ -7,12 +7,12 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>脫產偵測模組｜InheritancePro</title>
-<meta name="description" content="中華民國遺產脫產偵測工具，依遺贈稅法第15條（2年內贈與視為遺產課稅）、民法第1148-1條（限定繼承債權人保護）及民法第244條（撤銷詐害債權），分析被繼承人生前財產異動風險。">
-<meta name="keywords" content="脫產偵測,遺產脫產,財產異動分析,民法1148-1條,遺贈稅法,繼承脫產,遺產風險">
+<title>財產異動資料整理｜InheritancePro</title>
+<meta name="description" content="整理被繼承人生前財產異動紀錄，依死亡日期分組、加總輸入金額並列出待補文件；不判定交易效力、法律責任或訴訟結果。">
+<meta name="keywords" content="財產異動整理,遺產資料整理,交易紀錄,文件清單,繼承資料">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="脫產偵測分析｜InheritancePro">
-<meta property="og:description" content="分析被繼承人生前財產異動，自動標記 2 年內（遺贈稅§15 + 民法§1148-1 雙軌適用）與 2–10 年（民法§244 詐害撤銷）可疑移轉，依中華民國法律計算風險等級。">
+<meta property="og:title" content="財產異動資料整理｜InheritancePro">
+<meta property="og:description" content="依日期整理財產異動、加總輸入金額並列出待補文件，供後續向專業人士核對。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/asset-detection.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -21,14 +21,14 @@
 <meta property="og:image:width" content="400">
 <meta property="og:image:height" content="400">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="脫產偵測分析｜InheritancePro">
-<meta name="twitter:description" content="分析被繼承人生前財產異動風險，依中華民國法律自動標記可疑移轉。">
+<meta name="twitter:title" content="財產異動資料整理｜InheritancePro">
+<meta name="twitter:description" content="依日期分組、加總輸入金額並列出待補文件。">
 <link rel="canonical" href="https://inheritance.choulegal.com/asset-detection.html">
 <link rel="stylesheet" href="css/tool-page.css">
 <script src="js/pdf-export.js"></script>
 <script src="js/persona.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"脫產偵測模組","description":"分析被繼承人生前財產異動風險，依民法第1148-1條及遺贈稅法第15條自動標記可疑移轉。","url":"https://inheritance.choulegal.com/asset-detection.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro","url":"https://inheritance.choulegal.com"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"財產異動資料整理","description":"整理被繼承人生前財產異動紀錄，提供時間分組、輸入金額合計及待補文件清單，不提供法律結論。","url":"https://inheritance.choulegal.com/asset-detection.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro","url":"https://inheritance.choulegal.com"}}
 </script>
 <script type="application/ld+json">
 {
@@ -36,39 +36,15 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "InheritancePro 首頁", "item": "https://inheritance.choulegal.com/"},
-    {"@type": "ListItem", "position": 2, "name": "脫產偵測分析", "item": "https://inheritance.choulegal.com/asset-detection.html"}
+    {"@type": "ListItem", "position": 2, "name": "財產異動資料整理", "item": "https://inheritance.choulegal.com/asset-detection.html"}
   ]
 }
 </script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "如何使用脫產偵測模組分析被繼承人生前財產異動",
-  "description": "依遺贈稅法§15、民法§1148-1、民法§244 評估死亡前 2 年內與 2–10 年間之可疑財產移轉。",
-  "step": [
-    {"@type": "HowToStep", "position": 1, "name": "選擇輸入方式", "text": "依手中資料選擇手動輸入、貼上文字或上傳 CSV 三種方式之一。建議先從金融機構帳戶交易明細、地政事務所異動歷程謄本、贈與稅申報紀錄整理。"},
-    {"@type": "HowToStep", "position": 2, "name": "填入交易紀錄", "text": "逐筆輸入日期、金額、類型（現金贈與／不動產贈與／低價出售／大額提款／壽險保費等）與受贈人身分（繼承人／繼承人配偶／第三人／不明）。受贈人身分會影響遺贈稅§15 是否擬制為遺產。"},
-    {"@type": "HowToStep", "position": 3, "name": "輸入死亡日期與遺產申報總額", "text": "死亡日期用於計算每筆異動的「死亡前天數」，自動歸入 2 年內、2–10 年、10 年以前三個追溯區間；申報總額用於差距分析（申報 vs 發現）。"},
-    {"@type": "HowToStep", "position": 4, "name": "執行分析並檢視風險評級", "text": "系統依日期、金額、類型、受贈人四項給分，產出每筆 LOW/MEDIUM/HIGH/CRITICAL 評級與整體分數。2 年內走遺贈稅§15+民法§1148-1 雙軌；2–10 年僅民法§244 詐害撤銷可追溯。"},
-    {"@type": "HowToStep", "position": 5, "name": "依後續調查清單蒐證", "text": "高風險者建議向國稅局申請被繼承人歷年贈與稅申報紀錄、地政事務所申請近 10 年不動產異動歷程，必要時聲請假扣押凍結受讓人財產。情節重大者得依刑法§356 損害債權罪提告。"}
-  ]
-}
+{"@context":"https://schema.org","@type":"HowTo","name":"如何整理被繼承人生前財產異動資料","description":"輸入異動紀錄與死亡日期後，依時間分組、核對輸入金額合計並整理待補文件。","step":[{"@type":"HowToStep","position":1,"name":"選擇輸入方式","text":"選擇手動輸入、貼上文字或上傳 CSV。"},{"@type":"HowToStep","position":2,"name":"填入異動紀錄","text":"逐筆填入日期、輸入金額、類型、對象與備註。"},{"@type":"HowToStep","position":3,"name":"填入基準資料","text":"死亡日期僅用於計算時間間隔；申報總額僅供並列核對。"},{"@type":"HowToStep","position":4,"name":"檢視整理結果","text":"查看時間分組、各組輸入金額合計及待補文件。"},{"@type":"HowToStep","position":5,"name":"交由專業人士核對","text":"法律適用、交易效力與可採取程序須依完整事證個案判斷。"}]}
 </script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "遺贈稅法§15「死亡前 2 年內贈與」適用對象有哪些？", "acceptedAnswer": {"@type": "Answer", "text": "依遺產及贈與稅法第 15 條，被繼承人死亡前 2 年內贈與下列三類對象之財產，應併入遺產總額課徵遺產稅：(1) 配偶；(2) 民法§1138 及§1140 規定之各順序繼承人；(3) 前款各順序繼承人之配偶。贈與第三人（非上述親屬）不受 2 年擬制規定拘束，但仍應檢視是否已申報贈與稅。"}},
-    {"@type": "Question", "name": "民法§1148-1 與遺贈稅法§15 都是「2 年」，差別在哪？", "acceptedAnswer": {"@type": "Answer", "text": "兩條時間軸相同（繼承開始前 2 年內），但作用面不同：遺贈稅法§15 是稅面，把擬制贈與併入遺產總額對國稅局課稅；民法§1148-1 是限定繼承責任面，僅讓被繼承人之債權人主張該等贈與「視為所得遺產」以擴張清償基礎，不擴張遺產稅基、也不等於民法特留分加回。實務上 2 年內贈與會同時觸發雙軌，2 年外則只剩民法§244 詐害撤銷可追溯。"}},
-    {"@type": "Question", "name": "超過 2 年的贈與還能追回來嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可能。民法§244 規定債務人所為有害及債權之行為，債權人得聲請法院撤銷之；民法§245 規定該撤銷權自債權人知有撤銷原因時起 1 年、自行為時起 10 年內消滅（除斥期間）。因此 2–10 年區間內的可疑移轉仍可由債權人聲請撤銷，但須證明被繼承人當時有詐害債權人之主觀意圖；逾 10 年則法律上幾乎無從追溯。"}},
-    {"@type": "Question", "name": "被繼承人把房子用「遠低於市價」賣給子女算贈與嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可能構成實質贈與。依遺產及贈與稅法第 5 條（視同贈與），二親等以內親屬間財產之買賣、或以顯著不相當之代價讓與財產，差額部分視為贈與並課徵贈與稅。國稅局實務上以公告現值或鑑定價作為市價認定基準，明顯低於市價的親屬交易很容易被認定為贈與。"}},
-    {"@type": "Question", "name": "被繼承人生前大額提現但去向不明，要怎麼處理？", "acceptedAnswer": {"@type": "Answer", "text": "繼承人應蒐集死亡前 2 年內銀行交易明細，對每筆大額提現要求合理說明：用於醫療、生活費屬正常支出可附憑證；無法說明者，國稅局實務上常推定為對繼承人之贈與而併入遺產總額（遺贈稅§15）。如懷疑款項由特定繼承人持有或代管，得另循民法不當得利、繼承回復請求權主張。"}},
-    {"@type": "Question", "name": "拋棄繼承後還會被§1148-1 追究嗎？", "acceptedAnswer": {"@type": "Answer", "text": "拋棄繼承（民法§1174）一經法院核備生效後，當事人即非繼承人，原則上不再依§1148-1 對被繼承人之債權人負「視為所得遺產」之清償責任。但拋棄前已受贈之財產若構成遺贈稅§15 範圍，仍應併入遺產總額由其他繼承人負擔遺產稅；且若係為脫免債務之拋棄行為，債權人仍得依民法§244 主張撤銷。"}},
-    {"@type": "Question", "name": "本工具的風險評級可以直接拿來告人嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不能。本工具為依遺贈稅§15、民法§1148-1、§244 進行的初步篩查，產出風險分數與追溯區間彙總，不構成法律意見或鑑定報告。發現高風險異動後，應向國稅局申請被繼承人歷年贈與稅申報紀錄、向地政事務所申請不動產異動謄本，並委請執業律師依個案事實判斷是否提起撤銷詐害債權之訴或刑法§356 損害債權告訴。"}}
-  ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"時間分組代表法律結論嗎？","acceptedAnswer":{"@type":"Answer","text":"不代表。時間分組只依輸入日期與死亡日期計算，不能單獨判定課稅、返還、撤銷或刑事責任。"}},{"@type":"Question","name":"輸入金額合計等於應申報或可追回金額嗎？","acceptedAnswer":{"@type":"Answer","text":"不等於。合計僅加總使用者輸入數值，未核實市價、權利範圍、交易性質或已申報資料。"}},{"@type":"Question","name":"下一步應準備什麼？","acceptedAnswer":{"@type":"Answer","text":"可準備交易明細、契約、匯款或付款紀錄、權利異動資料、稅務申報資料及當事人說明，再交由合適的專業人士核對。"}}]}
 </script>
 <style>
   /* Tool-unique: extra token, wider main, module-badge, back-link, page-title, law-tag, tabs, card-title, tx-table, upload, paste, analyze, risk, gap, law-summary */
@@ -150,37 +126,20 @@
   .risk-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
   .overall-risk { border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
-  .overall-risk.CRITICAL { background: #fdf0ef; border: 2px solid var(--danger); }
-  .overall-risk.HIGH { background: #fef0ea; border: 2px solid var(--warn); }
-  .overall-risk.MEDIUM { background: #fefbea; border: 2px solid #c9a227; }
-  .overall-risk.LOW { background: #edf7f1; border: 2px solid var(--success); }
   .overall-risk .risk-label { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; }
-  .overall-risk.CRITICAL .risk-label { color: var(--danger); }
-  .overall-risk.HIGH .risk-label { color: var(--warn); }
-  .overall-risk.MEDIUM .risk-label { color: var(--gold); }
-  .overall-risk.LOW .risk-label { color: var(--success); }
   .overall-risk .risk-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .risk-score { font-family: 'Noto Serif TC', serif; font-size: 32px; font-weight: 500; }
-  .overall-risk.CRITICAL .risk-score { color: var(--danger); }
-  .overall-risk.HIGH .risk-score { color: var(--warn); }
-  .overall-risk.MEDIUM .risk-score { color: var(--gold); }
-  .overall-risk.LOW .risk-score { color: var(--success); }
+  .record-count { font-family: 'Noto Serif TC', serif; font-size: 32px; font-weight: 500; }
 
   /* Transaction result rows */
   .tx-result { border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
   .tx-result-header { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .tx-result-header.HIGH, .tx-result-header.CRITICAL { background: #fdf0ef; border-left: 4px solid var(--danger); }
-  .tx-result-header.MEDIUM { background: #fef6ed; border-left: 4px solid var(--warn); }
-  .tx-result-header.LOW { background: #f8f8f4; border-left: 4px solid var(--border); }
   .tx-meta { flex: 1; }
   .tx-date { font-family: 'Noto Serif TC', serif; font-size: 11px; color: var(--muted); }
   .tx-desc { font-size: 13px; font-weight: 500; margin-top: 2px; }
   .tx-amount { font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 500; white-space: nowrap; }
   .tx-amount.neg { color: var(--danger); }
   .tx-badge { font-size: 10px; font-family: 'Noto Serif TC', serif; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
-  .tx-badge.HIGH, .tx-badge.CRITICAL { background: var(--danger); color: #fff; }
-  .tx-badge.MEDIUM { background: var(--warn); color: #fff; }
-  .tx-badge.LOW { background: var(--border); color: var(--muted); }
+  .tx-badge { background: var(--soft); color: var(--muted); }
   .tx-flags { padding: 8px 14px 10px; background: #fafaf6; }
   .tx-flag { font-size: 11px; color: var(--muted); padding: 2px 0; }
   .tx-flag.alert { color: var(--danger); }
@@ -230,12 +189,25 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
-    <div class="page-sub">脫產偵測分析</div>
+    <div class="page-sub">財產異動資料整理</div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
     <a class="home-link" href="index.html">← 首頁</a>
@@ -243,22 +215,22 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <div class="page-title">
-    <h1>財產異動風險分析</h1>
-    <p>輸入被繼承人生前的財產異動紀錄，系統依中華民國法律規定自動偵測可疑脫產行為並給出風險評級。</p>
-    <span class="law-tag">遺贈稅§15 ｜ 民法§1148-1 ｜ 民法§244 ｜ 刑法§356</span>
+    <h1>財產異動資料整理</h1>
+    <p>輸入被繼承人生前的財產異動紀錄，依死亡日期分組、加總輸入金額並列出待補文件；法律適用仍須依個案核對。</p>
+    <span class="law-tag">時間分組 ｜ 金額合計 ｜ 文件待補清單</span>
   </div>
 
   <div class="info-box">
-    ⚖️ <strong>法律重點（請分清三條軌道）：</strong><br>
-    ①【稅面】遺贈稅法第 15 條：死亡前<strong>2 年</strong>內贈與配偶、繼承人或繼承人配偶的財產，應視為遺產總額併入課稅。<br>
-    ②【限定繼承責任】民法第 1148-1 條：繼承人於繼承開始前<strong>2 年</strong>內從被繼承人受贈之財產，視為所得遺產，僅對被繼承人的<strong>債權人</strong>可主張（不擴張遺產稅基、不等於特留分加回）。<br>
-    ③【詐害撤銷】民法第 244 條（撤銷權之要件）＋ 第 245 條（除斥期間）：被繼承人生前以詐害債權人為目的而處分財產者，債權人／繼承人得聲請撤銷；其撤銷權自知悉起 1 年、行為起 10 年內行使（民法§245）。
+    📋 <strong>本頁整理範圍：</strong><br>
+    ① 依使用者填入的死亡日期，把異動紀錄分為「死亡前 2 年內」、「死亡前超過 2 年」及「日期基準待補」。<br>
+    ② 加總使用者輸入金額，並與使用者填寫的申報總額並列；兩者用途可能不同，不以差額推定任何法律效果。<br>
+    ③ 依欄位完整度及交易類型列出待補文件。是否涉及稅務、返還、撤銷、刑事責任或其他程序，須核對完整事證與當時法規。
   </div>
 
   <div class="info-box" style="background:#fff4e5;border-left:3px solid #d4691e;margin-top:10px;font-size:12px;line-height:1.7">
-    📢 <strong>法規變動預告：</strong>憲法法庭 113 年憲判字第 11 號（2024/10/29 公告）判決<strong>遺贈稅法§15 第 1 項第 1 款部分違憲</strong>：(1)擬制遺產為配偶受贈時，與其他繼承人如何負擔稅捐欠缺明確規範；(2)未給予相當於遺贈稅法§17-1 剩餘財產差額分配請求權之扣除。立法院須於 <strong>2026/10/28 前</strong>修法，在修法完成前，相關機關應依判決意旨辦理。本工具現行計算暫依既有§15 規定呈現，修法後可能調整。
+    ⚠️ <strong>法律判斷界線：</strong>本頁不套用法條產生結論，也不以日期或金額判定交易性質。法規可能變動，個案仍應以處理當時的有效法規、官方資料及完整文件為準。
   </div>
 
   <!-- Input tabs -->
@@ -286,9 +258,9 @@
         <tbody id="manualRows">
           <tr>
             <td><input type="date" class="tx-date-input" aria-label="交易日期"></td>
-            <td><input type="number" class="tx-amount-input" placeholder="0" min="0"></td>
+            <td><input type="number" class="tx-amount-input" aria-label="交易金額" placeholder="0" min="0"></td>
             <td>
-              <select class="tx-type-input">
+              <select class="tx-type-input" aria-label="交易類型">
                 <option value="">選擇類型</option>
                 <option value="gift_cash">現金贈與</option>
                 <option value="gift_property">不動產贈與</option>
@@ -300,14 +272,14 @@
               </select>
             </td>
             <td>
-              <select class="tx-recipient-input">
+              <select class="tx-recipient-input" aria-label="交易對象">
                 <option value="unknown">不明</option>
                 <option value="heir">繼承人（子女/父母等）</option>
                 <option value="heir_spouse">繼承人配偶</option>
                 <option value="third">第三人</option>
               </select>
             </td>
-            <td><input type="text" class="tx-note-input" placeholder="姓名或說明"></td>
+            <td><input type="text" class="tx-note-input" aria-label="交易對象姓名或說明" placeholder="姓名或說明"></td>
             <td><button class="del-btn" onclick="delRow(this)">×</button></td>
           </tr>
         </tbody>
@@ -323,20 +295,20 @@
           <input type="date" id="deathDate" aria-label="被繼承人死亡日期" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;background:var(--paper);color:var(--ink)">
         </div>
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">遺產申報總額（萬元）</label>
+          <label for="declaredEstate" style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">遺產申報總額（萬元）</label>
           <input type="number" id="declaredEstate" placeholder="0" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;font-family:'Noto Serif TC',monospace;background:var(--paper);color:var(--ink)">
         </div>
       </div>
     </div>
 
-    <button class="analyze-btn" onclick="analyze('manual')">開始風險分析 →</button>
+    <button class="analyze-btn" onclick="analyze('manual')">整理資料 →</button>
   </div>
 
   <!-- Paste -->
   <div class="tab-panel" id="tab-paste">
     <div class="card">
       <div class="card-title">貼上交易紀錄</div>
-      <textarea class="paste-area" id="pasteData" placeholder="請貼上財產異動資料，每行一筆，格式範例：&#10;2023/01/15, 500萬, 現金贈與, 長子&#10;2022/08/20, 1200萬, 不動產贈與, 配偶&#10;2021/05/10, 300萬, 大額提款, 不明&#10;&#10;支援多種格式，系統會自動解析。"></textarea>
+      <textarea class="paste-area" id="pasteData" aria-label="貼上財產異動資料" placeholder="請貼上財產異動資料，每行一筆，格式範例：&#10;2023/01/15, 500萬, 現金贈與, 長子&#10;2022/08/20, 1200萬, 不動產贈與, 配偶&#10;2021/05/10, 300萬, 大額提款, 不明&#10;&#10;支援多種格式，系統會自動解析。"></textarea>
       <div class="paste-hint">
         支援格式：日期、金額、類型、對象，以逗號或空格分隔。<br>
         日期格式：YYYY/MM/DD 或 YYYY-MM-DD。金額單位：萬元或元皆可。
@@ -348,11 +320,11 @@
       <div class="card-title">基本資訊</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">被繼承人死亡日期</label>
+          <label for="deathDatePaste" style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">被繼承人死亡日期</label>
           <input type="date" id="deathDatePaste" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;background:var(--paper);color:var(--ink)">
         </div>
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">遺產申報總額（萬元）</label>
+          <label for="declaredEstatePaste" style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">遺產申報總額（萬元）</label>
           <input type="number" id="declaredEstatePaste" placeholder="0" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;font-family:'Noto Serif TC',monospace;background:var(--paper);color:var(--ink)">
         </div>
       </div>
@@ -368,7 +340,7 @@
       </div>
     </div>
 
-    <button class="analyze-btn" onclick="analyze('paste')">開始風險分析 →</button>
+    <button class="analyze-btn" onclick="analyze('paste')">整理資料 →</button>
   </div>
 
   <!-- CSV -->
@@ -380,7 +352,7 @@
         <p>點擊或拖曳 CSV 檔案至此</p>
         <p style="font-size:11px;margin-top:4px">支援 .csv 格式，欄位：日期、金額、類型、對象</p>
         <div class="file-name" id="csvFileName"></div>
-        <input type="file" id="csvFile" accept=".csv" onchange="handleCSV(this)">
+        <input type="file" id="csvFile" aria-label="上傳財產異動 CSV 檔案" accept=".csv" onchange="handleCSV(this)">
       </div>
       <div class="paste-hint" style="margin-top:12px">
         CSV 範本欄位：<span style="font-family:'Noto Serif TC',monospace">日期, 金額(萬), 類型, 對象說明</span><br>
@@ -392,11 +364,11 @@
       <div class="card-title">基本資訊</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">被繼承人死亡日期</label>
+          <label for="deathDateCSV" style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">被繼承人死亡日期</label>
           <input type="date" id="deathDateCSV" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;background:var(--paper);color:var(--ink)">
         </div>
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">遺產申報總額（萬元）</label>
+          <label for="declaredEstateCSV" style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">遺產申報總額（萬元）</label>
           <input type="number" id="declaredEstateCSV" placeholder="0" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;font-family:'Noto Serif TC',monospace;background:var(--paper);color:var(--ink)">
         </div>
       </div>
@@ -412,13 +384,13 @@
       </div>
     </div>
 
-    <button class="analyze-btn" onclick="analyze('csv')">開始風險分析 →</button>
+    <button class="analyze-btn" onclick="analyze('csv')">整理資料 →</button>
   </div>
 
   <!-- Results -->
   <div id="resultSection">
     <div style="border-top:2px solid var(--border);margin:32px 0 24px;padding-top:24px">
-      <div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;margin-bottom:4px">風險分析報告</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;margin-bottom:4px">財產異動資料整理</div>
       <div style="font-size:12px;color:var(--muted)" id="reportMeta"></div>
     </div>
 
@@ -427,21 +399,21 @@
         <div class="risk-label" id="overallLabel"></div>
         <div class="risk-desc" id="overallDesc"></div>
       </div>
-      <div class="risk-score" id="overallScore"></div>
+      <div class="record-count" id="overallScore"></div>
     </div>
 
     <div class="risk-summary">
       <div class="risk-box high">
         <div class="num" id="countHigh">0</div>
-        <div class="lbl">高風險</div>
+        <div class="lbl">死亡前 2 年內</div>
       </div>
       <div class="risk-box med">
         <div class="num" id="countMed">0</div>
-        <div class="lbl">中風險</div>
+        <div class="lbl">死亡前超過 2 年</div>
       </div>
       <div class="risk-box low">
         <div class="num" id="countLow">0</div>
-        <div class="lbl">低風險</div>
+        <div class="lbl">日期基準待補</div>
       </div>
     </div>
 
@@ -449,25 +421,25 @@
 
     <div class="law-ref" id="lawRef"></div>
 
-    <button class="pdf-btn" onclick="downloadReport()">⬇ 下載風險分析報告 PDF</button>
+    <button class="pdf-btn" onclick="downloadReport()">⬇ 下載財產異動資料整理 PDF</button>
     <div id="save-btn-container"></div>
 
     <div style="background:#eef3fa;border:1.5px solid #3a5a80;border-radius:12px;padding:16px 20px;margin-top:16px">
-      <div style="font-size:12px;font-weight:700;color:#2a4a6c;letter-spacing:0.04em;margin-bottom:10px">⚖ 發現異常移轉後您可以做的事</div>
+      <div style="font-size:12px;font-weight:700;color:#2a4a6c;letter-spacing:0.04em;margin-bottom:10px">⚖ 整理後可接續核對的事項</div>
       <div style="font-size:12px;color:#1a2a3a;line-height:1.9">
-        <strong>死亡前 2 年內的贈與要注意稅務</strong>：依遺贈稅法§15，過世前 2 年內贈與配偶或繼承人的財產，要併入遺產總額課稅。如果漏報，國稅局可能會補稅加罰。<br>
-        <strong>被贈與的繼承人可能要多負擔債務</strong>：依民法§1148-1，繼承人在繼承前 2 年內從過世者收到的贈與，會被視為遺產的一部分，被過世者的債權人用來主張清償。<br>
-        <strong>更久以前的脫產也可以追</strong>：依民法§244，如果過世者生前故意移轉財產損害債權人權益，債權人可以向法院聲請撤銷。這個追溯期間依民法§245，從知道起 <strong>1 年</strong>、從行為發生起 <strong>10 年</strong>，比稅務的 2 年長很多。<br>
-        <strong>可以聲請假扣押保全財產</strong>：發現高風險異動後，可以向法院聲請假扣押，先凍結受讓人的財產，避免財產再被移轉。<br>
-        <strong>如果涉及偽造或詐欺</strong>：若有偽造文書、隱匿遺產或詐欺的情形，可以向檢察署提出刑事告訴。建議就具體情形諮詢執業律師評估。
+        <strong>死亡前 2 年內的贈與要注意稅務</strong>：遺產及贈與稅法第 15 條列有配偶、各順位繼承人及其配偶等對象；其中配偶部分另受憲法法庭 113 年憲判字第 11 號判決影響，法規須於 2026 年 10 月 28 日前完成修正。申報時應核對死亡日、受贈人身分及當時有效規定。<br>
+        <strong>繼承人受贈與債務清償範圍有關</strong>：民法第 1148 條之 1規定，繼承人在繼承開始前 2 年內從被繼承人受有財產贈與者，該財產視為其所得遺產；本頁只做日期分組，不判定債權人可請求的對象與金額。<br>
+        <strong>時間較久的紀錄仍應保留</strong>：法律上是否仍可主張，會受當事人身分、權利性質、知悉時間、行為日期及其他事實影響，不能只看年份判斷。<br>
+        <strong>保全或訴訟程序須個案評估</strong>：若擔心財產再次移轉，先保存現有資料，再由執業律師依證據與法定要件評估可採程序。<br>
+        <strong>涉及偽造或詐欺疑慮時</strong>：保留原始文件與往來紀錄，向執業律師或相關機關說明具體事實，由專業人員判斷處理方式。
       </div>
     </div>
 
     <div class="cross-links">
       <div class="cross-links-label">進一步分析</div>
       <a class="cross-link-btn" href="gift-tax.html">🎁 贈與稅試算　確認異常贈與是否已申報 <span>→</span></a>
-      <a class="cross-link-btn" href="prescription.html">⏱ 消滅時效計算機　確認追溯期限 <span>→</span></a>
-      <a class="cross-link-btn" href="caregiver.html">🤝 照顧者繼承貢獻　部分贈與可能屬照顧補償 <span>→</span></a>
+      <a class="cross-link-btn" href="prescription.html">⏱ 期限資料整理　分開核對請求類型與起算點 <span>→</span></a>
+      <a class="cross-link-btn" href="caregiver.html">生前受扶養者酌給遺產　整理扶養關係與證據 <span>→</span></a>
     </div>
   </div>
 
@@ -477,9 +449,9 @@
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
       <li><strong>選擇輸入方式：</strong>手動輸入、貼上文字或上傳 CSV 三擇一。建議從金融帳戶交易明細、地政異動歷程謄本、贈與稅申報紀錄整理。</li>
       <li><strong>填入交易紀錄：</strong>逐筆輸入日期、金額、類型與受贈人身分（繼承人／繼承人配偶／第三人／不明）。受贈人身分會影響遺贈稅§15 是否擬制為遺產。</li>
-      <li><strong>輸入死亡日期與遺產申報總額：</strong>死亡日期用於計算每筆異動的「死亡前天數」並歸入 2 年內、2–10 年、10 年以前三個追溯區間；申報總額用於差距分析。</li>
-      <li><strong>執行分析並檢視風險評級：</strong>依日期、金額、類型、受贈人四項給分，產出 LOW/MEDIUM/HIGH/CRITICAL 評級。2 年內走遺贈稅§15 + 民法§1148-1 雙軌；2–10 年僅民法§244 詐害撤銷可追溯。</li>
-      <li><strong>依後續調查清單蒐證：</strong>高風險者向國稅局申請歷年贈與稅申報紀錄、向地政事務所申請近 10 年不動產異動歷程；必要時聲請假扣押，情節重大者依刑法§356 損害債權罪提告。</li>
+      <li><strong>輸入死亡日期與遺產申報總額：</strong>死亡日期只用於計算每筆異動距離死亡日的天數；申報總額只與本次輸入金額並列，不推定差額性質。</li>
+      <li><strong>檢視整理結果：</strong>查看時間分組、輸入金額合計及各筆待補文件；分組不是法律結論。</li>
+      <li><strong>補齊文件並個案核對：</strong>準備交易明細、契約、付款紀錄、權利異動與申報資料，再向合適的專業人士確認法律適用。</li>
     </ol>
   </section>
 
@@ -488,15 +460,15 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">遺贈稅法§15「死亡前 2 年內贈與」適用對象有哪些？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依遺產及贈與稅法第 15 條，被繼承人死亡前 2 年內贈與下列三類對象之財產，應併入遺產總額課徵遺產稅：(1) 配偶；(2) 民法§1138 及§1140 規定之各順序繼承人；(3) 前款各順序繼承人之配偶。贈與第三人（非上述親屬）不受 2 年擬制規定拘束，但仍應檢視是否已申報贈與稅。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">遺產及贈與稅法第 15 條目前列有：(1) 配偶；(2) 民法第 1138 條及第 1140 條所定各順位繼承人；(3) 各順位繼承人之配偶。其中配偶部分另受憲法法庭 113 年憲判字第 11 號判決影響，法規須於 2026 年 10 月 28 日前完成修正，申報時應核對當時有效規定。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">民法§1148-1 與遺贈稅法§15 都是「2 年」，差別在哪？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">兩條時間軸相同（繼承開始前 2 年內），但作用面不同：遺贈稅法§15 是稅面，把擬制贈與併入遺產總額對國稅局課稅；民法§1148-1 是限定繼承責任面，僅讓被繼承人之債權人主張該等贈與「視為所得遺產」以擴張清償基礎，不擴張遺產稅基、也不等於民法特留分加回。2 年外則只剩民法§244 詐害撤銷可追溯。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">兩者都是 2 年，但規範目的不同：遺產及贈與稅法第 15 條處理特定對象受贈財產的遺產稅申報；民法第 1148 條之 1處理繼承債務清償責任範圍。超過 2 年不代表一定沒有其他請求，也不能直接套用民法第 244 條；須另核對行為、當事人、要件與期間。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">超過 2 年的贈與還能追回來嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">可能。民法§244 規定債務人所為有害及債權之行為，債權人得聲請法院撤銷之；民法§245 規定該撤銷權自債權人知有撤銷原因時起 1 年、自行為時起 10 年內消滅（除斥期間）。2–10 年區間仍可由債權人聲請撤銷，但須證明被繼承人有詐害意圖；逾 10 年則幾乎無從追溯。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">超過 2 年的紀錄還需要整理嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">需要。年份只是資料整理欄位。是否有權利可主張及期限如何計算，仍須依當事人身分、權利性質、知悉時間與完整事證個案判斷。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">被繼承人把房子用「遠低於市價」賣給子女算贈與嗎？</div>
@@ -504,17 +476,21 @@
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">被繼承人生前大額提現但去向不明，要怎麼處理？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">繼承人應蒐集死亡前 2 年內銀行交易明細，對每筆大額提現要求合理說明：用於醫療、生活費屬正常支出可附憑證；無法說明者，國稅局實務上常推定為對繼承人之贈與而併入遺產總額。如懷疑款項由特定繼承人持有或代管，得另循民法不當得利、繼承回復請求權主張。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">可蒐集銀行交易明細、提款後用途、醫療或生活支出憑證及款項保管關係。單憑「大額提款」或「無說明」不足以由本頁認定為贈與、漏報、不當得利或繼承回復請求；各法律關係須依證據分別核對。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">拋棄繼承後還會被§1148-1 追究嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">拋棄繼承（民法§1174）一經法院核備生效後，當事人即非繼承人，原則上不再依§1148-1 對被繼承人之債權人負「視為所得遺產」之清償責任。但拋棄前已受贈之財產若屬遺贈稅§15 範圍，仍應併入遺產總額由其他繼承人負擔遺產稅；若係為脫免債務之拋棄行為，債權人仍得依民法§244 主張撤銷。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">拋棄繼承與生前受贈、遺產稅申報及債權人權利是不同問題。本頁不推論拋棄後的責任，也不概括主張民法第 244 條一定適用；應分別核對拋棄效力、受贈時間、受贈人身分與具體債權。</div>
     </div>
     <div style="padding:14px 0">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">本工具的風險評級可以直接拿來告人嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">不能。本工具為依遺贈稅§15、民法§1148-1、§244 進行的初步篩查，產出風險分數與追溯區間彙總，不構成法律意見或鑑定報告。發現高風險異動後，應向國稅局申請歷年贈與稅申報紀錄、向地政事務所申請不動產異動謄本，並委請執業律師依個案事實判斷是否提起撤銷詐害債權之訴或刑法§356 損害債權告訴。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">本工具的整理結果可以直接作為法律結論嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不能。本工具只依使用者輸入內容做時間分組、金額合計與文件提醒，未核實交易或申報資料，也不判定權利義務、責任或訴訟結果。</div>
     </div>
   </section>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <script>
@@ -543,8 +519,8 @@
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><input type="date" class="tx-date-input" aria-label="交易日期"></td>
-      <td><input type="number" class="tx-amount-input" placeholder="0" min="0"></td>
-      <td><select class="tx-type-input">
+      <td><input type="number" class="tx-amount-input" aria-label="交易金額" placeholder="0" min="0"></td>
+      <td><select class="tx-type-input" aria-label="交易類型">
         <option value="">選擇類型</option>
         <option value="gift_cash">現金贈與</option>
         <option value="gift_property">不動產贈與</option>
@@ -554,13 +530,13 @@
         <option value="insurance">壽險保費</option>
         <option value="other">其他</option>
       </select></td>
-      <td><select class="tx-recipient-input">
+      <td><select class="tx-recipient-input" aria-label="交易對象">
         <option value="unknown">不明</option>
         <option value="heir">繼承人（子女/父母等）</option>
         <option value="heir_spouse">繼承人配偶</option>
         <option value="third">第三人</option>
       </select></td>
-      <td><input type="text" class="tx-note-input" placeholder="姓名或說明"></td>
+      <td><input type="text" class="tx-note-input" aria-label="交易對象姓名或說明" placeholder="姓名或說明"></td>
       <td><button class="del-btn" onclick="delRow(this)">×</button></td>`;
     tbody.appendChild(tr);
   }
@@ -665,401 +641,95 @@
     });
   }
 
-  // Risk analysis
+  // Neutral record organization without legal outcome prediction.
   function analyze(source) {
     if (source === 'manual') collectManual();
     if (parsedData.length === 0) { alert('請先輸入至少一筆財產異動紀錄'); return; }
-
     const deathDateEl = document.getElementById(source === 'manual' ? 'deathDate' : source === 'paste' ? 'deathDatePaste' : 'deathDateCSV');
     const deathDate = deathDateEl.value ? parseDate(deathDateEl.value) : null;
-
-    // 驗證：交易日期不能晚於死亡日期
     if (deathDate) {
-      const invalidRows = parsedData.filter(tx => {
-        if (!tx.date) return false;
-        const txDate = parseDate(tx.date);
-        return !isNaN(txDate) && txDate > deathDate;
-      });
-      if (invalidRows.length > 0) {
-        let errBox = document.getElementById('dateErrorBox');
-        if (!errBox) {
-          errBox = document.createElement('div');
-          errBox.id = 'dateErrorBox';
-          errBox.style.cssText = 'background:#fdf0ef;border:1.5px solid var(--danger);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13px;color:var(--danger);line-height:1.8';
-          const activeTab = document.querySelector('.tab-panel.active');
-          activeTab.querySelector('.analyze-btn').insertAdjacentElement('afterend', errBox);
-        }
-        errBox.innerHTML = `⚠ <strong>時間線錯誤</strong>：以下 ${invalidRows.length} 筆交易日期晚於死亡日期，請確認後重新分析。<br>` +
-          invalidRows.map(r => `&nbsp;&nbsp;▸ ${esc(r.date)}（${esc(r.note) || esc(r.typeLabel) || '未填說明'}）`).join('<br>');
-        return;
-      }
+      const invalidRows = parsedData.filter(tx => tx.date && !isNaN(parseDate(tx.date)) && parseDate(tx.date) > deathDate);
+      if (invalidRows.length) { alert('有異動日期晚於死亡日期，請先核對日期。'); return; }
     }
-    // 清除錯誤訊息
-    const errBox = document.getElementById('dateErrorBox');
-    if (errBox) errBox.remove();
-
     const declaredId = source === 'manual' ? 'declaredEstate' : source === 'paste' ? 'declaredEstatePaste' : 'declaredEstateCSV';
     const declaredAmt = parseFloat(document.getElementById(declaredId).value) || 0;
-
-    const results = parsedData.map(tx => scoreTransaction(tx, deathDate));
+    const results = parsedData.map(tx => organizeTransaction(tx, deathDate));
     analysisResult = { results, deathDate, source, declaredAmt };
     renderResults(results, deathDate, declaredAmt);
   }
 
-  function scoreTransaction(tx, deathDate) {
-    let score = 0;
-    const flags = [];
+  function organizeTransaction(tx, deathDate) {
     const txDate = tx.date ? parseDate(tx.date) : null;
-
-    // Days before death
     let daysBefore = null;
-    if (txDate && deathDate && !isNaN(txDate)) {
-      daysBefore = (deathDate - txDate) / (1000 * 60 * 60 * 24);
-    }
-
-    // Rule 1: Within 2 years of death — 遺贈稅§15 稅面 + 民法§1148-1 限定繼承責任面
-    if (daysBefore !== null && daysBefore >= 0 && daysBefore <= 730) {
-      score += 40;
-      flags.push({ level: 'alert', text: `死亡前 ${Math.round(daysBefore)} 天內的異動，依遺贈稅法第 15 條應併入遺產課稅；對被繼承人債權人另依民法第 1148-1 條視為所得遺產` });
-    }
-
-    // Rule 2: Between 2–10 years — 民法§244 詐害撤銷除斥期
-    // （遺贈稅法§15 與民法§1148-1 僅適用 2 年內；超過 2 年後僅剩 民法§244 撤銷詐害可追溯，除斥期 10 年）
-    if (daysBefore !== null && daysBefore > 730 && daysBefore <= 3650) {
-      score += 20;
-      flags.push({ level: 'warn', text: `死亡前 2–10 年間的異動，已超出遺贈稅法§15 與民法§1148-1 適用範圍，僅民法§244 詐害撤銷可追溯（需證明詐害意圖）` });
-    }
-
-    // Rule 3: High amount
-    if (tx.amount >= 1000) { score += 30; flags.push({ level: 'alert', text: `金額達 ${tx.amount}萬元，屬重大財產移轉` }); }
-    else if (tx.amount >= 200) { score += 15; flags.push({ level: 'warn', text: `金額達 ${tx.amount}萬元，需注意是否有申報贈與稅` }); }
-
-    // Rule 4: Type risk
-    const typeRisk = { gift_cash: 25, gift_property: 30, gift_stock: 20, transfer_low: 35, withdraw: 20, insurance: 15, other: 5 };
-    score += typeRisk[tx.type] || 5;
-
-    if (tx.type === 'transfer_low') flags.push({ level: 'alert', text: '親屬間低價出售，可能構成實質贈與，需評估市價差額（遺贈稅法第5條）' });
-    if (tx.type === 'withdraw') flags.push({ level: 'warn', text: '大額現金提款，款項去向不明，具脫產風險' });
-    if (tx.type === 'gift_property') flags.push({ level: 'warn', text: '不動產贈與，需確認是否已申報土地增值稅及贈與稅' });
-
-    // Rule 5: Recipient
-    const recipient = tx.recipient || 'unknown';
-    if (recipient === 'heir') {
-      score += 25;
-      flags.push({ level: 'alert', text: '受贈人為繼承人：2 年內贈與雙軌適用—遺贈稅 §15（稅面併入遺產總額）+ 民法 §1148-1（被繼承人債權人可主張視為所得遺產）' });
-    } else if (recipient === 'heir_spouse') {
-      score += 15;
-      flags.push({ level: 'warn', text: '受贈人為繼承人配偶：需評估是否為間接移轉，實務上常見迴避方式' });
-    } else if (recipient === 'third') {
-      score += 10;
-      flags.push({ level: 'warn', text: '受贈人為第三人：可依民法§244聲請撤銷詐害債權行為，需評估被繼承人當時清償能力' });
-    }
-
-    // Determine level
-    let level = 'LOW';
-    if (score >= 70) level = 'CRITICAL';
-    else if (score >= 50) level = 'HIGH';
-    else if (score >= 25) level = 'MEDIUM';
-
-    const typeLabels = { gift_cash:'現金贈與', gift_property:'不動產贈與', gift_stock:'股票贈與', transfer_low:'低價出售', withdraw:'大額提款', insurance:'壽險保費', other:'其他' };
-    const recipientLabels = { heir:'繼承人', heir_spouse:'繼承人配偶', third:'第三人', unknown:'不明' };
-
-    return { ...tx, score, level, flags, daysBefore, typeLabel: typeLabels[tx.type] || tx.type, recipientLabel: recipientLabels[tx.recipient || 'unknown'] };
+    if (txDate && deathDate && !isNaN(txDate)) daysBefore = (deathDate - txDate) / 86400000;
+    let period = 'date-missing';
+    if (daysBefore !== null && daysBefore >= 0 && daysBefore <= 730) period = 'within-2-years';
+    else if (daysBefore !== null && daysBefore > 730) period = 'over-2-years';
+    else if (tx.date && !deathDate) period = 'death-date-missing';
+    const documents = [];
+    if (!tx.date) documents.push('異動日期或可佐證日期的資料');
+    if (!tx.type) documents.push('交易性質或契約名稱');
+    if (!tx.recipient || tx.recipient === 'unknown') documents.push('交易對象身分資料');
+    if (!tx.note) documents.push('交易原因、資金流向或用途說明');
+    if (tx.type === 'gift_property' || tx.type === 'transfer_low') documents.push('契約、權利異動資料及價款證明');
+    else if (tx.type === 'withdraw' || tx.type === 'gift_cash') documents.push('帳戶明細、匯款或付款證明');
+    else if (tx.type === 'insurance') documents.push('保單、要保人／受益人資料及保費紀錄');
+    const typeLabels = { gift_cash:'現金贈與', gift_property:'不動產贈與', gift_stock:'股票／有價證券贈與', transfer_low:'低價出售（輸入分類）', withdraw:'提款', insurance:'壽險保費', other:'其他' };
+    const recipientLabels = { heir:'繼承人', heir_spouse:'繼承人配偶', third:'第三人', unknown:'身分待確認' };
+    return { ...tx, daysBefore, period, documents, typeLabel:typeLabels[tx.type] || tx.type || '類型未填', recipientLabel:recipientLabels[tx.recipient || 'unknown'] };
   }
 
-  function fmtAmt(n) { return 'NT$ ' + (n * 10000).toLocaleString('zh-TW') + '（' + n + '萬）'; }
-  function fmtWan(n) { return n.toLocaleString('zh-TW') + ' 萬'; }
+  function fmtWan(n) { return Number(n || 0).toLocaleString('zh-TW') + ' 萬'; }
+  function periodLabel(r) {
+    if (r.period === 'within-2-years') return '死亡前 2 年內';
+    if (r.period === 'over-2-years') return '死亡前超過 2 年';
+    if (r.period === 'death-date-missing') return '待填死亡日期';
+    return '日期待補';
+  }
 
   function renderResults(results, deathDate, declaredAmt) {
-    const high = results.filter(r => r.level === 'HIGH' || r.level === 'CRITICAL').length;
-    const med = results.filter(r => r.level === 'MEDIUM').length;
-    const low = results.filter(r => r.level === 'LOW').length;
-    const totalScore = Math.min(100, Math.round(results.reduce((s, r) => s + r.score, 0) / results.length));
-
-    let overallLevel = 'LOW';
-    if (totalScore >= 70) overallLevel = 'CRITICAL';
-    else if (totalScore >= 50) overallLevel = 'HIGH';
-    else if (totalScore >= 25) overallLevel = 'MEDIUM';
-
-    const levelLabels = { CRITICAL:'極高風險', HIGH:'高風險', MEDIUM:'中度風險', LOW:'低風險' };
-    const levelDescs = {
-      CRITICAL: '存在多項重大脫產疑慮，建議立即委請律師介入調查並向國稅局申請調閱資料',
-      HIGH: '發現明顯財產移轉行為，建議律師詳細審查並保留相關證據',
-      MEDIUM: '部分異動需進一步核查，建議取得相關交易憑證確認合法性',
-      LOW: '財產異動符合一般常規，風險相對較低'
-    };
-
-    // 法條彙總（依追溯可行期間分 3 群）
-    // 群 1：0–2 年內 → 遺贈稅§15 稅面 + 民法§1148-1 債權人面 雙軌適用
-    // 群 2：2–10 年 → 僅民法§244 詐害撤銷可追溯（除斥期 10 年）
-    // 群 3：10 年以上 → 法律上幾乎無法追溯，僅供參考
-    const tx2yr   = results.filter(r => r.daysBefore !== null && r.daysBefore >= 0 && r.daysBefore <= 730);
-    const tx10yr  = results.filter(r => r.daysBefore !== null && r.daysBefore > 730 && r.daysBefore <= 3650);
-    const txOld   = results.filter(r => r.daysBefore === null || r.daysBefore > 3650 || r.daysBefore < 0);
-    const sum2yr  = tx2yr.reduce((s,r) => s + r.amount, 0);
-    const sum10yr = tx10yr.reduce((s,r) => s + r.amount, 0);
-    const sumOld  = txOld.reduce((s,r) => s + r.amount, 0);
-    const sumAll  = results.reduce((s,r) => s + r.amount, 0);
-
-    // 法條彙總框
-    const lawSumHTML = `
-    <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">依法條期間彙總</div>
-    <div class="law-summary">
-      <div class="law-sum-box ${tx2yr.length > 0 ? 'active-2yr' : ''}">
-        <div class="law-sum-label">遺贈稅§15 + 民法§1148-1<br>2 年內雙軌</div>
-        <div class="law-sum-amt">${fmtWan(sum2yr)}</div>
-        <div class="law-sum-count">${tx2yr.length} 筆・稅面併入課稅／債權人可追</div>
-      </div>
-      <div class="law-sum-box ${tx10yr.length > 0 ? 'active-6yr' : ''}">
-        <div class="law-sum-label">民法§244<br>2–10 年詐害撤銷</div>
-        <div class="law-sum-amt">${fmtWan(sum10yr)}</div>
-        <div class="law-sum-count">${tx10yr.length} 筆・需證明詐害意圖</div>
-      </div>
-      <div class="law-sum-box">
-        <div class="law-sum-label">無追溯法據<br>10 年以前</div>
-        <div class="law-sum-amt">${fmtWan(sumOld)}</div>
-        <div class="law-sum-count">${txOld.length} 筆・僅供參考</div>
-      </div>
-    </div>`;
-
-    // 差距分析框
-    let gapHTML = '';
-    if (declaredAmt > 0) {
-      const gap2 = sum2yr - declaredAmt;
-      const gapAll = sumAll - declaredAmt;
-      const gapClass = (n) => n > 0 ? 'danger' : 'ok';
-      const gapBadge = (n) => n > 0
-        ? `<span class="gap-badge danger">超出 ${fmtWan(n)}</span>`
-        : `<span class="gap-badge ok">未超出</span>`;
-      const gap10 = (sum2yr + sum10yr) - declaredAmt;
-      gapHTML = `
-      <div class="gap-box">
-        <div class="gap-box-title">差距分析 — 申報 vs 發現</div>
-        <div class="gap-row">
-          <span class="gap-label">申報遺產總額</span>
-          <span class="gap-val">${fmtWan(declaredAmt)}</span>
-        </div>
-        <div class="gap-row">
-          <span class="gap-label">2 年內可疑移轉（遺贈稅§15 + 民法§1148-1 雙軌）</span>
-          <span class="gap-val ${gapClass(gap2)}">${fmtWan(sum2yr)} ${gapBadge(gap2)}</span>
-        </div>
-        <div class="gap-row">
-          <span class="gap-label">2–10 年詐害撤銷區間（民法§244）</span>
-          <span class="gap-val ${gapClass(gap10)}">${fmtWan(sum2yr + sum10yr)} ${gapBadge(gap10)}</span>
-        </div>
-        <div class="gap-row">
-          <span class="gap-label">全部紀錄合計</span>
-          <span class="gap-val ${gapClass(gapAll)}">${fmtWan(sumAll)} ${gapBadge(gapAll)}</span>
-        </div>
-      </div>`;
-    }
-
-    document.getElementById('countHigh').textContent = high;
-    document.getElementById('countMed').textContent = med;
-    document.getElementById('countLow').textContent = low;
-
-    // 插入差距分析和法條彙總到結果頂端
-    const resultSection = document.getElementById('resultSection');
-    let extraBox = document.getElementById('extraAnalysis');
-    if (!extraBox) {
-      extraBox = document.createElement('div');
-      extraBox.id = 'extraAnalysis';
-      resultSection.insertBefore(extraBox, document.getElementById('overallRisk'));
-    }
-    extraBox.innerHTML = gapHTML + lawSumHTML;
-
-    const overallEl = document.getElementById('overallRisk');
-    overallEl.className = 'overall-risk ' + overallLevel;
-    document.getElementById('overallLabel').textContent = levelLabels[overallLevel];
-    document.getElementById('overallDesc').textContent = levelDescs[overallLevel];
-    document.getElementById('overallScore').textContent = totalScore;
-
-    document.getElementById('reportMeta').textContent = `分析日期：${new Date().toLocaleDateString('zh-TW')}${deathDate ? ' ｜ 被繼承人死亡日期：' + deathDate.toLocaleDateString('zh-TW') : ''} ｜ 共 ${results.length} 筆紀錄`;
-
-    const container = document.getElementById('txResults');
-    container.innerHTML = '';
-    results.sort((a, b) => b.score - a.score).forEach(r => {
-      const div = document.createElement('div');
-      div.className = 'tx-result';
-      const flagsHTML = r.flags.map(f => `<div class="tx-flag ${f.level}">▸ ${f.text}</div>`).join('');
-      div.innerHTML = `
-        <div class="tx-result-header ${r.level}">
-          <div class="tx-meta">
-            <div class="tx-date">${r.date || '日期未填'}${r.daysBefore !== null && r.daysBefore >= 0 ? ` ｜ 死亡前 ${Math.round(r.daysBefore)} 天` : r.daysBefore !== null ? ' ｜ 死亡後' : ''}</div>
-            <div class="tx-desc">${esc(r.typeLabel)} ▸ ${esc(r.recipientLabel)}${r.note ? ' — ' + esc(r.note) : ''}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <div class="tx-amount neg">NT$ ${(r.amount * 10000).toLocaleString('zh-TW')}</div>
-            <span class="tx-badge ${r.level}">${r.level === 'CRITICAL' ? '極高' : r.level === 'HIGH' ? '高' : r.level === 'MEDIUM' ? '中' : '低'}</span>
-          </div>
-        </div>
-        ${r.flags.length > 0 ? `<div class="tx-flags">${flagsHTML}</div>` : ''}`;
+    const within = results.filter(r => r.period === 'within-2-years');
+    const over = results.filter(r => r.period === 'over-2-years');
+    const incomplete = results.filter(r => r.period === 'date-missing' || r.period === 'death-date-missing');
+    const sum = list => list.reduce((n,r) => n + Number(r.amount || 0), 0);
+    const allSum = sum(results);
+    document.getElementById('countHigh').textContent = within.length;
+    document.getElementById('countMed').textContent = over.length;
+    document.getElementById('countLow').textContent = incomplete.length;
+    const overall = document.getElementById('overallRisk');
+    overall.className = 'overall-risk';
+    document.getElementById('overallLabel').textContent = '資料整理結果';
+    document.getElementById('overallDesc').textContent = '以下僅依輸入資料分組與加總，不判定交易效力、法律責任或可採取程序。';
+    document.getElementById('overallScore').textContent = results.length + ' 筆';
+    document.getElementById('reportMeta').textContent = `整理日期：${new Date().toLocaleDateString('zh-TW')}${deathDate ? ' ｜ 死亡日期：' + deathDate.toLocaleDateString('zh-TW') : ' ｜ 死亡日期未填'} ｜ 輸入金額合計：${fmtWan(allSum)}`;
+    let extra = document.getElementById('extraAnalysis');
+    if (!extra) { extra=document.createElement('div'); extra.id='extraAnalysis'; document.getElementById('resultSection').insertBefore(extra, overall); }
+    extra.innerHTML = `<div class="law-summary"><div class="law-sum-box"><div class="law-sum-label">死亡前 2 年內</div><div class="law-sum-amt">${fmtWan(sum(within))}</div><div class="law-sum-count">${within.length} 筆</div></div><div class="law-sum-box"><div class="law-sum-label">死亡前超過 2 年</div><div class="law-sum-amt">${fmtWan(sum(over))}</div><div class="law-sum-count">${over.length} 筆</div></div><div class="law-sum-box"><div class="law-sum-label">日期基準待補</div><div class="law-sum-amt">${fmtWan(sum(incomplete))}</div><div class="law-sum-count">${incomplete.length} 筆</div></div></div>${declaredAmt>0 ? `<div class="gap-box"><div class="gap-box-title">輸入金額並列核對</div><div class="gap-row"><span class="gap-label">使用者填寫的遺產申報總額</span><span class="gap-val">${fmtWan(declaredAmt)}</span></div><div class="gap-row"><span class="gap-label">本次異動紀錄輸入金額合計</span><span class="gap-val">${fmtWan(allSum)}</span></div><div style="font-size:11px;color:var(--muted);margin-top:10px">兩者用途與範圍可能不同，本頁不以差額推定漏報、贈與或可請求金額。</div></div>` : ''}`;
+    const container=document.getElementById('txResults'); container.innerHTML='';
+    results.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{
+      const div=document.createElement('div'); div.className='tx-result';
+      const docs=r.documents.map(d=>`<div class="tx-flag">▸ 待核對：${esc(d)}</div>`).join('');
+      div.innerHTML=`<div class="tx-result-header"><div class="tx-meta"><div class="tx-date">${esc(r.date)||'日期未填'}${r.daysBefore!==null ? ' ｜ 距死亡日 '+Math.round(r.daysBefore)+' 天' : ''}</div><div class="tx-desc">${esc(r.typeLabel)} ▸ ${esc(r.recipientLabel)}${r.note?' — '+esc(r.note):''}</div></div><div style="display:flex;align-items:center;gap:10px"><div class="tx-amount">NT$ ${(Number(r.amount||0)*10000).toLocaleString('zh-TW')}</div><span class="tx-badge">${periodLabel(r)}</span></div></div>${docs?`<div class="tx-flags">${docs}</div>`:''}`;
       container.appendChild(div);
     });
-
-    const laws = [];
-    if (results.some(r => r.daysBefore !== null && r.daysBefore <= 730)) {
-      laws.push('・<strong>遺產及贈與稅法第 15 條</strong>：被繼承人死亡前 <strong>2 年</strong>內贈與配偶、民法 §1138/§1140 各順序繼承人及其配偶之財產，應視為遺產總額併入課稅。');
-      laws.push('・<strong>民法第 1148-1 條</strong>：繼承人於繼承開始前 <strong>2 年</strong>內從被繼承人受贈之財產，視為所得遺產 — 僅被繼承人之債權人得主張（用於限定繼承責任範圍之計算）。');
-    }
-    if (results.some(r => r.daysBefore !== null && r.daysBefore > 730 && r.daysBefore <= 3650)) {
-      laws.push('・<strong>民法第 244 條</strong>：債務人所為有害及債權之行為，債權人得聲請法院撤銷之。');
-      laws.push('・<strong>民法第 245 條</strong>：前條撤銷權，自債權人知有撤銷原因時起 1 年間不行使，或自行為時起 10 年內消滅（除斥期間）。');
-    }
-    if (results.some(r => r.type === 'transfer_low')) laws.push('・<strong>遺產及贈與稅法第 5 條</strong>：以顯著不相當之代價讓與財產，其差額視為贈與。');
-    laws.push('・<strong>刑法第 356 條</strong>：損害債權罪，隱匿或毀棄財產情節重大者，可能涉及刑事責任。');
-
-    document.getElementById('lawRef').innerHTML = '⚖️ 相關法律依據：<br>' + laws.join('<br>');
-
-    // 建議後續調查步驟
-    const stepsHTML = `
-    <div style="margin-top:16px">
-      <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">建議後續調查步驟</div>
-      <div class="card" style="padding:16px 20px">
-        ${high > 0 ? `<div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-          <div style="font-size:12px;font-weight:600;color:var(--danger);margin-bottom:6px">🔴 高優先度</div>
-          <div style="font-size:12px;color:var(--ink);line-height:1.9">
-            ▸ 向<strong>財政部國稅局</strong>申請調閱被繼承人歷年贈與稅申報紀錄<br>
-            ▸ 向<strong>地政事務所</strong>申請不動產異動歷程謄本（近10年）<br>
-            ▸ 向<strong>金融監理單位</strong>申請銀行帳戶交易明細（需法院令狀）<br>
-            ▸ 確認各筆贈與是否有申報並繳納<strong>贈與稅</strong>
-          </div>
-        </div>` : ''}
-        ${med > 0 ? `<div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-          <div style="font-size:12px;font-weight:600;color:var(--warn);margin-bottom:6px">🟡 中優先度</div>
-          <div style="font-size:12px;color:var(--ink);line-height:1.9">
-            ▸ 蒐集各筆異動的<strong>原始憑證</strong>（匯款單、過戶證明、買賣契約）<br>
-            ▸ 確認不動產移轉是否以<strong>市價</strong>為基準，評估差額是否構成贈與<br>
-            ▸ 詢問相關當事人取得<strong>書面說明</strong>
-          </div>
-        </div>` : ''}
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px">📋 一般建議</div>
-          <div style="font-size:12px;color:var(--ink);line-height:1.9">
-            ▸ 本分析依遺贈稅§15（稅面）、民法§1148-1（限定繼承責任）、民法§244（詐害撤銷）進行初步篩查，<strong>不構成鑑定意見</strong><br>
-            ▸ 發現可疑異動後，建議向國稅局補申報或聲明異議，避免裁罰<br>
-            ▸ 情節重大者可考慮向地檢署提出<strong>刑法第356條</strong>（損害債權罪）告訴
-          </div>
-        </div>
-      </div>
-    </div>`;
-
-    document.getElementById('lawRef').insertAdjacentHTML('afterend', stepsHTML);
-    document.getElementById('resultSection').style.display = 'block';
-    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    initSaveButton(
-      'asset-detection',
-      `脫產偵測 ${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}`,
-      `風險分析結果`,
-      { ...analysisResult, _html: buildPrintHtml() }
-    );
+    document.getElementById('lawRef').innerHTML='⚖️ <strong>個案判斷界線</strong><br>時間、對象及金額只是整理欄位。是否屬贈與、應否申報、債權人能否主張、時效是否屆滿及可採取何種程序，均須核對完整事證與當時法規；本頁不作結論。';
+    document.getElementById('resultSection').style.display='block';
+    document.getElementById('resultSection').scrollIntoView({behavior:'smooth',block:'start'});
+    initSaveButton('asset-detection', `財產異動資料整理 ${new Date().toLocaleDateString('zh-TW')}`, '資料整理結果', { ...analysisResult, _html: buildPrintHtml() });
   }
 
-  // PDF report
   function buildPrintHtml() {
     if (!analysisResult) return '';
-    const { results, deathDate, declaredAmt } = analysisResult;
-    const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
-    const totalScore = Math.min(100, Math.round(results.reduce((s, r) => s + r.score, 0) / results.length));
-
-    const tx2yr   = results.filter(r => r.daysBefore !== null && r.daysBefore >= 0 && r.daysBefore <= 730);
-    const tx10yr  = results.filter(r => r.daysBefore !== null && r.daysBefore > 730 && r.daysBefore <= 3650);
-    const sum2yr  = tx2yr.reduce((s,r) => s + r.amount, 0);
-    const sum10yr = tx10yr.reduce((s,r) => s + r.amount, 0);
-    const sumAll  = results.reduce((s,r) => s + r.amount, 0);
-    let overallLevel = 'LOW';
-    if (totalScore >= 70) overallLevel = 'CRITICAL';
-    else if (totalScore >= 50) overallLevel = 'HIGH';
-    else if (totalScore >= 25) overallLevel = 'MEDIUM';
-    const levelLabels = { CRITICAL:'極高風險', HIGH:'高風險', MEDIUM:'中度風險', LOW:'低風險' };
-
-    let txHTML = '';
-    results.sort((a, b) => b.score - a.score).forEach(r => {
-      const flagsHTML = r.flags.map(f => `<li style="color:${f.level === 'alert' ? 'var(--danger)' : '#d4691e'}">${f.text}</li>`).join('');
-      txHTML += `<tr>
-        <td>${r.date || '—'}</td>
-        <td style="font-family:monospace">NT$ ${(r.amount * 10000).toLocaleString('zh-TW')}</td>
-        <td>${r.typeLabel}</td>
-        <td>${esc(r.recipientLabel) || '—'}${r.note ? '・' + esc(r.note) : ''}</td>
-        <td style="color:${r.level === 'CRITICAL' || r.level === 'HIGH' ? 'var(--danger)' : r.level === 'MEDIUM' ? '#d4691e' : 'var(--success)'};font-weight:600">${r.level === 'CRITICAL' ? '極高' : r.level === 'HIGH' ? '高' : r.level === 'MEDIUM' ? '中' : '低'}</td>
-      </tr>
-      ${r.flags.length > 0 ? `<tr><td colspan="5" style="padding:4px 12px 10px;background:#fafafa"><ul style="font-size:11px;margin-left:16px">${flagsHTML}</ul></td></tr>` : ''}`;
-    });
-
-    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
-<title>InheritancePro 脫產風險分析報告</title>
-<style>
-  body { font-family: 'Noto Sans TC', sans-serif; padding: 40px; max-width: 750px; margin: 0 auto; font-size: 13px; color: var(--ink); }
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap');
-  .header { border-bottom: 3px solid var(--ink); padding-bottom: 18px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .logo { font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; }
-  .logo span { color: var(--gold); }
-  .badge { background: var(--danger); color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 3px; margin-left: 10px; }
-  .meta { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.8; }
-  .risk-banner { padding: 16px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .risk-banner.CRITICAL { background: #fdf0ef; border: 2px solid var(--danger); }
-  .risk-banner.HIGH { background: #fef0ea; border: 2px solid #d4691e; }
-  .risk-banner.MEDIUM { background: #fefbea; border: 2px solid #c9a227; }
-  .risk-banner.LOW { background: #edf7f1; border: 2px solid var(--success); }
-  h2 { font-family: 'Noto Serif TC', serif; font-size: 16px; margin: 20px 0 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th { background: var(--paper); padding: 8px 10px; text-align: left; font-weight: 500; border-bottom: 2px solid var(--border); }
-  td { padding: 8px 10px; border-bottom: 1px solid var(--soft); vertical-align: top; }
-  .law-box { background: #f0f4f8; border-left: 3px solid #2a4a6c; padding: 12px 14px; font-size: 11px; line-height: 1.8; margin-top: 20px; border-radius: 0 6px 6px 0; }
-  .footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); text-align: center; line-height: 1.8; }
-  @media print { body { padding: 20px; } }
-</style></head><body>
-<div class="header">
-  <div>
-    <div class="logo">Inheritance<span>Pro</span><span class="badge">脫產偵測</span></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:4px">財產異動風險分析報告</div>
-  </div>
-  <div class="meta">
-    產出日期：${today}<br>
-    ${deathDate ? '死亡日期：' + deathDate.toLocaleDateString('zh-TW') + '<br>' : ''}
-    分析筆數：${results.length} 筆
-  </div>
-</div>
-<div class="risk-banner ${overallLevel}">
-  <div>
-    <div style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;color:${overallLevel === 'CRITICAL' || overallLevel === 'HIGH' ? 'var(--danger)' : overallLevel === 'MEDIUM' ? 'var(--gold)' : 'var(--success)'}">${levelLabels[overallLevel]}</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:3px">綜合風險評分</div>
-  </div>
-  <div style="font-size:36px;font-weight:600;color:${overallLevel === 'CRITICAL' || overallLevel === 'HIGH' ? 'var(--danger)' : overallLevel === 'MEDIUM' ? 'var(--gold)' : 'var(--success)'}">${totalScore}</div>
-</div>
-${declaredAmt > 0 ? `
-<h2>差距分析</h2>
-<table style="margin-bottom:16px"><thead><tr><th>項目</th><th>金額</th><th>備註</th></tr></thead><tbody>
-<tr><td>申報遺產總額</td><td style="font-family:monospace">${fmtWan(declaredAmt)}</td><td>—</td></tr>
-<tr><td>2 年內可疑移轉（遺贈稅§15 + 民法§1148-1 雙軌）</td><td style="font-family:monospace;color:${sum2yr > declaredAmt ? 'var(--danger)':'var(--success)'}">${fmtWan(sum2yr)}</td><td>${tx2yr.length}筆・${sum2yr > declaredAmt ? '超出 '+fmtWan(sum2yr-declaredAmt) : '未超出申報額'}</td></tr>
-<tr><td>2–10 年詐害撤銷區間（民法§244）</td><td style="font-family:monospace;color:${(sum2yr+sum10yr) > declaredAmt ? 'var(--danger)':'var(--success)'}">${fmtWan(sum2yr+sum10yr)}</td><td>${tx2yr.length+tx10yr.length}筆・${(sum2yr+sum10yr) > declaredAmt ? '超出 '+fmtWan(sum2yr+sum10yr-declaredAmt) : '未超出申報額'}</td></tr>
-<tr><td>全部紀錄合計</td><td style="font-family:monospace">${fmtWan(sumAll)}</td><td>${results.length}筆</td></tr>
-</tbody></table>` : ''}
-<h2>各筆異動風險明細</h2>
-<table><thead><tr><th>日期</th><th>金額</th><th>類型</th><th>受贈人・說明</th><th>風險</th></tr></thead><tbody>${txHTML}</tbody></table>
-<div class="law-box">
-  ⚖️ 相關法律依據<br>
-  ・<strong>遺贈稅法第 15 條</strong>：死亡前 2 年內贈與配偶／繼承人／繼承人配偶之財產，視為遺產總額課稅。<br>
-  ・<strong>民法第 1148-1 條</strong>：繼承人於繼承前 2 年內受贈，視為所得遺產（僅被繼承人債權人得主張，用於限定繼承責任範圍）。<br>
-  ・<strong>民法第 244 條</strong>：債務人詐害債權之行為，債權人得聲請法院撤銷。<br>
-  ・<strong>民法第 245 條</strong>：前條撤銷權，自知悉起 1 年、行為起 10 年內消滅（除斥期間）。<br>
-  ・<strong>遺贈稅法第 5 條</strong>：顯著不相當代價讓與之差額視為贈與。<br>
-  ・<strong>刑法第 356 條</strong>：損害債權罪。
-</div>
-<div class="footer">
-  © ${new Date().getFullYear()} InheritancePro &nbsp;·&nbsp; inheritance.choulegal.com<br>
-  本報告由系統自動分析產生，僅供本人初步參考，不構成法律意見。如需進一步處理建議諮詢執業律師。
-</div>
-<script defer src="js/coffee-button.js"><\/script>
-</body></html>`;
-
-    return html;
+    const {results,deathDate,declaredAmt}=analysisResult;
+    const allSum=results.reduce((n,r)=>n+Number(r.amount||0),0);
+    const rows=results.map(r=>`<tr><td>${esc(r.date)||'—'}</td><td>NT$ ${(Number(r.amount||0)*10000).toLocaleString('zh-TW')}</td><td>${esc(r.typeLabel)}</td><td>${esc(r.recipientLabel)}</td><td>${periodLabel(r)}</td><td>${r.documents.map(esc).join('；')||'—'}</td></tr>`).join('');
+    return `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 財產異動資料整理</title><style>body{font-family:sans-serif;padding:40px;max-width:900px;margin:auto;color:#17202a}h1{font-size:22px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}.note{margin-top:20px;padding:14px;background:#f3f5f7;line-height:1.7}</style></head><body><h1>財產異動資料整理</h1><p>產出日期：${new Date().toLocaleDateString('zh-TW')}<br>${deathDate?'死亡日期：'+deathDate.toLocaleDateString('zh-TW')+'<br>':''}紀錄：${results.length} 筆｜輸入金額合計：${fmtWan(allSum)}${declaredAmt>0?'<br>使用者填寫的遺產申報總額：'+fmtWan(declaredAmt):''}</p><table><thead><tr><th>日期</th><th>輸入金額</th><th>類型</th><th>對象</th><th>時間分組</th><th>待補文件</th></tr></thead><tbody>${rows}</tbody></table><div class="note"><strong>個案判斷界線</strong><br>本報告只整理使用者輸入的資料，未核實交易、市價、權利範圍或申報紀錄，也不判定課稅、返還、撤銷、刑事責任或訴訟結果。請攜帶原始文件向合適的專業人士核對。</div></body></html>`;
   }
 
   async function downloadReport() {
     const html = buildPrintHtml();
     if (!html) return;
-    await exportPDF(html, 'InheritancePro-脫產風險分析');
+    await exportPDF(html, 'InheritancePro-財產異動資料整理');
   }
 
 </script>

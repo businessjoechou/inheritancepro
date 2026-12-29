@@ -8,13 +8,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>消滅時效計算器｜InheritancePro</title>
-<meta name="twitter:description" content="依中華民國民法計算各類請求權消滅時效，涵蓋一般15年、定期給付5年、侵權2+10年等，自動計算截止日與剩餘天數。">
-<meta name="description" content="依中華民國民法計算各類請求權消滅時效，涵蓋一般15年、定期給付5年、侵權2+10年等，自動計算截止日與剩餘天數。">
+<meta name="twitter:description" content="依使用者選擇與輸入日期顯示民法期間的日曆推算；不認定請求權類型、法律起算點、中斷或時效效果。">
+<meta name="description" content="依使用者選擇與輸入日期顯示民法期間的日曆推算；不認定請求權類型、法律起算點、中斷或時效效果。">
 <meta name="keywords" content="消滅時效,時效計算,民法第125條,民法第126條,民法第127條,侵權行為時效,請求權時效,中華民國民法">
 <meta name="robots" content="index, follow">
 <meta name="author" content="InheritancePro">
 <meta property="og:title" content="消滅時效計算器｜InheritancePro">
-<meta property="og:description" content="依中華民國民法計算各類請求權消滅時效，一般15年、定期給付5年、侵權行為2年，自動計算截止日與剩餘天數。">
+<meta property="og:description" content="顯示輸入日期加上法定期間的日曆推算，起算點與法律效果仍須依個案確認。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inheritance.choulegal.com/prescription.html">
 <meta property="og:site_name" content="InheritancePro">
@@ -30,7 +30,7 @@
 <script src="js/pdf-export.js"></script>
 <script src="js/persona.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"消滅時效計算器","description":"依中華民國民法計算各類請求權消滅時效，涵蓋一般15年、定期給付5年、侵權行為2年，自動計算截止日。","url":"https://inheritance.choulegal.com/prescription.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro","url":"https://inheritance.choulegal.com"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"消滅時效日曆試算","description":"依使用者選擇與輸入日期顯示法定期間的日曆推算；不作成個案時效法律認定。","url":"https://inheritance.choulegal.com/prescription.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro","url":"https://inheritance.choulegal.com"}}
 </script>
 <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
   "step": [
     {"@type": "HowToStep", "position": 1, "name": "選擇請求權類型", "text": "從一般請求權（民法§125 十五年）、定期給付（§126 五年）、§127 二年特定職業報酬、侵權行為（民法§197 雙重時效）、繼承回復請求權（民法§1146）等類別中選擇對應之請求權。"},
     {"@type": "HowToStep", "position": 2, "name": "輸入起算日期", "text": "依民法§128，消滅時效自請求權可行使時起算。一般請求權輸入「請求權可行使日」；侵權行為與繼承回復請求權則須分別輸入「主觀知悉日」（2 年）與「客觀事故發生日」（10 年）。"},
-    {"@type": "HowToStep", "position": 3, "name": "查看截止日與中斷選項", "text": "結果頁顯示時效截止日（民國年月日）、剩餘天數與時效時間軸。如已起訴、聲請調解或取得債務人書面承認（民法§129），可於下方輸入中斷日期重新計算。注意：催告依§130 須於 6 個月內起訴，否則視為未中斷。"}
+    {"@type": "HowToStep", "position": 3, "name": "查看截止日與中斷選項", "text": "結果頁顯示試算截止日與剩餘天數。民法§129、§130的中斷效果取決於實際程序與後續行為；本頁不會只憑催告日期產生新的時效截止日。"}
   ]
 }
 </script>
@@ -64,8 +64,8 @@
     {"@type": "Question", "name": "侵權行為的 2 年和 10 年怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§197 第 1 項，侵權行為損害賠償請求權有雙重時效：自請求權人知有損害及賠償義務人時起 2 年（主觀時效），自有侵權行為時起逾 10 年者亦同（客觀時效），以先到期者為準。例如車禍當日即知加害人，2 年屆滿時 10 年仍未到，即以 2 年時效為準；若多年後才查出加害人，仍受 10 年絕對時效限制。"}},
     {"@type": "Question", "name": "時效完成後債務人一定可以拒絕給付嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§144 第 1 項：時效完成後，債務人得拒絕給付。但此為「抗辯權」，須由債務人主動主張，法院不得依職權適用。同條第 2 項另規定：時效完成後所為之承認，不得以不知時效為理由請求返還；以契約承認該債務或提出擔保者亦同。換言之，債務人若已自願清償或書面承認，不得事後以時效完成為由請求返還。"}},
     {"@type": "Question", "name": "如何中斷時效？哪些行為有效？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§129，時效因下列事由而中斷：①請求（民法§130 催告須於 6 個月內起訴否則視為未中斷）；②承認（債務人書面承認最有力）；③起訴。與起訴有同一效力者包括：依督促程序聲請發支付命令、聲請調解或提付仲裁、申報和解債權或破產債權、告知訴訟、開始執行行為或聲請強制執行（民法§129 第 2 項）。中斷後重新起算（民法§137）。"}},
-    {"@type": "Question", "name": "催告（書面請求）真的可以中斷時效嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以暫時中斷，但效力有限。依民法§130：時效因請求而中斷者，若於請求後 6 個月內不起訴，視為不中斷。換言之，單純發存證信函催告，僅讓時效暫停 6 個月，仍須在 6 個月內起訴或聲請支付命令，否則中斷效力溯及消滅，時效仍依原期間計算。"}},
-    {"@type": "Question", "name": "繼承回復請求權的時效怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "依民法§1146 第 2 項，繼承回復請求權自知悉被侵害之時起 2 年不行使而消滅；自繼承開始時起逾 10 年者亦同。但司法院釋字第 771 號解釋（2018 年）已宣告「自繼承開始時起逾 10 年」部分違憲失效，認為違反憲法保障人民財產權之意旨。實務上目前改依一般消滅時效（§125 十五年）或依個案類推 10 年，見解分歧，請諮詢律師個案判斷。"}},
+    {"@type": "Question", "name": "催告（書面請求）真的可以中斷時效嗎？", "acceptedAnswer": {"@type": "Answer", "text": "民法§129將請求列為中斷事由，但§130規定：因請求而中斷者，若請求後6個月內不起訴，視為不中斷。§129第2項另列與起訴有同一效力的程序。是否已完成適當程序及其效力，須依案件與文件判斷，不能把催告理解成時效自動暫停6個月。"}},
+    {"@type": "Question", "name": "繼承回復請求權的時效怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "民法第1146條第2項仍記載：自知悉被侵害時起2年；自繼承開始時起逾10年者亦同。司法院釋字第771號處理的是時效完成後不使真正繼承人喪失已取得的繼承權，並確認繼承回復請求權與個別物上請求權分別獨立併存；不是宣告第1146條的10年文字失效。個別物上請求權的時效仍須依解釋意旨與個案標的判斷。"}},
     {"@type": "Question", "name": "勞工的薪資請求權時效是幾年？", "acceptedAnswer": {"@type": "Answer", "text": "工資、加班費、特休未休工資等屬定期給付，依民法§126 適用 5 年消滅時效。各期薪資自原應給付日起各自起算 5 年。例如 2020 年 3 月之加班費，至 2025 年 3 月時效屆滿。建議勞工保留出勤紀錄、薪資單，遇到欠薪儘速向勞工局申訴或起訴以中斷時效。"}}
   ]
 }
@@ -140,10 +140,23 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Inheritance<span>Pro</span></div>
     <div class="page-sub">消滅時效計算機</div>
   </a>
@@ -154,13 +167,13 @@
 </header>
 <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:50%"></div></div>
 
-<main>
+<main id="main-content">
 
   <!-- Step 1：選擇類型 + 輸入日期 -->
   <div class="step active" id="step1">
     <div class="step-label">Step 1 of 2 · 請求權資訊</div>
     <h1>消滅時效計算</h1>
-    <p class="subtitle">選擇請求權類型，系統依民法規定自動計算時效截止日與剩餘天數。</p>
+    <p class="subtitle">選擇類型並輸入你主張的起算日，本頁只顯示日曆推算。請求權類型、真正起算點、中斷、不完成與時效效果仍須依文件確認。</p>
 
     <div class="card">
       <div class="input-group">
@@ -300,14 +313,14 @@
 
     <div class="card" id="dateCard">
       <div class="input-group" id="startDateGroup">
-        <label id="startDateLabel">請求權可行使日（起算日）</label>
+        <label for="startDate" id="startDateLabel">請求權可行使日（起算日）</label>
         <input type="date" id="startDate">
         <div class="law-note" id="startDateNote" style="margin-top:8px">
           民法第128條：消滅時效，自請求權可行使時起算。以不行為為目的之請求權，自為行為時起算。
         </div>
       </div>
       <div class="input-group" id="tortDateGroup" style="display:none">
-        <label>侵權行為發生日（10年客觀時效起算）</label>
+        <label for="tortDate">侵權行為發生日（10年客觀時效起算）</label>
         <input type="date" id="tortDate">
         <div class="law-note" style="margin-top:8px">
           民法第197條：侵權行為損害賠償請求權，自知有損害及賠償義務人時起2年；自有侵權行為時起，逾10年者亦同。
@@ -321,7 +334,7 @@
   <div class="step" id="step2">
     <div class="step-label">結果 · 消滅時效分析</div>
     <h2>時效計算結果</h2>
-    <p class="subtitle">依民法規定計算，以下為本案請求權之時效截止日與現況。</p>
+    <p class="subtitle">以下是依輸入值產生的日曆推算，不是本案時效已完成、尚未完成或請求權消滅的法律結論。</p>
     <div id="resultContent"></div>
     <div id="save-btn-container"></div>
 
@@ -331,7 +344,7 @@
       <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
         <li><strong>選擇請求權類型：</strong>一般請求權（&sect;125 十五年）、定期給付（&sect;126 五年）、&sect;127 二年特定職業報酬、侵權行為（&sect;197 雙重時效）、繼承回復請求權（&sect;1146）等。</li>
         <li><strong>輸入起算日期：</strong>依民法&sect;128 自請求權可行使時起算；侵權行為與繼承回復請求權需分別輸入主觀知悉日（2 年）與客觀事故發生日（10 年）。</li>
-        <li><strong>查看截止日與中斷選項：</strong>結果顯示時效截止日與剩餘天數。如已起訴、聲請調解或取得書面承認（&sect;129），可輸入中斷日期重算；催告依&sect;130 須於 6 個月內起訴。</li>
+        <li><strong>查看截止日與中斷選項：</strong>結果顯示試算截止日與剩餘天數。中斷效果須依&sect;129、&sect;130及實際程序確認；本頁不會只憑催告日期產生新截止日。</li>
       </ol>
     </section>
 
@@ -356,11 +369,11 @@
       </div>
       <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
         <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">催告（書面請求）真的可以中斷時效嗎？</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.8">依&sect;130，請求中斷時效，若 6 個月內不起訴，視為不中斷。單純發存證信函催告僅讓時效暫停 6 個月，仍須在 6 個月內起訴或聲請支付命令。</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.8">民法&sect;129將請求列為中斷事由，但&sect;130規定：請求後6個月內不起訴，視為不中斷。&sect;129第2項另列與起訴有同一效力的程序。這不是「自動暫停6個月」，仍須依案件確認後續程序與法律效果。</div>
       </div>
       <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
         <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">繼承回復請求權的時效怎麼算？</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法&sect;1146 第 2 項，自知悉被侵害起 2 年；自繼承開始起逾 10 年者亦同。但司法院釋字第 771 號（2018）已宣告「10 年」部分違憲失效，實務改依&sect;125 十五年或依個案類推 10 年，見解分歧。</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.8">民法&sect;1146 第 2 項仍記載知悉被侵害起 2 年及繼承開始起 10 年。司法院釋字第 771 號處理的是時效完成後的效果，確認真正繼承人不因此喪失已取得的繼承權，且繼承回復與個別物上請求權分別獨立併存；不是宣告 10 年文字失效。</div>
       </div>
       <div style="padding:14px 0">
         <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">勞工的薪資請求權時效是幾年？</div>
@@ -371,11 +384,12 @@
     <div style="background:#eef3fa;border:1.5px solid #3a5a80;border-radius:12px;padding:16px 20px;margin-top:16px">
       <div style="font-size:12px;font-weight:700;color:#1a3a5c;letter-spacing:0.04em;margin-bottom:10px">自保須知：時效快到期時可以做什麼</div>
       <div style="font-size:12px;color:#1a2a3a;line-height:1.9">
-        <strong>怎麼中斷時效（民法§129）</strong>：向法院起訴、聲請調解、聲請支付命令、聲請假扣押或假處分，都可以中斷時效。中斷後時效會重新從零開始計算。<br>
-        <strong>寄存證信函只能撐 6 個月（民法§130）</strong>：單純發存證信函催告，只能讓時效暫停 6 個月。催告後 <strong>6 個月內一定要起訴</strong>，否則等於沒催告，時效照舊計算。<br>
+        <strong>怎麼中斷時效（民法§129）</strong>：法律列有請求、承認及起訴等事由，並將特定程序視為起訴。個別程序是否符合要件、何時重新起算，須依後續程序與民法§130至§137判斷。<br>
+        <strong>催告不是自動延長6個月（民法§130）</strong>：請求雖是§129的中斷事由，但請求後6個月內不起訴，依法視為不中斷；§129第2項另列與起訴有同一效力的程序。請在期限前確認並採取適當程序。<br>
         <strong>特殊情況可以延長（民法§139至§143）</strong>：如果因為天災、沒有法定代理人等原因無法行使權利，時效在障礙消除後 <strong>6 個月內</strong>不會到期，可以爭取更多時間。<br>
-        <strong>對方說已經過時效了怎麼辦</strong>：先確認有沒有發生過中斷（例如曾經催告、對方曾書面承認欠款），如果有，時效可能還沒到。如果確實已過時效，還可以考慮改用不當得利或侵權行為等其他法律途徑主張。<br>
-        <strong>繼承相關的時效要特別注意</strong>：繼承回復請求權依民法§1146，知悉被侵害起 <strong>2 年</strong>內要提出。原本「繼承開始起 10 年」的限制，已被 <strong>釋字第 771 號</strong>宣告違憲失效，目前實務上改依民法§125 的 15 年一般時效或依個案認定 10 年，各法院見解不同。特留分被侵害時的行使期限，民法也沒有明文規定，建議盡早諮詢律師。
+        <strong>對方主張已過時效怎麼辦</strong>：先整理請求、承認、起訴及其他法定程序的日期與證明。不同請求權有各自構成要件，不能只為避開時效就改用另一法律基礎，應由專業人士依事實判斷。<br>
+        <strong>繼承相關的時效要特別注意</strong>：民法§1146 第 2 項仍記載知悉被侵害起 2 年及繼承開始起 10 年。釋字第 771 號確認時效完成不使真正繼承人喪失已取得的繼承權，且個別物上請求權另行併存；各請求權與標的仍須分別確認。特留分扣減權的期間本頁不自動試算。
+        <br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" target="_blank" rel="noopener noreferrer">官方法源：全國法規資料庫「民法」</a>；<a href="https://cons.judicial.gov.tw/docdata.aspx?fid=100&id=310952" target="_blank" rel="noopener noreferrer">司法院釋字第 771 號</a>（本頁核對日：2026-07-26）
       </div>
     </div>
   </div>
@@ -385,6 +399,10 @@
        data-formula-ids="core-inheritance.damages.statuteOfLimitations"></div>
   <script defer src="js/law-basis.js"></script>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <div class="nav-bar" id="navBar">
@@ -407,7 +425,7 @@
     merchant:   { years: 2,  label: '商品、製造物代價', law: '民法第127條第8款', note: '商人、製造人、手工業人所供給商品及產物之代價，自交付商品時起算。' },
     tort:       { years: 2,  label: '侵權行為損害賠償', law: '民法第197條', note: '雙重時效：①知悉損害及賠償義務人起2年；②侵權行為發生起10年。以先屆至者為準。', isTort: true },
     inheritance_recovery: { years: 2, label: '繼承回復請求權', law: '民法第1146條', note: '雙重時效：①知悉繼承權被侵害起2年；②自繼承開始時起10年。以先屆至者為準。', isTort: true, tortLabel: '繼承開始日（被繼承人死亡日，10年客觀時效起算）', startLabel: '知悉繼承權被侵害日（2年主觀時效起算）' },
-    forced_share: { years: 2, label: '特留分扣減權（§1225）', law: '民法第1225條', note: '扣減權行使期限民法未明文，實務及學說分別援用民法§1146（知悉起2年／繼承開始起10年）或民法§197 之 2（知悉起2年／行為起10年），見解分歧。本欄以較保守的 2 年主觀時效顯示，實際應諮詢律師。' },
+    forced_share: { years: null, label: '特留分扣減權（民法第1225條）', law: '民法第1225條', note: '民法第1225條未明定扣減權行使期間，本頁不套用自選的2年或10年期間。', unsupported: true },
     labor:      { years: 5,  label: '勞工薪資請求權', law: '民法第126條（勞基法準用）', note: '工資、加班費各期各自起算，自原應給付日起5年。特休未休工資亦同。' },
   };
 
@@ -440,10 +458,25 @@
   }
 
   function calculate() {
+    const cfg = typeConfig[selectedType];
+    if (cfg.unsupported) {
+      document.getElementById('resultContent').innerHTML = `
+        <div class="card">
+          <div class="step-label">本頁不產生期限</div>
+          <h2>特留分扣減權期間須個案查核</h2>
+          <p class="subtitle">民法第1225條規定扣減權，但未在該條明定行使期間。本頁不以未經個案確認的2年、10年或15年產生截止日。</p>
+          <div class="law-note"><strong>請先整理：</strong>繼承開始日、知悉侵害內容與對象的日期、遺囑及贈與文件、遺產標的與已採取程序，再由專業人士確認可主張的請求權及期間。</div>
+        </div>`;
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step2').classList.add('active');
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('navBar').innerHTML = `<button class="btn btn-secondary" onclick="reset()">← 重新選擇</button>`;
+      window.scrollTo(0, 0);
+      return;
+    }
     const startDateVal = document.getElementById('startDate').value;
     if (!startDateVal) { alert('請輸入起算日期'); return; }
 
-    const cfg = typeConfig[selectedType];
     const startDate = parseLocalDate(startDateVal);
 
     if (cfg.isTort) {
@@ -472,11 +505,10 @@
   function daysLeft(d) { const t=new Date(); t.setHours(0,0,0,0); const dt=new Date(d); dt.setHours(0,0,0,0); return Math.ceil((dt-t)/86400000); }
 
   function statusBox(remaining, deadline) {
-    if (remaining < 0) return `<div class="danger-box">✕ 請求權消滅時效已完成（${Math.abs(remaining)} 天前到期）。債務人得拒絕給付（民法第144條抗辯權）。若仍有必要，建議確認是否有中斷或不完成事由，或另行評估其他救濟途徑。</div>`;
-    if (remaining === 0) return `<div class="danger-box">⚠ 消滅時效今日到期，請立即採取中斷時效措施（起訴、聲請調解或取得債務人書面承認）。</div>`;
-    if (remaining <= 30) return `<div class="danger-box">⚠ 消滅時效僅剩 <strong>${remaining} 天</strong>，請立即起訴或採取中斷措施，否則請求權將消滅。</div>`;
-    if (remaining <= 90) return `<div class="warn-box">注意：消滅時效剩餘 <strong>${remaining} 天</strong>，建議盡快起訴或取得債務人書面承認以中斷時效。</div>`;
-    return '';
+    if (remaining < 0) return `<div class="danger-box">依輸入起算日推算的日期早於今天 ${Math.abs(remaining)} 天。這不代表法院已認定時效完成；請立即核對請求權類型、起算點及中斷、不完成等事由。</div>`;
+    if (remaining === 0) return `<div class="danger-box">依輸入值推算的日期是今天。這不是法律期限認定；請儘速攜帶原始文件確認可採程序。</div>`;
+    if (remaining <= 90) return `<div class="warn-box">依輸入值推算距該日期 <strong>${remaining} 天</strong>。本頁不判斷時效是否仍進行或何種行為有效，請儘速確認。</div>`;
+    return `<div class="warn-box">以下日期只把輸入日加上所選期間，不認定法律上的起算日或時效效果。</div>`;
   }
 
   function countdownClass(remaining) {
@@ -489,11 +521,9 @@
   function renderNormalResults(startDate, cfg) {
     const deadline = addYears(startDate, cfg.years);
     const remaining = daysLeft(deadline);
-    const requestWindow = addMonths(deadline, -6); // 6個月前提出請求仍有意義
-
     document.getElementById('resultContent').innerHTML = `
       <div class="result-hero">
-        <div class="result-hero-label">消滅時效截止日（${cfg.law}）</div>
+        <div class="result-hero-label">依輸入日加 ${cfg.years} 年的日曆推算（${cfg.law}）</div>
         <div class="result-hero-date">${fmtDate(deadline)}</div>
         <div class="result-hero-sub">${fmtROC(deadline)}｜時效期間 ${cfg.years} 年</div>
       </div>
@@ -506,7 +536,7 @@
           <span style="font-size:11px;color:var(--muted)">今日 ${fmtDate(new Date())}</span>
         </div>
         <div>
-          <div class="countdown-days ${countdownClass(remaining)}">${remaining < 0 ? '已消滅' : remaining}</div>
+          <div class="countdown-days ${countdownClass(remaining)}">${remaining < 0 ? '日期已過' : remaining}</div>
           <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);text-align:right">${remaining < 0 ? '' : '天'}</div>
         </div>
       </div>
@@ -521,20 +551,11 @@
           </div>
           <div class="dual-row-date">${fmtDate(startDate)}</div>
         </div>
-        ${remaining > 30 ? `
-        <div class="dual-row">
-          <div class="dual-dot dot-warn"></div>
-          <div class="dual-row-info">
-            <div class="dual-row-label">建議最晚採取行動日</div>
-            <div class="dual-row-desc">距截止前6個月，提出請求或起訴以中斷時效</div>
-          </div>
-          <div class="dual-row-date">${fmtDate(requestWindow)}</div>
-        </div>` : ''}
         <div class="dual-row">
           <div class="dual-dot dot-deadline"></div>
           <div class="dual-row-info">
-            <div class="dual-row-label">消滅時效截止日</div>
-            <div class="dual-row-desc">${cfg.years} 年期滿（${cfg.law}）</div>
+            <div class="dual-row-label">期間相加的試算日</div>
+            <div class="dual-row-desc">輸入日加 ${cfg.years} 年；法定期間計算及末日仍須確認</div>
           </div>
           <div class="dual-row-date" style="color:var(--danger);font-weight:600">${fmtDate(deadline)}</div>
         </div>
@@ -546,7 +567,7 @@
         <div class="law-note">
           <strong>${cfg.law}</strong>：${cfg.note}<br><br>
           <strong>民法第144條</strong>：時效完成後，債務人得拒絕給付。但時效利益得拋棄，且不得預先拋棄。法院不得依職權適用，須由債務人主張。<br><br>
-          <strong>民法第129條</strong>：時效因起訴、聲請調解、仲裁、強制執行，或債務人承認債務而中斷；中斷後重新起算。<br><br>
+          <strong>民法第129條</strong>：時效因請求、承認及起訴而中斷；同條第2項另列與起訴有同一效力的程序。是否符合要件與重新起算點，須連同後續程序確認。<br><br>
           <strong>民法第130條</strong>：請求（催告）後若未於6個月內起訴，視為未中斷。
         </div>
       </div>
@@ -557,15 +578,20 @@
     initSaveButton(
       'prescription',
       `消滅時效 - ${typeConfig[selectedType]?.label||''} ${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}`,
-      `截止日：${deadlineStr}`,
+      `日曆試算日：${deadlineStr}`,
       { claimType: selectedType, startDate: startDate.toISOString(), _html: buildPrintHtml() }
     );
   }
 
   function renderTortResults(knowledgeDate, tortDate) {
+    const isInheritance = selectedType === 'inheritance_recovery';
+    const lawName = isInheritance ? '民法第1146條第2項' : '民法第197條第1項';
+    const eventLabel = isInheritance ? '繼承開始日' : '侵權行為發生日';
+    const knowledgeLabel = isInheritance ? '知悉繼承權被侵害日' : '知悉損害及賠償義務人日';
+    const periodTitle = isInheritance ? '繼承回復請求權的兩段期間' : '侵權行為損害賠償的兩段期間';
     const subjective = addYears(knowledgeDate, 2);   // 知悉起2年
-    const objective  = addYears(tortDate, 10);        // 侵權行為起10年
-    const effective  = subjective < objective ? subjective : objective; // 以先到期者為準
+    const objective  = addYears(tortDate, 10);
+    const effective  = subjective < objective ? subjective : objective;
 
     const remSubj = daysLeft(subjective);
     const remObj  = daysLeft(objective);
@@ -575,9 +601,9 @@
 
     document.getElementById('resultContent').innerHTML = `
       <div class="result-hero">
-        <div class="result-hero-label">有效截止日（以先屆至者為準）</div>
+        <div class="result-hero-label">兩個輸入日期的較早日曆推算</div>
         <div class="result-hero-date">${fmtDate(effective)}</div>
-        <div class="result-hero-sub">${isSubjFirst ? '2年主觀時效先到期' : '10年客觀時效先到期'}｜民法第197條</div>
+        <div class="result-hero-sub">${isSubjFirst ? '輸入知悉日加2年較早' : '輸入事件日加10年較早'}｜${lawName}</div>
       </div>
 
       ${statusBox(remEff, effective)}
@@ -588,42 +614,42 @@
           <span style="font-size:11px;color:var(--muted)">今日 ${fmtDate(new Date())}</span>
         </div>
         <div>
-          <div class="countdown-days ${countdownClass(remEff)}">${remEff < 0 ? '已消滅' : remEff}</div>
+          <div class="countdown-days ${countdownClass(remEff)}">${remEff < 0 ? '日期已過' : remEff}</div>
           <div style="font-family:'Noto Serif TC',monospace;font-size:11px;color:var(--muted);text-align:right">${remEff < 0 ? '' : '天'}</div>
         </div>
       </div>
 
       <div class="dual-card">
-        <div class="dual-header">侵權行為雙重時效（民法第197條）</div>
+        <div class="dual-header">${periodTitle}（${lawName}）</div>
         <div class="dual-row">
           <div class="dual-dot dot-start"></div>
           <div class="dual-row-info">
-            <div class="dual-row-label">侵權行為發生日</div>
-            <div class="dual-row-desc">10年客觀時效起算日</div>
+            <div class="dual-row-label">${eventLabel}</div>
+            <div class="dual-row-desc">使用者主張的10年期間起算日</div>
           </div>
           <div class="dual-row-date">${fmtDate(tortDate)}</div>
         </div>
         <div class="dual-row">
           <div class="dual-dot dot-start"></div>
           <div class="dual-row-info">
-            <div class="dual-row-label">知悉損害及賠償義務人日</div>
-            <div class="dual-row-desc">2年主觀時效起算日</div>
+            <div class="dual-row-label">${knowledgeLabel}</div>
+            <div class="dual-row-desc">使用者主張的2年期間起算日</div>
           </div>
           <div class="dual-row-date">${fmtDate(knowledgeDate)}</div>
         </div>
         <div class="dual-row">
           <div class="dual-dot ${remSubj < 0 ? 'dot-start' : 'dot-deadline'}"></div>
           <div class="dual-row-info">
-            <div class="dual-row-label">2年主觀時效截止${isSubjFirst ? '（★ 先到期）' : ''}</div>
-            <div class="dual-row-desc">自知悉損害及加害人起算2年</div>
+            <div class="dual-row-label">知悉日加2年的試算日${isSubjFirst ? '（較早）' : ''}</div>
+            <div class="dual-row-desc">法律上的知悉內容仍須依證據確認</div>
           </div>
           <div class="dual-row-date" style="${isSubjFirst ? 'color:var(--danger);font-weight:600' : ''}">${fmtDate(subjective)}${remSubj < 0 ? '（已逾）' : ''}</div>
         </div>
         <div class="dual-row">
           <div class="dual-dot ${!isSubjFirst ? 'dot-deadline' : 'dot-start'}"></div>
           <div class="dual-row-info">
-            <div class="dual-row-label">10年客觀時效截止${!isSubjFirst ? '（★ 先到期）' : ''}</div>
-            <div class="dual-row-desc">自侵權行為發生時起算10年</div>
+            <div class="dual-row-label">事件日加10年的試算日${!isSubjFirst ? '（較早）' : ''}</div>
+            <div class="dual-row-desc">${eventLabel}是否正確仍須依證據確認</div>
           </div>
           <div class="dual-row-date" style="${!isSubjFirst ? 'color:var(--danger);font-weight:600' : ''}">${fmtDate(objective)}${remObj < 0 ? '（已逾）' : ''}</div>
         </div>
@@ -633,8 +659,9 @@
 
       <div class="card">
         <div class="law-note">
-          <strong>民法第197條第1項</strong>：因侵權行為所生之損害賠償請求權，自請求權人知有損害及賠償義務人時起，二年間不行使而消滅。自有侵權行為時起，逾十年者亦同。<br><br>
-          <strong>民法第197條第2項</strong>：損害賠償之義務人，因侵權行為受有利益者，受害人得依不當得利之規定，請求返還。（此情形適用15年一般時效）<br><br>
+          ${isInheritance
+            ? '<strong>民法第1146條第2項</strong>：繼承回復請求權，自知悉被侵害之時起二年間不行使而消滅；自繼承開始時起逾十年者亦同。釋字第771號確認時效完成不使真正繼承人喪失已取得的繼承權，且個別物上請求權另行併存。'
+            : '<strong>民法第197條第1項</strong>：因侵權行為所生之損害賠償請求權，自請求權人知有損害及賠償義務人時起二年間不行使而消滅；自有侵權行為時起逾十年者亦同。'}<br><br>
           <strong>民法第144條</strong>：時效完成後，債務人得拒絕給付。須由債務人主動主張，法院不得依職權適用。
         </div>
       </div>
@@ -644,8 +671,8 @@
     const deadlineStr = fmtDate(effective);
     initSaveButton(
       'prescription',
-      `侵權行為時效試算 ${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}`,
-      `雙期間計算`,
+      `${isInheritance ? '繼承回復' : '侵權行為'}期間試算 ${new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}`,
+      `雙期間日曆推算`,
       { claimType: selectedType, knowledgeDate: knowledgeDate.toISOString(), tortDate: tortDate.toISOString(), _html: buildPrintHtml() }
     );
   }
@@ -654,9 +681,9 @@
     return `
       <div class="card" style="margin-top:14px">
         <div class="step-label">時效中斷重算（選填）</div>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">若已發生中斷事由（起訴、催告、承認），可重新計算中斷後的新期限。</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">可記錄可能的中斷事由。催告不會在本工具中直接產生新截止日；起訴及承認的重新起算點也須依程序終結與個案事實確認。</p>
         <div class="input-group">
-          <label>中斷事由</label>
+          <label for="interruptType">中斷事由</label>
           <select id="interruptType" onchange="onInterruptTypeChange(${originalYears})" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;background:var(--paper);font-size:14px">
             <option value="">── 選擇中斷事由 ──</option>
             <option value="lawsuit">起訴（§129 I ③）</option>
@@ -665,9 +692,9 @@
           </select>
         </div>
         <div class="input-group" id="interruptDateGroup" style="display:none">
-          <label>中斷日期</label>
+          <label for="interruptDate" id="interruptDateLabel">事由日期</label>
           <input type="date" id="interruptDate" oninput="calcInterruptResult(${originalYears})">
-          <div style="font-size:11px;color:var(--muted);margin-top:4px">催告後6個月內須起訴，否則中斷效力不發生（§130）</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">請求後6個月內不起訴，視為不中斷（§130）；與起訴同效的程序見§129第2項。</div>
         </div>
         <div id="interruptResult" style="display:none"></div>
       </div>
@@ -683,6 +710,14 @@
       if (resultDiv) { resultDiv.style.display = 'none'; resultDiv.innerHTML = ''; }
     } else {
       if (dateGroup) dateGroup.style.display = 'block';
+      const dateLabel = document.getElementById('interruptDateLabel');
+      if (dateLabel) {
+        dateLabel.textContent = type === 'lawsuit'
+          ? '訴訟終結或判決確定日（不是起訴日）'
+          : type === 'acknowledge'
+            ? '債務人承認日期'
+            : '請求日期';
+      }
       calcInterruptResult(originalYears);
     }
   }
@@ -694,40 +729,54 @@
     if (!type || !dateVal || !resultDiv) return;
 
     const interruptDate = parseLocalDate(dateVal);
-    // 中斷後新起算日：中斷事由終了後翌日
-    // 簡化：起訴/承認 中斷日翌日即重新起算；催告後6個月內須起訴
+    const isDemand = type === 'demand';
+    if (isDemand) {
+      const procedureDeadline = new Date(interruptDate);
+      procedureDeadline.setMonth(procedureDeadline.getMonth() + 6);
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        <div style="border-top:1px solid var(--soft);margin-top:12px;padding-top:12px">
+          <div style="font-family:'Noto Serif TC',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">請求後續程序提醒</div>
+          <div class="result-row">
+            <span class="result-label">請求日期</span>
+            <span class="result-value">${fmtDate(interruptDate)}</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">六個月日期</span>
+            <span class="result-value" style="color:var(--accent);font-weight:600">${fmtDate(procedureDeadline)}</span>
+          </div>
+          <div class="warn-box" style="margin-top:10px;margin-bottom:0">本頁不把這個日期當成新時效截止日。依§130，請求後6個月內不起訴，視為不中斷；§129第2項另列與起訴有同一效力的程序。請確認文件是否構成「請求」及應採程序。</div>
+        </div>
+      `;
+      return;
+    }
+    // 只依使用者輸入的「事由終了／承認」日期做日曆推算；不認定中斷成立。
     const newStart = new Date(interruptDate);
     newStart.setDate(newStart.getDate() + 1);
     const newDeadline = addYears(newStart, originalYears);
     const newRemaining = daysLeft(newDeadline);
 
-    const isDemand = type === 'demand';
-    const mustSueBefore = new Date(interruptDate);
-    mustSueBefore.setMonth(mustSueBefore.getMonth() + 6);
-
     resultDiv.style.display = 'block';
     resultDiv.innerHTML = `
       <div style="border-top:1px solid var(--soft);margin-top:12px;padding-top:12px">
-        <div style="font-family:'Noto Serif TC',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">中斷後新時效</div>
+        <div style="font-family:'Noto Serif TC',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">假設中斷成立的日曆推算</div>
         <div class="result-row">
-          <span class="result-label">中斷日期</span>
+          <span class="result-label">${type === 'lawsuit' ? '輸入的程序終結／確定日' : '輸入的承認日'}</span>
           <span class="result-value">${fmtDate(interruptDate)}</span>
         </div>
         <div class="result-row">
-          <span class="result-label">中斷後新起算日</span>
+          <span class="result-label">翌日（僅作試算）</span>
           <span class="result-value">${fmtDate(newStart)}</span>
         </div>
         <div class="result-row">
-          <span class="result-label">新截止日（＋${originalYears}年）</span>
+          <span class="result-label">翌日加 ${originalYears} 年的試算日</span>
           <span class="result-value" style="color:var(--accent);font-weight:600">${fmtDate(newDeadline)}</span>
         </div>
         <div class="result-row">
-          <span class="result-label">距新截止日</span>
+          <span class="result-label">距試算日</span>
           <span class="result-value ${newRemaining < 0 ? 'accent' : newRemaining <= 180 ? '' : 'success'}">${newRemaining < 0 ? '已逾' : newRemaining + ' 天'}</span>
         </div>
-        ${isDemand ? `<div class="warn-box" style="margin-top:10px;margin-bottom:0">⚠ 催告注意：須於 <strong>${fmtDate(mustSueBefore)}</strong> 前起訴，否則中斷效力不發生（§130）。</div>` : ''}
-        ${type === 'lawsuit' ? `<div style="font-size:12px;color:var(--muted);margin-top:8px">起訴中斷後，時效自判決確定（或訴訟終結）翌日重新起算。</div>` : ''}
-        ${type === 'acknowledge' ? `<div style="font-size:12px;color:var(--muted);margin-top:8px">債務人書面承認後，時效自承認翌日重新起算。建議取得書面記錄。</div>` : ''}
+        <div class="warn-box" style="margin-top:10px;margin-bottom:0">本頁不認定所填事實構成時效中斷，也不處理民法第137條關於程序終結、確定判決及重新起算期間的全部要件；請以程序文件與個案法律判斷為準。</div>
       </div>
     `;
   }
@@ -760,8 +809,8 @@
         <div class="interrupt-row">
           <div class="interrupt-num">⚠</div>
           <div>
-            <div class="interrupt-text">書面催告（請求）—— 僅暫停6個月</div>
-            <div class="interrupt-note">民法第130條：催告後若未於6個月內起訴，視為未中斷時效</div>
+            <div class="interrupt-text">書面催告（請求）—— 不是自動延長6個月</div>
+            <div class="interrupt-note">民法第130條：請求後若未於6個月內起訴，視為不中斷；與起訴同效程序見第129條第2項</div>
           </div>
         </div>
       </div>

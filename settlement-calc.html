@@ -1,423 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-TW">
 <head>
-<script src="js/theme-boot.js"></script>
-<script src="js/ga.js" defer></script>
-<meta charset="UTF-8">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>和解金額試算｜InheritancePro</title>
-<meta name="twitter:description" content="繼承財產爭議和解金額試算工具，依訴訟強度、對造財力、時間成本計算合理和解範圍，提供最佳開價與底線建議。InheritancePro。">
-<meta name="description" content="繼承財產爭議和解金額試算工具，依訴訟強度、對造財力、時間成本計算合理和解範圍，提供最佳開價與底線建議。InheritancePro。">
-<meta name="keywords" content="和解金額,和解試算,繼承和解,財產爭議和解,訴訟和解,和解策略">
-<meta name="robots" content="index, follow">
-<meta name="author" content="InheritancePro">
-<meta property="og:title" content="和解金額試算｜InheritancePro">
-<meta property="og:description" content="依期望值模型計算繼承爭議合理和解範圍，提供開價策略。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://inheritance.choulegal.com/settlement-calc.html">
-<meta property="og:site_name" content="InheritancePro">
-<meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://inheritance.choulegal.com/img/choulegal-icon.svg">
-<meta property="og:image:width" content="400">
-<meta property="og:image:height" content="400">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="和解金額試算｜InheritancePro">
-<link rel="canonical" href="https://inheritance.choulegal.com/settlement-calc.html">
-<link rel="stylesheet" href="css/tool-page.css">
-<script src="js/pdf-export.js"></script>
-<script src="js/persona.js"></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"和解金額試算","url":"https://inheritance.choulegal.com/settlement-calc.html","applicationCategory":"LegalService","operatingSystem":"Web","inLanguage":"zh-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"InheritancePro"}}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "InheritancePro 首頁", "item": "https://inheritance.choulegal.com/"},
-    {"@type": "ListItem", "position": 2, "name": "和解金額試算", "item": "https://inheritance.choulegal.com/settlement-calc.html"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "如何使用和解金額試算工具評估合理和解範圍",
-  "description": "依期望值模型計算合理和解範圍，提供開價策略，讓您做出有根據的和解決定。",
-  "step": [
-    {"@type": "HowToStep", "position": 1, "name": "輸入爭議基本資料", "text": "填入爭議金額（理論上可主張的最大金額）、訴訟強度（1–10 分，可參考訴訟強度評估頁面）、以及您可接受的最低金額（談判底線）。"},
-    {"@type": "HowToStep", "position": 2, "name": "評估訴訟成本", "text": "輸入預估律師費（含一二審）、預估訴訟期間（1–5 年）與精神時間成本（低/中/高）。系統將以年化 3% 折現計入時間成本。"},
-    {"@type": "HowToStep", "position": 3, "name": "分析對造條件", "text": "選擇對造和解意願、對造財務狀況（影響和解金額上下限約 ±15%）、對造是否有律師代理（影響談判效率）。"},
-    {"@type": "HowToStep", "position": 4, "name": "計算合理和解範圍與開價", "text": "系統以期望值模型（勝訴機率 × 爭議金額 − 訴訟成本）計算淨期望值，並產出建議和解範圍（floor–ceiling）與含讓步空間的建議開價。"},
-    {"@type": "HowToStep", "position": 5, "name": "依「和解 vs 訴訟」比較決策", "text": "比較表呈現和解（midpoint 預估值、數週數月）與訴訟（扣費後淨值、預估年數）兩種路徑。系統會依訴訟強度與對造意願給出策略建議：強優勢守住 ceiling、中弱勢優先和解、對造無意願先寄律師函。"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "民法第736條的「和解」是什麼？跟調解、仲裁有何不同？", "acceptedAnswer": {"@type": "Answer", "text": "依民法第736條，和解是「當事人約定，互相讓步，以終止爭執或防止爭執發生之契約」。其性質為當事人間之契約，由雙方自行協商簽訂。調解（如鄉鎮市調解委員會、法院調解）則由第三方主持斡旋；仲裁則由仲裁人作成具拘束力之判斷。和解契約成立後，依§737發生使當事人所拋棄之權利消滅、所承認之權利確定之效力，性質類似既判力。"}},
-    {"@type": "Question", "name": "和解契約簽了能反悔嗎？可以撤銷嗎？", "acceptedAnswer": {"@type": "Answer", "text": "原則上不能。依民法§737，和解有使當事人所讓步之權利消滅、所承認之權利確定之效力。但若有民法第738條所列三種情形，例如（1）和解所依據之文件事後發見為偽造或變造，且依該文件之內容和解者；（2）和解事件經法院確定判決，而為當事人雙方或一方於和解當時所不知者；（3）當事人之一方對於他方當事人之資格或對於重要之爭點有錯誤者，得撤銷之。"}},
-    {"@type": "Question", "name": "為什麼建議開價要比合理範圍上限再高一點？", "acceptedAnswer": {"@type": "Answer", "text": "談判心理學上的「錨定效應」：開價會成為對造心中的參考點，後續討價還價會圍繞此錨點上下。若一開始就喊出底線金額，對造仍會殺價，最終結果往往低於合理值。建議開價設在 ceiling × 1.2（但不超過爭議金額 95%），保留讓步空間，給對方「殺到一個好價格」的成就感，同時把實際成交價拉近合理區間。"}},
-    {"@type": "Question", "name": "對造完全不肯談，這工具還有用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "工具會在判定「對造無和解意願」時直接顯示警示，建議優先以律師函施加壓力或申請調解（如鄉鎮市調解委員會、勞資爭議調解或法院調解）讓第三方介入創造和解空間，再回頭使用本工具設定合理金額。直接強談通常徒勞，反而暴露己方底牌。"}},
-    {"@type": "Question", "name": "「期望值模型」聽起來很理性，但訴訟結果真有那麼好預測嗎？", "acceptedAnswer": {"@type": "Answer", "text": "期望值是「理性決策的下限參考」，不是「精準預測」。實際訴訟結果受法官心證、舉證難度、對造抗辯策略、訴訟期間環境變化等多種因素影響，誤差通常 ±20% 起跳。本工具的勝訴機率採「訴訟強度 ÷ 10」為簡化估計，建議搭配執業律師評估的個案勝訴率調整輸入，並把試算結果視為談判錨點而非實際結果保證。"}},
-    {"@type": "Question", "name": "時間折現率為什麼設 3%？這合理嗎？", "acceptedAnswer": {"@type": "Answer", "text": "本工具採年化 3% 為簡化的時間成本估計，反映資金擱置在訴訟期間無法運用的機會成本。實際合理折現率因人而異：上市公司可能用 WACC、個人可能用定存利率或房貸利率。若您的資金有更高運用報酬（如創業、投資），應自行調高；保守者可採 2%。本工具僅作概念性參考，正式財務評估建議諮詢會計師或財務顧問。"}}
-  ]
-}
-</script>
-<style>
-  /* Tool-unique: slider, result-card, result-row (dark bg), range display, compare table, verdict */
-  .slider-wrap { margin-bottom: 6px; }
-  input[type="range"] { width: 100%; accent-color: var(--gold); }
-  .slider-label { display: flex; justify-content: space-between; font-family: 'Noto Serif TC', serif; font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .slider-value { text-align: center; font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600; color: var(--gold); margin: 6px 0; }
-  select {
-    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 8px;
-    background: var(--paper); font-size: 15px; font-family: 'Noto Serif TC', serif;
-    color: var(--ink); transition: border-color 0.2s; -webkit-appearance: none;
+  <script src="js/theme-boot.js"></script>
+  <script src="js/ga.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>和解資料與方案比較清單｜InheritancePro</title>
+  <meta name="description" content="整理爭議範圍、證據、付款條件、履行期限與違約安排，協助比較和解方案；不以虛構勝率計算建議金額。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://inheritance.choulegal.com/settlement-calc.html">
+  <meta property="og:title" content="和解資料與方案比較清單｜InheritancePro">
+  <meta property="og:description" content="先整理金額、付款、履行、保密與違約條件，再帶完整方案諮詢；本頁不替使用者決定和解底線。">
+  <meta property="og:url" content="https://inheritance.choulegal.com/settlement-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://inheritance.choulegal.com/img/choulegal-icon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="和解資料與方案比較清單｜InheritancePro">
+  <meta name="twitter:description" content="整理和解方案的金額、付款、履行、保密與違約條件，不輸出勝率或建議底線。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "和解資料與方案比較清單",
+    "description": "整理爭議範圍、證據、付款、履行、保密與違約條件的自助清單，不輸出勝率或建議和解底線。",
+    "url": "https://inheritance.choulegal.com/settlement-calc.html",
+    "applicationCategory": "LegalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-TW",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
+      "url": "https://choulegal.com/"
+    }
   }
-  select:focus { outline: none; border-color: var(--gold); background: #fff; }
-  #results { display: none; margin-top: 20px; }
-  .result-card { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 24px; margin-bottom: 14px; }
-  .result-card .result-title { font-family: 'Noto Serif TC', serif; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; border-bottom: none; padding-bottom: 0; }
-  .result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; }
-  .result-row:last-child { border-bottom: none; }
-  .result-row .lbl { color: rgba(255,255,255,0.65); }
-  .result-row .val { font-family: 'Noto Serif TC', serif; }
-  .val.gold { color: var(--gold); font-weight: 700; font-size: 18px; }
-  .val.big { color: #fff; font-weight: 700; font-size: 20px; }
-  .val.green { color: #7ecba1; }
-  .val.red { color: #f28b6e; }
-  .val.muted { color: rgba(255,255,255,0.45); font-size: 12px; }
-  .range-display { background: rgba(196,147,42,0.12); border: 1px solid rgba(196,147,42,0.3); border-radius: 8px; padding: 18px; margin: 12px 0; text-align: center; }
-  .range-label { font-family: 'Noto Serif TC', serif; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; margin-bottom: 8px; }
-  .range-numbers { display: flex; align-items: center; justify-content: center; gap: 12px; }
-  .range-num { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; color: var(--gold); }
-  .range-sep { color: rgba(255,255,255,0.3); font-size: 18px; }
-  .opening-price { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 14px; margin-top: 8px; text-align: center; }
-  .opening-label { font-family: 'Noto Serif TC', serif; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; margin-bottom: 6px; }
-  .opening-num { font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 700; color: #fff; }
-  .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
-  .compare-table th { font-family: 'Noto Serif TC', serif; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-align: left; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .compare-table td { padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); font-family: 'Noto Serif TC', serif; font-size: 12px; }
-  .compare-table tr.recommended td { color: var(--gold); font-weight: 600; }
-  .verdict-box { border-radius: 8px; padding: 14px; margin-top: 12px; font-size: 13px; line-height: 1.7; }
-  .verdict-good { background: rgba(42,107,74,0.2); border: 1px solid rgba(42,107,74,0.35); }
-  .verdict-neutral { background: rgba(196,147,42,0.15); border: 1px solid rgba(196,147,42,0.35); }
-  .verdict-bad { background: rgba(139,32,32,0.15); border: 1px solid rgba(139,32,32,0.3); }
-</style>
-<script src="js/supabase-config.js"></script>
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/tool-page.css">
+  <style>
+    .intro{padding:20px;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;background:var(--paper);line-height:1.8}
+    .checklist{display:grid;gap:10px;margin-top:16px}
+    .check{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--paper)}
+    .check input{width:22px;height:22px;margin:0}
+    .check strong{display:block;margin-bottom:4px}
+    .check span{font-size:13px;color:var(--muted);line-height:1.65}
+    .status{margin-top:16px;padding:16px;border-radius:10px;background:var(--soft);line-height:1.7}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .actions button,.actions a{min-height:44px;padding:12px 16px;border-radius:10px;font:600 14px/1.4 inherit;text-decoration:none}
+    .actions button{border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+    .actions a{border:1px solid var(--border);color:var(--ink);background:var(--paper)}
+    .boundary{margin-top:24px;padding:18px;border-radius:10px;background:var(--ink);color:var(--paper);line-height:1.75}
+    @media(max-width:560px){.actions>*{width:100%;text-align:center}}
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+<nav class="choulegal-platform-nav" data-choulegal-platform-nav="true" aria-label="六大法律權益平台">
+  <a href="https://inheritance.choulegal.com/" aria-current="page">民事財產</a>
+  <a href="https://labor.choulegal.com/">勞動權益</a>
+  <a href="https://consumer.choulegal.com/">消費爭議</a>
+  <a href="https://rental.choulegal.com/">租屋權益</a>
+  <a href="https://people.choulegal.com/public-servant.html">公職教師</a>
+  <a href="https://criminal.choulegal.com/">刑事權益</a>
+</nav>
+<nav class="choulegal-tool-nav" data-choulegal-tool-nav="true" aria-label="工具導覽">
+  <a href="index.html">民事財產工具首頁</a>
+  <a href="https://people.choulegal.com/tools.html">六大平台完整工具目錄</a>
+</nav>
+  <header>
+    <a href="index.html" style="text-decoration:none;color:inherit">
+      <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
+      <div class="logo">Inheritance<span>Pro</span></div>
+      <div class="page-sub">和解資料與方案比較</div>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a class="home-link" href="index.html">← 首頁</a>
+      <button id="themeToggle" type="button" aria-label="切換深色或淺色模式">☀</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>和解資料與方案比較清單</h1>
+    <p class="subtitle">先確認要解決哪些爭議，以及每一項條件如何履行。金額不能只用自評勝率推算；本頁不輸出「合理底線」或「最佳開價」。</p>
 
-<header>
-  <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="img/choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
-    <div class="logo">Inheritance<span>Pro</span></div>
-    <div class="page-sub">和解金額試算</div>
-  </a>
-  <div style="display:flex;align-items:center;gap:8px">
-    <a class="home-link" href="index.html">← 首頁</a>
-    <button id="themeToggle" type="button" aria-label="切換深色/淺色模式">☀</button>
-  </div>
-</header>
+    <section class="intro" aria-labelledby="before-title">
+      <h2 id="before-title">簽署前，至少逐項回答</h2>
+      <p>和解內容會依事件、當事人、請求與程序而不同。請勾選已經有原始資料或具體方案的項目；只有口頭印象時，先不要勾選。</p>
+    </section>
 
-<main>
-  <h1>和解金額試算</h1>
-  <p class="subtitle">以期望值模型計算合理和解範圍，提供最佳開價策略，讓您做出有根據的和解決定。</p>
+    <section class="checklist" aria-label="和解準備項目">
+      <label class="check"><input type="checkbox" data-item="爭議範圍"><span><strong>爭議範圍</strong>已列出哪些請求要終止、哪些事項不包含在本次和解。</span></label>
+      <label class="check"><input type="checkbox" data-item="原始證據"><span><strong>原始證據</strong>已保存契約、付款、對話、照片、診斷、送達或其他原始資料。</span></label>
+      <label class="check"><input type="checkbox" data-item="金額組成"><span><strong>金額組成</strong>能說明每一筆金額的來源，不把未確認的損害當成既定事實。</span></label>
+      <label class="check"><input type="checkbox" data-item="付款方式"><span><strong>付款方式</strong>已寫明一次付清或分期、帳戶、手續費與收款確認方式。</span></label>
+      <label class="check"><input type="checkbox" data-item="履行期限"><span><strong>履行期限</strong>每一項付款、交付、過戶、撤回或其他行為都有具體日期。</span></label>
+      <label class="check"><input type="checkbox" data-item="違約處理"><span><strong>違約處理</strong>已討論遲延、未付款或未履行時的處理方式，且文字可被實際執行。</span></label>
+      <label class="check"><input type="checkbox" data-item="權利範圍"><span><strong>權利範圍</strong>已確認拋棄、撤回、保密或不再請求的文字是否過廣。</span></label>
+      <label class="check"><input type="checkbox" data-item="程序影響"><span><strong>程序影響</strong>已確認正在進行的調解、訴訟、告訴或執行程序要如何處理。</span></label>
+      <label class="check"><input type="checkbox" data-item="身分與授權"><span><strong>身分與授權</strong>簽署人有權處理相關權利；涉及多人或代理時，授權資料已確認。</span></label>
+      <label class="check"><input type="checkbox" data-item="專業複核"><span><strong>專業複核</strong>對重大金額、未成年人、共有、不動產、稅務或刑民程序交錯事項，已安排專業複核。</span></label>
+    </section>
 
-  <div class="card">
-    <div class="section-title">A · 爭議基本資料</div>
-    <div class="input-group">
-      <label>爭議金額<span class="label-hint">元，理論上可主張的最大金額</span></label>
-      <input type="number" id="disputeAmt" placeholder="例：5000000" min="0" oninput="autoCalc()">
-    </div>
-    <div class="input-group">
-      <label>訴訟強度（1–10）<span class="label-hint">可參考「訴訟強度評估」頁面結果</span></label>
-      <div class="slider-value" id="strengthDisplay">5</div>
-      <div class="slider-wrap">
-        <input type="range" id="strength" min="1" max="10" value="5" oninput="updateSlider();autoCalc()">
-        <div class="slider-label"><span>1 極弱</span><span>10 極強</span></div>
-      </div>
-    </div>
-    <div class="input-group">
-      <label>您可接受的最低金額<span class="label-hint">元</span></label>
-      <input type="number" id="minAccept" placeholder="0" min="0" oninput="autoCalc()">
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-title">B · 訴訟成本評估</div>
-    <div class="input-group">
-      <label>預估律師費（自方）<span class="label-hint">元，含一、二審</span></label>
-      <input type="number" id="legalFee" placeholder="例：300000" min="0" oninput="autoCalc()">
-    </div>
-    <div class="input-group">
-      <label>預估訴訟期間<span class="label-hint">年</span></label>
-      <select id="litigYears" onchange="autoCalc()">
-        <option value="1">約 1 年（簡易訴訟）</option>
-        <option value="2" selected>約 2 年（一般地院）</option>
-        <option value="3">約 3 年（含二審）</option>
-        <option value="5">約 5 年（含最高法院）</option>
-      </select>
-    </div>
-    <div class="input-group">
-      <label>精神與時間成本</label>
-      <select id="stressCost" onchange="autoCalc()">
-        <option value="0">低（案件單純）</option>
-        <option value="0.05" selected>中（需多次開庭）</option>
-        <option value="0.10">高（涉及家族糾紛）</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-title">C · 對造條件分析</div>
-    <div class="input-group">
-      <label>對造和解意願</label>
-      <select id="willingness" onchange="autoCalc()">
-        <option value="0">無意願（明確拒絕）</option>
-        <option value="0.5" selected>可能（尚未表態）</option>
-        <option value="1">有意願（主動詢問）</option>
-      </select>
-    </div>
-    <div class="input-group">
-      <label>對造財務狀況</label>
-      <select id="opponentFinance" onchange="autoCalc()">
-        <option value="1.15">經濟壓力大（急需和解）</option>
-        <option value="1.0" selected>一般（無明顯壓力）</option>
-        <option value="0.85">財力雄厚（可長期抗訴）</option>
-      </select>
-    </div>
-    <div class="input-group">
-      <label>對造是否有律師</label>
-      <select id="opponentLawyer" onchange="autoCalc()">
-        <option value="0.9">有經驗豐富律師</option>
-        <option value="1.0" selected>有一般律師</option>
-        <option value="1.1">無律師（自行訴訟）</option>
-      </select>
-    </div>
-  </div>
-
-  <button class="calc-btn" onclick="calculate()">試算和解金額</button>
-
-  <div id="results">
-    <div class="result-card">
-      <div class="result-title">期望值分析</div>
-      <div class="result-row"><span class="lbl">爭議金額</span><span class="val" id="r-dispute">—</span></div>
-      <div class="result-row"><span class="lbl">訴訟勝訴期望值</span><span class="val" id="r-expected">—</span></div>
-      <div class="result-row"><span class="lbl">律師費</span><span class="val red" id="r-legal">—</span></div>
-      <div class="result-row"><span class="lbl">時間折現成本</span><span class="val red" id="r-timeDiscount">—</span></div>
-      <div class="result-row"><span class="lbl">精神時間成本</span><span class="val red" id="r-stress">—</span></div>
-      <div class="result-row" style="border-top:1px solid rgba(255,255,255,0.15);margin-top:4px;padding-top:12px">
-        <span class="lbl" style="color:#fff;font-weight:500">扣除成本後淨期望值</span>
-        <span class="val big" id="r-net">—</span>
-      </div>
-      <div style="font-size:11px;color:#999;margin-top:6px">
-        💡 期望值 = 勝訴機率 × 請求金額 − 敗訴機率 × 訴訟費用，作為理性和解底線之參考。
-      </div>
+    <p class="status" id="status" role="status" aria-live="polite">已整理 0／10 項。請以原始文件為準。</p>
+    <div class="actions">
+      <button type="button" id="copy">複製待補清單</button>
+      <a href="litigation-strength.html">整理訴訟諮詢資料 →</a>
     </div>
 
-    <div class="result-card">
-      <div class="result-title">建議和解範圍</div>
-      <div class="range-display">
-        <div class="range-label">SETTLEMENT RANGE</div>
-        <div class="range-numbers">
-          <div class="range-num" id="r-floor">—</div>
-          <div class="range-sep">～</div>
-          <div class="range-num" id="r-ceiling">—</div>
-        </div>
-      </div>
-      <div class="opening-price">
-        <div class="opening-label">建議開價（含談判讓步空間）</div>
-        <div class="opening-num" id="r-opening">—</div>
-      </div>
-      <div class="result-row" style="margin-top:12px"><span class="lbl">您的最低接受金額</span><span class="val" id="r-min">—</span></div>
-    </div>
-
-    <div class="result-card">
-      <div class="result-title">和解 vs 訴訟比較</div>
-      <table class="compare-table">
-        <thead><tr><th>方案</th><th>預期結果</th><th>時間</th></tr></thead>
-        <tbody id="compareBody"></tbody>
-      </table>
-      <div class="verdict-box" id="verdictBox"></div>
-    </div>
-
-    <button class="calc-btn" onclick="downloadPDF()" style="margin-top:16px">↓ 匯出 PDF 報告</button>
-  </div>
-  <div class="disclaimer" style="font-size:11px;color:#aaa;text-align:center;padding:16px 0;line-height:1.6">
-    本工具計算結果僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。
-  </div>
-
-  <!-- HowTo — visible step list for HowTo schema -->
-  <section style="margin:32px auto 24px;padding:0 4px">
-    <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">使用步驟</div>
-    <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
-      <li><strong>輸入爭議基本資料：</strong>填入爭議金額、訴訟強度（1–10 分）、您可接受的最低金額（談判底線）。</li>
-      <li><strong>評估訴訟成本：</strong>輸入律師費、預估訴訟期間（1–5 年）、精神時間成本（低/中/高），系統以年化 3% 折現計入時間成本。</li>
-      <li><strong>分析對造條件：</strong>選擇對造和解意願、財務狀況（影響和解金額 ±15%）、有無律師代理。</li>
-      <li><strong>取得合理和解範圍與開價：</strong>系統以期望值模型計算淨期望值，並產出建議和解範圍與含讓步空間的開價。</li>
-      <li><strong>依「和解 vs 訴訟」比較決策：</strong>強優勢守住 ceiling、中弱勢優先和解、對造無意願先寄律師函或申請調解。</li>
-    </ol>
-  </section>
-
-  <!-- FAQ — visible content for FAQPage schema -->
-  <section style="margin:0 auto 40px;padding:0 4px">
-    <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
-    <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">民法第736條的「和解」是什麼？跟調解、仲裁有何不同？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依民法第736條，和解是「當事人約定，互相讓步，以終止爭執或防止爭執發生之契約」。其性質為當事人間之契約，由雙方自行協商簽訂。調解（如鄉鎮市調解委員會、法院調解）則由第三方主持斡旋；仲裁則由仲裁人作成具拘束力之判斷。和解契約成立後，依§737發生使當事人所拋棄之權利消滅、所承認之權利確定之效力。</div>
-    </div>
-    <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">和解契約簽了能反悔嗎？可以撤銷嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">原則上不能。依民法§737，和解有使當事人所讓步之權利消滅、所承認之權利確定之效力。但若有§738所列三種情形（和解所依據文件偽造變造、和解事件已有確定判決而當事人雙方或一方不知、對重要爭點或對方資格有錯誤），得撤銷之。</div>
-    </div>
-    <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">為什麼建議開價要比合理範圍上限再高一點？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">談判心理學上的「錨定效應」：開價會成為對造心中的參考點。若一開始就喊底線，對造仍會殺價，最終結果往往低於合理值。建議開價設在 ceiling × 1.2（但不超過爭議金額 95%），保留讓步空間，把實際成交價拉近合理區間。</div>
-    </div>
-    <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">對造完全不肯談，這工具還有用嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">工具會在判定「對造無和解意願」時直接顯示警示，建議優先以律師函施加壓力或申請調解（鄉鎮市調解委員會、勞資爭議調解或法院調解）讓第三方介入創造和解空間，再回頭使用本工具設定合理金額。</div>
-    </div>
-    <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">「期望值模型」聽起來很理性，但訴訟結果真有那麼好預測嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">期望值是「理性決策的下限參考」，不是「精準預測」。實際結果受法官心證、舉證難度、對造抗辯、訴訟期間環境變化影響，誤差通常 ±20% 起跳。本工具勝訴機率採「訴訟強度 ÷ 10」為簡化估計，建議搭配執業律師評估之個案勝訴率調整輸入。</div>
-    </div>
-    <div style="padding:14px 0">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">時間折現率為什麼設 3%？這合理嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">本工具採年化 3% 為簡化的時間成本估計。實際合理折現率因人而異：上市公司可能用 WACC、個人可能用定存利率或房貸利率。若您的資金有更高運用報酬（創業、投資），應自行調高；保守者可採 2%。本工具僅作概念性參考。</div>
-    </div>
-  </section>
+    <p class="boundary">本清單不判斷應否和解、案件勝率、合理金額或條款效力，也不構成法律意見。民法第736條至第738條規定和解的成立與效力；實際是否成立、互相讓步範圍及錯誤效果仍須依文件與事實判斷。<br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" target="_blank" rel="noopener noreferrer" style="color:inherit">官方法源：全國法規資料庫「民法」</a>（本頁核對日：2026-07-26）</p>
+  
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
-
-<script>
-  // 2026-04: 全面免費，移除 Pro 閘門
-  const FMT = v => '$ ' + Math.round(v).toLocaleString('zh-TW');
-
-  function updateSlider() {
-    document.getElementById('strengthDisplay').textContent = document.getElementById('strength').value;
-  }
-
-  function getVal(id, fallback = 0) {
-    const v = parseFloat(document.getElementById(id).value);
-    return isNaN(v) ? fallback : v;
-  }
-
-  function autoCalc() {
-    if (document.getElementById('results').style.display === 'block') calculate(true);
-  }
-
-  function calculate(silent = false) {
-    const dispute = getVal('disputeAmt');
-    if (!dispute) { if (!silent) alert('請輸入爭議金額'); return; }
-
-    const strength = parseInt(document.getElementById('strength').value);
-    const minAccept = getVal('minAccept');
-    const legalFee = getVal('legalFee');
-    const years = parseInt(document.getElementById('litigYears').value);
-    const stressRate = parseFloat(document.getElementById('stressCost').value);
-    const willingness = parseFloat(document.getElementById('willingness').value);
-    const opponentFinance = parseFloat(document.getElementById('opponentFinance').value);
-    const opponentLawyer = parseFloat(document.getElementById('opponentLawyer').value);
-
-    // Expected value model with opponent adjustments
-    const winProb = strength / 10;
-    const expectedValue = dispute * winProb;
-    const timeDiscount = dispute * 0.03 * years;
-    const stressCost = dispute * stressRate;
-    const totalCost = legalFee + timeDiscount + stressCost;
-    const netExpected = Math.max(0, expectedValue - totalCost);
-
-    // Settlement range adjusted by opponent conditions
-    const opponentMultiplier = opponentFinance * opponentLawyer;
-    const floor = Math.max(minAccept || 0, netExpected * 0.85 * opponentMultiplier);
-    const ceiling = dispute * Math.min(0.95, winProb + 0.15) * opponentMultiplier;
-    const opening = ceiling * 1.2 > dispute ? dispute * 0.95 : ceiling * 1.2;
-
-    document.getElementById('results').style.display = 'block';
-    document.getElementById('r-dispute').textContent = FMT(dispute);
-    document.getElementById('r-expected').textContent = FMT(expectedValue);
-    document.getElementById('r-legal').textContent = legalFee > 0 ? '－ ' + FMT(legalFee) : '—';
-    document.getElementById('r-timeDiscount').textContent = '－ ' + FMT(timeDiscount);
-    document.getElementById('r-stress').textContent = stressCost > 0 ? '－ ' + FMT(stressCost) : '—';
-    document.getElementById('r-net').textContent = FMT(netExpected);
-    document.getElementById('r-floor').textContent = FMT(floor);
-    document.getElementById('r-ceiling').textContent = FMT(ceiling);
-    document.getElementById('r-opening').textContent = FMT(opening);
-    document.getElementById('r-min').textContent = minAccept > 0 ? FMT(minAccept) : '未設定';
-
-    // Compare table — FMT() numeric output + Number()-validated years + static strings, safe innerHTML
-    const settleMidpoint = (floor + ceiling) / 2;
-    document.getElementById('compareBody').innerHTML = `
-      <tr class="recommended">
-        <td>和解 ⭐</td>
-        <td>${FMT(settleMidpoint)}（預估）</td>
-        <td>數週～數月</td>
-      </tr>
-      <tr>
-        <td>訴訟</td>
-        <td>${FMT(netExpected)}（扣費後）</td>
-        <td>${Number(years)} 年</td>
-      </tr>`; // FMT() + Number() validated values + static strings, safe
-
-    // Verdict — FMT() numeric output + static advisory strings, safe innerHTML
-    const settlingSaving = settleMidpoint - netExpected;
-    const verdictEl = document.getElementById('verdictBox');
-    if (willingness === 0) {
-      verdictEl.className = 'verdict-box verdict-bad';
-      verdictEl.innerHTML = '<strong>⚠ 對造無和解意願</strong><br>目前強行談判效果有限。建議先寄律師函施加壓力，或由第三方調解員介入，創造和解空間後再談。'; // static content, safe
-    } else if (settlingSaving > 0 && strength < 7) {
-      verdictEl.className = 'verdict-box verdict-good';
-      verdictEl.innerHTML = `<strong>✓ 建議優先和解</strong><br>訴訟強度中等偏弱，和解可節省預期 ${FMT(Math.abs(settlingSaving))} 的成本與風險。建議以 ${FMT(opening)} 作為開價，底線設在 ${FMT(floor)}。`; // FMT() numeric output + static strings, safe
-    } else if (strength >= 7) {
-      verdictEl.className = 'verdict-box verdict-neutral';
-      verdictEl.innerHTML = `<strong>訴訟優勢明顯，和解需謹慎</strong><br>您的訴訟實力強，若和解應要求不低於 ${FMT(ceiling)}，否則訴訟可能更有利。`; // FMT() numeric output + static strings, safe
-    } else {
-      verdictEl.className = 'verdict-box verdict-neutral';
-      verdictEl.innerHTML = `<strong>視對造回應決定</strong><br>建議先以 ${FMT(opening)} 試探，若對造出價落在 ${FMT(floor)}～${FMT(ceiling)} 範圍內可考慮接受。`; // FMT() numeric output + static strings, safe
-    }
-
-    if (!silent) document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  // Auto-fill strength from litigation-strength.html via URL ?strength=N
-  (function() {
-    const params = new URLSearchParams(window.location.search);
-    const s = params.get('strength');
-    if (s) {
-      // parseInt + clamp ensures val is always a safe integer, never raw URL string
-      const val = Math.min(10, Math.max(1, parseInt(s, 10)));
-      if (isNaN(val)) return; // reject non-numeric values entirely
-      document.getElementById('strength').value = val;
-      document.getElementById('strengthDisplay').textContent = val;
-      // Show a hint banner — val is a validated integer, safe to embed
-      const hint = document.createElement('div');
-      hint.style.cssText = 'background:rgba(196,147,42,0.12);border:1px solid rgba(196,147,42,0.3);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--muted);margin-bottom:14px;';
-      // Build banner with textContent to avoid XSS from URL parameter
-      hint.appendChild(document.createTextNode('✓ 已自動帶入訴訟強度評估分數：'));
-      const strong = document.createElement('strong');
-      strong.style.color = 'var(--gold)';
-      strong.textContent = val + ' 分'; // Number(val) ensures no HTML injection
-      hint.appendChild(strong);
-      document.querySelector('main').insertBefore(hint, document.querySelector('.card'));
-    }
-  })();
-
-  async function downloadPDF() {
-    const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
-    const resultsHTML = document.getElementById('results').innerHTML;
-    const html = `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>InheritancePro 計算報告</title><style>@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans TC',sans-serif;background:#fff;color:#1a1410;font-size:13px;padding:40px;max-width:700px;margin:0 auto;}.pdf-header{border-bottom:3px solid #1a1410;padding-bottom:20px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;}.pdf-logo{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;}.pdf-logo span{color:#c4932a;}.pdf-meta{font-size:11px;color:#7a6f62;text-align:right;line-height:1.8;font-family:'Noto Serif TC',monospace;}.result-card{background:#1a1410;color:#f5f0e8;border-radius:12px;padding:24px;margin-bottom:14px;break-inside:avoid;}.result-title{font-family:'Noto Serif TC',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px;}.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}.result-row:last-child{border-bottom:none;}.lbl{font-size:13px;color:rgba(245,240,232,0.65);}.val{font-family:'Noto Serif TC',monospace;font-size:14px;font-weight:500;color:#f5f0e8;}.val.red{color:#e8a0a0;}.val.green{color:#a8d8bc;}.val.big{font-size:18px;color:#c4932a;}.range-display{background:rgba(196,147,42,0.1);border-radius:10px;padding:16px;text-align:center;margin:12px 0;}.range-numbers{display:flex;align-items:center;justify-content:center;gap:12px;font-family:'Noto Serif TC',monospace;font-size:20px;font-weight:700;color:#c4932a;}.compare-table{width:100%;border-collapse:collapse;font-size:12px;}.compare-table th{background:rgba(255,255,255,0.1);padding:8px;text-align:left;}.compare-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.07);}.verdict-box{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.6;}.law-note{background:#f8f8f8;border-left:3px solid #c4932a;border-radius:0 8px 8px 0;padding:10px 14px;font-size:11px;color:#7a6f62;line-height:1.7;margin:14px 0;}.pdf-footer{margin-top:40px;padding-top:16px;border-top:1px solid #c8bfb0;font-size:11px;color:#7a6f62;line-height:1.8;text-align:center;}.pdf-disc{font-size:10px;color:#aaa;margin-top:8px;}button{display:none!important;}@media print{body{padding:20px;}}</style></head><body><div class="pdf-header"><div><div class="pdf-logo">Inheritance<span>Pro</span></div><div style="font-size:12px;color:#7a6f62;margin-top:4px">和解金額試算</div></div><div class="pdf-meta">產出日期：${today}</div></div>${resultsHTML}<div class="pdf-footer">© ${new Date().getFullYear()} InheritancePro · inheritance.choulegal.com<div class="pdf-disc">本報告僅供參考，不構成法律意見。實際個案請諮詢執業律師或法律顧問。</div></div><script defer src="js/coffee-button.js"><\/script>
-</body></html>`;
-    exportPDF(html, 'InheritancePro-和解金');
-  }
-</script>
-<script defer src="js/coffee-button.js"></script>
+  <script>
+    const boxes = [...document.querySelectorAll('[data-item]')];
+    const status = document.querySelector('#status');
+    const update = () => {
+      const count = boxes.filter(box => box.checked).length;
+      status.textContent = `已整理 ${count}／${boxes.length} 項。請以原始文件為準。`;
+    };
+    boxes.forEach(box => box.addEventListener('change', update));
+    document.querySelector('#copy').addEventListener('click', async () => {
+      const missing = boxes.filter(box => !box.checked).map(box => `□ ${box.dataset.item}`);
+      const text = missing.length
+        ? `和解資料待補清單\n${missing.join('\n')}\n\n本清單不代表勝率、建議金額或法律結論。`
+        : '和解資料清單已逐項確認；簽署前仍應以原始文件與專業複核為準。';
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = `${status.textContent} 待補清單已複製。`;
+      } catch {
+        status.textContent = `${status.textContent} 無法自動複製，請手動記錄未勾選項目。`;
+      }
+    });
+  </script>
+  <script defer src="js/coffee-button.js"></script>
 </body>
 </html>

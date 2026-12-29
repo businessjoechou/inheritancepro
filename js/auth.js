@@ -1,4 +1,4 @@
-// ChouLegal account helper for static public tools.
+// 台灣數位法治與AI教育推廣協會專案團隊（籌備中） account helper for static public tools.
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const PRODUCT_KEY = 'people';
